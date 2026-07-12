@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { resolvePrettierCommand } from "./format.ts";
+import { getPrettierCacheLocation, resolvePrettierCommand } from "./format.ts";
 
 describe("format command resolution", () => {
   const prettierArgs = ["--check", "restored/large-bundle.ts"];
@@ -31,5 +31,16 @@ describe("format command resolution", () => {
 
     expect(runner).toBe("npx");
     expect(args).toEqual(["prettier", ...prettierArgs]);
+  });
+});
+
+describe("format cache isolation", () => {
+  test("uses a process-specific prettier cache to avoid concurrent writers", () => {
+    expect(getPrettierCacheLocation("/tmp/restore", 101)).toBe(
+      "/tmp/restore/deobfuscate-javascript-prettier-cache-101",
+    );
+    expect(getPrettierCacheLocation("/tmp/restore", 202)).not.toBe(
+      getPrettierCacheLocation("/tmp/restore", 101),
+    );
   });
 });

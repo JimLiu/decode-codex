@@ -44,6 +44,19 @@ export function resolvePrettierCommand(
   return ["npx", ["prettier", ...prettierArgs]];
 }
 
+export function getPrettierCacheLocation(
+  temporaryDirectory = process.env.TMPDIR ?? "/tmp",
+  processId = process.pid,
+): string {
+  // Prettier writes its cache in place. A single global cache corrupts when
+  // several quality-gate processes run at the same time, so isolate writers
+  // while retaining the cache across batches within one process.
+  return path.join(
+    temporaryDirectory,
+    `deobfuscate-javascript-prettier-cache-${processId}`,
+  );
+}
+
 function runPrettier(
   targets: string[],
   opts: FormatOptions = {},
@@ -52,10 +65,7 @@ function runPrettier(
     ? [
         "--cache",
         "--cache-location",
-        path.join(
-          process.env.TMPDIR ?? "/tmp",
-          "deobfuscate-javascript-prettier-cache",
-        ),
+        getPrettierCacheLocation(),
         "--cache-strategy",
         "content",
       ]
