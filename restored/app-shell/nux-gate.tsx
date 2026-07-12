@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/nux-gate-ncVyDQKh.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Route gate that sends users through the onboarding NUX when required.
 import type { ReactNode } from "react";
 import { Navigate } from "../vendor/react-router";

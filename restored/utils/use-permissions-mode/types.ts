@@ -18,6 +18,7 @@ export type PermissionProfileId = string | null;
 export type StateScope = "composer" | "global-default" | string;
 export type PermissionStateTarget = "draft" | "global-default" | ConversationId;
 export type PermissionProfile = {
+  allowed?: boolean;
   id: string;
   [key: string]: unknown;
 };
@@ -63,6 +64,7 @@ export type ThreadPermissionSelection = {
 export type PermissionConfigData = {
   isConfigDataPending: boolean;
   isGuardianApprovalEnabledByStatsig: boolean;
+  isProjectless?: boolean;
   requirements: ConfigRequirements;
   resolvedConfig: ResolvedConfig;
 };

@@ -44,10 +44,12 @@ export function selectAvailablePermissionProfiles(
   configuredDefaultProfileId: string | null,
 ) {
   const allowedPermissionProfiles = requirements?.allowedPermissionProfiles;
-  const availableProfiles =
-    allowedPermissionProfiles == null
-      ? profiles
-      : profiles.filter(({ id }) => allowedPermissionProfiles[id] === true);
+  const availableProfiles = profiles.filter(
+    ({ allowed, id }) =>
+      allowed === true &&
+      (allowedPermissionProfiles == null ||
+        allowedPermissionProfiles[id] === true),
+  );
   const configuredDefaultIsAvailable = availableProfiles.some(
     ({ id }) => id === configuredDefaultProfileId,
   );

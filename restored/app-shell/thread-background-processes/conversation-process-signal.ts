@@ -1,15 +1,21 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~hotkey-window-thread-page~thread-app-shell-ch~ou5otpha-1Hh4BDD9.js
-// Signal placeholder for the active conversation process row selector.
-import {
-  _appScopeC as createAppScopeSelector,
-  appScopeRoot,
-} from "../../boundaries/app-scope";
+// Current export provenance: ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
+// The source initializer builds the cross-host conversation inventory consumed
+// by command-execution collection. Its exact computed selector is restored in
+// the heartbeat/process shared module so both features use one state graph.
+import { allThreadCommandExecutionsSignal } from "../../automation/heartbeat-automation-eligibility/command-executions";
 
-import type { ConversationProcessRow } from "./types";
+export const conversationProcessInventorySignal =
+  allThreadCommandExecutionsSignal;
 
-export const conversationProcessRowsSignal = createAppScopeSelector(
-  appScopeRoot,
-  () => [] as ConversationProcessRow[],
-);
+/** @deprecated Use conversationProcessInventorySignal. */
+export const conversationProcessRowsSignal = conversationProcessInventorySignal;
 
 export function initActiveConversationProcessRowsChunk() {}
+
+/**
+ * Initializes the selector that inventories process-bearing conversations for
+ * every connected host. The target chunk exports this module initializer even
+ * though the selector itself remains private to the process-manager feature.
+ */
+export function initConversationProcessInventoryChunk(): void {}

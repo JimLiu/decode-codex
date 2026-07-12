@@ -2,17 +2,12 @@
 // Current conversational-onboarding plugin task output acceptance. These tasks
 // report text plus a URL and track execution completion when accepted.
 
-import * as zodRuntime from "../boundaries/src-l0hb-mz-p";
 import { trackConversationalOnboardingExecutionCompleted } from "./conversational-onboarding-analytics";
 import type { ConversationalOnboardingTaskId } from "./conversational-onboarding-task-registry";
 
-const { srcAa: zString, srcKa: zStrictObject, srcXa: zLiteral } = zodRuntime;
-
-export type ConversationalOnboardingPluginTaskOutput = {
-  outputType: "text";
-  output: string;
-  url: string;
-};
+export type ConversationalOnboardingPluginTaskOutput =
+  | { outcome: "completed"; output: string; url: string }
+  | { outcome: "not_completed"; output: string };
 
 type ConversationalOnboardingPluginTaskSelection = {
   selectedTask: ConversationalOnboardingTaskId;
@@ -27,23 +22,58 @@ type ContentItem = {
   text?: string;
 };
 
-const pluginTaskOutputSchema = zStrictObject({
-  outputType: zLiteral("text"),
-  output: zString()
-    .trim()
-    .min(1)
-    .describe(
-      "For calendar tasks, the formatted date and time that was held. For messaging tasks, a short confirmation.",
-    ),
-  url: zString()
-    .url()
-    .describe("The URL of the created calendar event or sent message."),
-});
+function parsePluginTaskOutput(
+  value: unknown,
+  allowEmptyCompletedOutput = false,
+): ConversationalOnboardingPluginTaskOutput | null {
+  if (value == null || typeof value !== "object") return null;
+  const input = value as Record<string, unknown>;
+  const output = typeof input.output === "string" ? input.output.trim() : "";
+  if (input.outcome === "not_completed") {
+    return output.length > 0 ? { outcome: "not_completed", output } : null;
+  }
+  if (
+    input.outcome !== "completed" ||
+    typeof input.url !== "string" ||
+    (!allowEmptyCompletedOutput && output.length === 0)
+  ) {
+    return null;
+  }
+  try {
+    new URL(input.url);
+  } catch {
+    return null;
+  }
+  return { outcome: "completed", output, url: input.url };
+}
 
-const acceptedPluginTaskOutputSchema = zStrictObject({
-  accepted: zLiteral(true),
-  result: pluginTaskOutputSchema,
-});
+export const conversationalOnboardingCompletionTool = {
+  name: "complete_conversational_onboarding_task",
+  description:
+    "Report a terminal plugin-based conversational onboarding task outcome before the final response. Use completed with a concise, user-facing output and the created or affected resource URL when the intended action happened. Use not_completed with a friendly, first-person, user-facing sentence when execution succeeded but the intended result could not be achieved.",
+  inputSchema: {
+    type: "object",
+    oneOf: [
+      {
+        properties: {
+          outcome: { const: "completed" },
+          output: { type: "string" },
+          url: { type: "string", format: "uri" },
+        },
+        required: ["outcome", "output", "url"],
+        additionalProperties: false,
+      },
+      {
+        properties: {
+          outcome: { const: "not_completed" },
+          output: { type: "string" },
+        },
+        required: ["outcome", "output"],
+        additionalProperties: false,
+      },
+    ],
+  },
+};
 
 const taskSelectionByConversationId = new Map<
   string,
@@ -100,13 +130,13 @@ function readConversationalOnboardingPluginTaskOutput({
   const selection = taskSelectionByConversationId.get(conversationId);
   if (selection == null) return null;
 
-  const parsedOutput = pluginTaskOutputSchema.safeParse(argumentsValue);
-  if (!parsedOutput.success) return null;
+  const parsedOutput = parsePluginTaskOutput(argumentsValue);
+  if (parsedOutput == null) return null;
 
   taskSelectionByConversationId.delete(conversationId);
   completedConversationIds.add(conversationId);
   return {
-    completion: parsedOutput.data as ConversationalOnboardingPluginTaskOutput,
+    completion: parsedOutput,
     selectedTask: selection.selectedTask,
   };
 }
@@ -120,10 +150,17 @@ export function parseAcceptedConversationalOnboardingPluginTaskResult(
   if (inputText == null) return null;
   try {
     const parsedJson = JSON.parse(inputText) as unknown;
-    const acceptedResult = acceptedPluginTaskOutputSchema.safeParse(parsedJson);
-    return acceptedResult.success
-      ? (acceptedResult.data.result as ConversationalOnboardingPluginTaskOutput)
-      : null;
+    if (
+      parsedJson == null ||
+      typeof parsedJson !== "object" ||
+      (parsedJson as { accepted?: unknown }).accepted !== true
+    ) {
+      return null;
+    }
+    return parsePluginTaskOutput(
+      (parsedJson as { result?: unknown }).result,
+      true,
+    );
   } catch {
     return null;
   }

@@ -25,6 +25,7 @@ import type {
   PermissionConfigData,
   ThreadDetailLevel,
 } from "./types";
+import { resolveProjectlessDefaultAgentMode } from "./target-permission-rules";
 
 function getFirstAvailableNonCustomMode(agentModes: AgentMode[]): AgentMode {
   const firstMode = getFirstNonCustomAgentMode(agentModes);
@@ -145,6 +146,17 @@ export function getDetailLevelDefaultAgentMode(
   }
 }
 
+/** Exact D4eTO0KG default used by the target oU permissions dropdown. */
+export function getProjectlessDefaultAgentMode({
+  isProjectless,
+  requirements,
+}: Pick<PermissionConfigData, "isProjectless" | "requirements">): AgentMode {
+  return resolveProjectlessDefaultAgentMode(
+    isProjectless === true,
+    isAgentModeAllowedByRequirements("granular", requirements),
+  );
+}
+
 export function canUseWorkspaceWriteOnRequest(
   requirements: ConfigRequirements,
 ) {
@@ -189,6 +201,25 @@ export function getConfigAwareDefaultAgentMode(
     (allowedBaseModes.includes("full-access")
       ? "full-access"
       : detailDefaultMode)
+  );
+}
+
+/** Target D4eTO0KG config-aware default; unlike the legacy path this is projectless-driven. */
+export function getTargetConfigAwareDefaultAgentMode(
+  configData: PermissionConfigData,
+): AgentMode {
+  const projectlessDefaultMode = getProjectlessDefaultAgentMode(configData);
+  if (canUseWorkspaceWriteOnRequest(configData.requirements)) {
+    return projectlessDefaultMode;
+  }
+  const allowedBaseModes = getAllowedBaseAgentModes(
+    configData.requirements,
+  ) as AgentMode[];
+  return (
+    allowedBaseModes.find((agentMode) => agentMode !== "full-access") ??
+    (allowedBaseModes.includes("full-access")
+      ? "full-access"
+      : projectlessDefaultMode)
   );
 }
 

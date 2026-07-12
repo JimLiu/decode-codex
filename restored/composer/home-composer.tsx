@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~new-thread-panel-page~appgen-library-page~hot~djo67r4n-CrVrqCBe.js
+// Current export provenance: ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Home page composer. Renders the shared new-thread composer body inside a
 // composer scope provider and wires up submit/stop handlers, collaboration
 // modes, service-tier settings, and the above-composer portals used by the home
@@ -108,6 +109,8 @@ export interface HomeComposerProps {
   localWorkspaceMaterialization?: LocalWorkspaceMaterialization;
   onCreateSideConversation?: (...args: unknown[]) => void;
 }
+
+export function initHomeComposerChunk(): void {}
 
 interface NewThreadComposerScopeProviderProps {
   children: ReactNode;

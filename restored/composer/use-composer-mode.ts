@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~new-thread-panel-page~appgen-library-page~hot~djo67r4n-CrVrqCBe.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Resolves the effective composer mode from the requested mode plus the computed
 // availability (local/worktree/cloud) and cloud access. While availability is
 // still loading the requested mode is kept; an unavailable mode falls back.
@@ -12,6 +13,7 @@ export interface UseComposerModeInput {
   fallbackMode: ComposerMode;
   isAvailabilityLoading: boolean;
   isCloudAvailable: boolean;
+  isEverydayWorkMode?: boolean;
   isLocalAvailable: boolean;
   isWorktreeAvailable: boolean;
 }
@@ -22,9 +24,11 @@ export function useComposerMode({
   fallbackMode,
   isAvailabilityLoading,
   isCloudAvailable,
+  isEverydayWorkMode = false,
   isLocalAvailable,
   isWorktreeAvailable,
 }: UseComposerModeInput): ComposerMode {
+  if (isEverydayWorkMode) return "local";
   if (composerMode === "cloud" && cloudAccess !== "enabled")
     return fallbackMode;
   if (isAvailabilityLoading) return composerMode;

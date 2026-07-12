@@ -9,7 +9,6 @@ import { hostMessageBridge } from "../runtime/app-main-host-runtime";
 import { useAuth } from "../auth/use-auth";
 import { useLocation } from "../conversations/local-conversation-route-runtime";
 import {
-  appRootScope,
   hasPreviouslyCompletedOnboardingAtom,
   logWorkspaceOnboardingEvent,
   onboardingForcedOverrideSignal,
@@ -18,7 +17,6 @@ import {
   RouteOutlet,
   RouteRedirect,
   shouldAutoCompleteWorkspaceOnboarding,
-  useAtomValue,
   useFinalOnboardingStep,
   useScope,
   useSignalValue,
@@ -79,7 +77,7 @@ function resolveOnboardingTarget({
 }
 
 export function AppOnboardingRedirectGate(): React.JSX.Element {
-  const scope = useScope(appRootScope);
+  const scope = useScope();
   const location = useLocation();
   const auth = useAuth();
   const finalStep = useFinalOnboardingStep();
@@ -87,7 +85,7 @@ export function AppOnboardingRedirectGate(): React.JSX.Element {
   const projectlessOnboardingCompleted = useSignalValue(
     projectlessOnboardingCompletedSignal,
   );
-  const hasPreviouslyCompletedOnboarding = useAtomValue(
+  const hasPreviouslyCompletedOnboarding = useSignalValue<boolean | null>(
     hasPreviouslyCompletedOnboardingAtom,
   );
   const hasNavigatedRef = useRef(false);
@@ -95,7 +93,10 @@ export function AppOnboardingRedirectGate(): React.JSX.Element {
     forcedOverrideSetting !== "auto" ||
     auth.authMethod != null ||
     auth.requiresAuth === false;
-  const workspaceRootsQuery = useAtomValue(workspaceRootsQueryAtom);
+  const workspaceRootsQuery = useSignalValue<{
+    data?: { roots: unknown[] };
+    isLoading: boolean;
+  }>(workspaceRootsQueryAtom);
   const forcedOverride: OnboardingTarget =
     forcedOverrideSetting === "auto" ? null : forcedOverrideSetting;
   const onboardingTarget = resolveOnboardingTarget({

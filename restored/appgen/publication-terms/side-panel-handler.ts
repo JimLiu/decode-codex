@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~automations-page-BfqUlSo6.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Opens workspace resources into the app-shell side panel for publication terms/resource links.
 import { once } from "../../runtime/commonjs-interop";
 import {

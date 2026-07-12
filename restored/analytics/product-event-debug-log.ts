@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~automations-page-Bc0ZtIBr.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // In-memory debug log of structured product-analytics events. Keeps a bounded
 // ring buffer of the most recent entries (exposed to React via
 // useSyncExternalStore) plus a larger bounded map of still-pending entries so an

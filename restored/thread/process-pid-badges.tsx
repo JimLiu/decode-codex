@@ -45,7 +45,7 @@ interface OpenProcessManagerRequest {
   requestId: number;
 }
 
-const openProcessManagerRequestSignal =
+export const openProcessManagerRequestSignal =
   createScopedSignal<OpenProcessManagerRequest | null>(
     appStoreScope,
     () => null,

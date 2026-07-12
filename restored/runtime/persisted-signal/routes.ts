@@ -3,6 +3,7 @@
 import { matchPath } from "../../vendor/react-router";
 import {
   getDraftThreadLocationIdForEntrypoint,
+  isClientThreadId,
   normalizeConversationId,
   toLocalThreadLocationId,
   toRemoteThreadLocationId,
@@ -17,6 +18,7 @@ const LOCAL_THREAD_PATH_PATTERN = "/local/:conversationId";
 const HOTKEY_LOCAL_THREAD_PATH_PATTERN =
   "/hotkey-window/thread/:conversationId";
 const REMOTE_THREAD_PATH_PATTERN = "/remote/:taskId";
+const CHATGPT_THREAD_PATH_PATTERN = "/work/conversation/:conversationId";
 const HOTKEY_REMOTE_THREAD_PATH_PATTERN = "/hotkey-window/remote/:taskId";
 const HOTKEY_NEW_THREAD_PATH = "/hotkey-window/new-thread";
 export function getRouteThreadLocationId(routeLocation: RouteLocation): string {
@@ -31,6 +33,8 @@ export function getRouteThreadLocationId(routeLocation: RouteLocation): string {
       });
     case "local-thread":
       return toLocalThreadLocationId(routeLocation.conversationId);
+    case "client-local-thread":
+      return routeLocation.clientThreadId;
     case "remote-thread":
       return toRemoteThreadLocationId(routeLocation.taskId);
     case "chatgpt-thread":
@@ -58,6 +62,8 @@ export function getRouteThreadId(routeLocation: RouteLocation): string | null {
       });
     case "local-thread":
       return routeLocation.conversationId;
+    case "client-local-thread":
+      return routeLocation.clientThreadId;
     case "chatgpt-thread":
       return routeLocation.conversationId;
     case "remote-thread":
@@ -76,8 +82,20 @@ export function parseRouteLocation({
     matchPath(HOTKEY_LOCAL_THREAD_PATH_PATTERN, pathname)?.params
       .conversationId;
   if (localConversationId != null) {
+    const normalizedConversationId =
+      normalizeConversationId(localConversationId);
+    if (isClientThreadId(normalizedConversationId)) {
+      return {
+        clientThreadId: normalizedConversationId,
+        pathname,
+        projectContext: parseProjectRouteContext(search),
+        routeKind: "client-local-thread",
+        routeTemplate,
+        search,
+      };
+    }
     return {
-      conversationId: normalizeConversationId(localConversationId),
+      conversationId: normalizedConversationId,
       pathname,
       projectContext: parseProjectRouteContext(search),
       routeKind: "local-thread",
@@ -95,6 +113,17 @@ export function parseRouteLocation({
       routeTemplate,
       search,
       taskId: remoteTaskId,
+    };
+  }
+  const chatGptConversationId = matchPath(CHATGPT_THREAD_PATH_PATTERN, pathname)
+    ?.params.conversationId;
+  if (chatGptConversationId != null) {
+    return {
+      conversationId: chatGptConversationId,
+      pathname,
+      routeKind: "chatgpt-thread",
+      routeTemplate,
+      search,
     };
   }
   if (pathname === "/projects") {

@@ -1,4 +1,4 @@
-// Restored from ref/webview/assets/local-conversation-thread-BwqAGxoz.js
+// Restored from ref/webview/assets/local-conversation-page-BU8CFfWN.js
 // Pull request side-panel overview section and reviewer badges.
 import type { ReactElement, SVGProps } from "react";
 import { GitBranchIcon, initGitBranchIcon } from "../../icons/git-branch-icon";
@@ -83,7 +83,7 @@ export type PullRequestSidePanelOverviewSectionProps = {
   hostId: string;
   item: PullRequestBoardItem;
   mergeBlocker: PullRequestMergeBlocker;
-  repo: unknown;
+  repo: string | null;
 };
 
 export function PullRequestSidePanelOverviewSection({
@@ -351,7 +351,7 @@ function PullRequestOverviewMergeStatusLabel({
 type PullRequestOverviewReviewersRowProps = {
   hostId: string;
   item: PullRequestBoardItem;
-  repo: unknown;
+  repo: string | null;
   reviewers?: PullRequestReviewers | null;
 };
 
@@ -367,6 +367,17 @@ function PullRequestOverviewReviewersRow({
   let icon = (
     <PullRequestReviewerPlaceholderIcon className="icon-sm shrink-0 text-token-text-tertiary" />
   );
+  if (reviewerBadgeModels.length === 0 && canRequestReviewers) {
+    return (
+      <RequestPullRequestReviewersButton
+        hostId={hostId}
+        item={item}
+        pendingReviewerLogins={reviewers?.requested ?? []}
+        repo={repo}
+        triggerVariant="text"
+      />
+    );
+  }
   let labelPrefix = (
     <span className="shrink-0">
       <FormattedMessage

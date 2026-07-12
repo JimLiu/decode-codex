@@ -6,6 +6,8 @@ export {
   getDetailLevelDefaultAgentMode,
   canUseWorkspaceWriteOnRequest,
   getConfigAwareDefaultAgentMode,
+  getProjectlessDefaultAgentMode,
+  getTargetConfigAwareDefaultAgentMode,
   resolveDefaultAgentModeForHost,
   isConfigDrivenPermissionStateEnabled,
   isConfigDrivenPermissionModeUiEnabled,

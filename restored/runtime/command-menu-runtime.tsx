@@ -41,6 +41,14 @@ type CommandMenuStore = {
 export const commandMenuRegistrationsSignal = createAppScopeSignal<
   CommandMenuRegistration[]
 >(appScopeRoot, []);
+export type CommandMenuNavigationFrame = {
+  id: string;
+  searchPlaceholder: string;
+  title: string;
+};
+export const commandMenuNavigationStackSignal = createAppScopeSignal<
+  CommandMenuNavigationFrame[]
+>(appScopeRoot, []);
 export const FIRST_COMMAND_ITEM_VALUE = "command-menu-first-chat-item";
 export const CommandMenuList = Command;
 export const CommandMenuGroup = Command.Group;

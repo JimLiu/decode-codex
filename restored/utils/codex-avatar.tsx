@@ -1,9 +1,11 @@
 // Restored from ref/webview/assets/codex-avatar-BvRO-FvR.js
 // Updated with exports from ref/webview/assets/codex-avatar-Bz6TO2Qk.js.
+// Updated for ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js and codex-avatar-CKI2lXCG.js.
 // codex-avatar-BvRO-FvR chunk restored from the Codex webview bundle.
 import clsx from "clsx";
 import React from "react";
 import { useReducedMotion } from "./use-reduced-motion";
+import { getAvatarSpriteRowCount } from "./avatar-sprite-version";
 type AvatarFrame = {
   columnIndex: number;
   frameDurationMs: number;
@@ -14,24 +16,24 @@ type AvatarAnimation = {
   loopStartIndex: number | null;
 };
 const spriteUrls = {
-  bsod: "" + new URL("bsod-spritesheet-v4-BRrRVy1T.webp", import.meta.url).href,
+  bsod: "" + new URL("bsod-spritesheet-v5-DMVBNs4E.webp", import.meta.url).href,
   codex:
-    "" + new URL("codex-spritesheet-v4-Bl6P89d_.webp", import.meta.url).href,
+    "" + new URL("codex-spritesheet-v6-BRBFriCM.webp", import.meta.url).href,
   dewey:
-    "" + new URL("dewey-spritesheet-v4-gAYk_M9g.webp", import.meta.url).href,
+    "" + new URL("dewey-spritesheet-v5-D1KFAW8x.webp", import.meta.url).href,
   fireball:
-    "" + new URL("fireball-spritesheet-v4-BtU8R9Qp.webp", import.meta.url).href,
+    "" + new URL("fireball-spritesheet-v5-CcKkFG0_.webp", import.meta.url).href,
   hoots:
-    "" + new URL("hoots-spritesheet-v4-BYSNdvho.webp", import.meta.url).href,
+    "" + new URL("hoots-spritesheet-v8-hys0ZOs6.webp", import.meta.url).href,
   "null-signal":
     "" +
-    new URL("null-signal-spritesheet-v4-CCoTR-8t.webp", import.meta.url).href,
+    new URL("null-signal-spritesheet-v7-B59v4kgD.webp", import.meta.url).href,
   rocky:
-    "" + new URL("rocky-spritesheet-v4-3RlTi26B.webp", import.meta.url).href,
+    "" + new URL("rocky-spritesheet-v5-CXtdFM3V.webp", import.meta.url).href,
   seedy:
-    "" + new URL("seedy-spritesheet-v4-CdlE_fn9.webp", import.meta.url).href,
+    "" + new URL("seedy-spritesheet-v10-A9vkGoq7.webp", import.meta.url).href,
   stacky:
-    "" + new URL("stacky-spritesheet-v4-CaUJd4fY.webp", import.meta.url).href,
+    "" + new URL("stacky-spritesheet-v6-Y0DWcgq_.webp", import.meta.url).href,
 } as const;
 const idleFrames: AvatarFrame[] = [
   {
@@ -85,6 +87,8 @@ type AvatarState = keyof typeof animationFrames;
 type CodexAvatarProps = {
   assetRef?: string | null;
   className?: string;
+  lookFrame?: AvatarFrame | null;
+  spriteVersionNumber?: number;
   spritesheetUrl?: string;
   state?: AvatarState;
 };
@@ -92,15 +96,22 @@ export function initCodexAvatarChunk(): void {}
 export function CodexAvatar({
   assetRef,
   className,
+  lookFrame = null,
+  spriteVersionNumber,
   spritesheetUrl,
   state = "idle",
 }: CodexAvatarProps) {
   const avatarRef = React.useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const resolvedAssetRef = resolveAvatarAssetRef(assetRef);
+  const spriteRowCount = getAvatarSpriteRowCount(
+    spriteVersionNumber ?? (spritesheetUrl == null ? 2 : 1),
+  )!;
   useAvatarSpriteAnimation({
     avatarRef,
+    lookFrame,
     prefersReducedMotion,
+    spriteRowCount,
     state,
   });
   return (
@@ -111,6 +122,7 @@ export function CodexAvatar({
       data-avatar-state={state}
       style={{
         backgroundImage: `url(${spritesheetUrl ?? spriteUrls[resolvedAssetRef]})`,
+        backgroundSize: `800% ${spriteRowCount * 100}%`,
       }}
       aria-hidden="true"
       data-testid="codex-avatar"
@@ -120,17 +132,28 @@ export function CodexAvatar({
 function useAvatarSpriteAnimation({
   avatarRef,
   isAnimationEnabled = true,
+  lookFrame = null,
   prefersReducedMotion,
+  spriteRowCount,
   state = "idle",
 }: {
   avatarRef: React.RefObject<HTMLDivElement | null>;
   isAnimationEnabled?: boolean;
+  lookFrame?: AvatarFrame | null;
   prefersReducedMotion: boolean | null;
+  spriteRowCount: number;
   state?: AvatarState;
 }) {
   React.useEffect(() => {
     const avatar = avatarRef.current;
     if (avatar == null) return undefined;
+    if (lookFrame != null) {
+      avatar.style.backgroundPosition = getFrameBackgroundPosition(
+        lookFrame,
+        spriteRowCount,
+      );
+      return undefined;
+    }
     const animation = getAvatarAnimation(
       state,
       prefersReducedMotion || !isAnimationEnabled,
@@ -140,6 +163,7 @@ function useAvatarSpriteAnimation({
     let timeoutId: number | null = null;
     avatar.style.backgroundPosition = getFrameBackgroundPosition(
       frames[frameIndex],
+      spriteRowCount,
     );
     if (frames.length === 1) return undefined;
     const scheduleNextFrame = () => {
@@ -150,6 +174,7 @@ function useAvatarSpriteAnimation({
             frameIndex = animation.loopStartIndex;
             avatar.style.backgroundPosition = getFrameBackgroundPosition(
               frames[frameIndex],
+              spriteRowCount,
             );
             scheduleNextFrame();
             return;
@@ -160,6 +185,7 @@ function useAvatarSpriteAnimation({
         frameIndex = nextFrameIndex;
         avatar.style.backgroundPosition = getFrameBackgroundPosition(
           frames[frameIndex],
+          spriteRowCount,
         );
         scheduleNextFrame();
       }, frames[frameIndex].frameDurationMs);
@@ -168,7 +194,14 @@ function useAvatarSpriteAnimation({
     return () => {
       if (timeoutId != null) window.clearTimeout(timeoutId);
     };
-  }, [avatarRef, isAnimationEnabled, prefersReducedMotion, state]);
+  }, [
+    avatarRef,
+    isAnimationEnabled,
+    lookFrame,
+    prefersReducedMotion,
+    spriteRowCount,
+    state,
+  ]);
 }
 function getAvatarAnimation(
   state: AvatarState,
@@ -211,8 +244,11 @@ function createAvatarRowFrames(
     }),
   );
 }
-function getFrameBackgroundPosition(frame: AvatarFrame) {
-  return `${(frame.columnIndex / 7) * 100}% ${(frame.rowIndex / 8) * 100}%`;
+function getFrameBackgroundPosition(
+  frame: AvatarFrame,
+  spriteRowCount: number,
+) {
+  return `${(frame.columnIndex / 7) * 100}% ${(frame.rowIndex / (spriteRowCount - 1)) * 100}%`;
 }
 function resolveAvatarAssetRef(assetRef: string | null | undefined) {
   return isAvatarAssetRef(assetRef) ? assetRef : "codex";

@@ -1,4 +1,4 @@
-// Restored from ref/webview/assets/local-conversation-page-C379OsPf.js
+// Restored from ref/webview/assets/local-conversation-page-BU8CFfWN.js
 import React from "react";
 
 import { ChevronRightIcon as DisclosureChevronIcon } from "../../icons/chevron-right-icon";
@@ -136,6 +136,8 @@ import {
 } from "../../app-shell/thread-app-shell-chrome";
 import { BackgroundSubagentsPanel } from "./background-subagents-panel";
 import { LocalConversationDebugPanelReporter } from "./debug-panel";
+import { PendingProjectlessThreadPage } from "./pending-projectless-thread";
+import type { PendingProjectlessThread } from "./route-model";
 import {
   initLocalConversationDiffSummaryEffectsChunk,
   LocalConversationDiffSummaryView,
@@ -412,6 +414,7 @@ type HeartbeatAutomationHeaderButtonProps = { conversationId: string };
 function HeartbeatAutomationHeaderButton({
   conversationId,
 }: HeartbeatAutomationHeaderButtonProps): React.ReactElement | null {
+  const intl = useIntl();
   const { data } = useAppsQuery({ enabled: true }) as {
     data?: { items?: unknown[] };
   };
@@ -428,7 +431,10 @@ function HeartbeatAutomationHeaderButton({
     <AutomationTooltipSurface.Root>
       <AutomationTooltipSurface.Trigger asChild>
         <Button
-          aria-label={automation.title}
+          aria-label={intl.formatMessage({
+            id: "localConversation.header.openHeartbeatAutomation",
+            defaultMessage: "Open scheduled task",
+          })}
           className="size-8"
           size="icon-sm"
           variant="ghost"
@@ -459,7 +465,7 @@ function HeartbeatAutomationNextRunTooltip({
         <div className="mt-1 text-token-text-tertiary">
           <FormattedMessage
             defaultMessage="Next run: {time}"
-            id="localConversation.automation.nextRun"
+            id="localConversation.header.heartbeatAutomationNextRun"
             values={{ time: automation.nextRunAt }}
           />
         </div>
@@ -549,6 +555,20 @@ function LatestTurnComposerPreview({
             "rotate-90": isOpen,
           })}
         />
+        <span className="shrink-0 text-token-description-foreground">
+          {latestTurn.status === "in_progress" ||
+          latestTurn.status === "running" ? (
+            <FormattedMessage
+              id="composer.latestTurn.working"
+              defaultMessage="Working"
+            />
+          ) : (
+            <FormattedMessage
+              id="composer.latestTurn"
+              defaultMessage="Latest turn"
+            />
+          )}
+        </span>
         <span className="min-w-0 flex-1 truncate text-token-text-secondary">
           {previewSummary}
         </span>
@@ -575,7 +595,7 @@ function getLatestTurnPreviewSummary(items: unknown[]): React.ReactNode {
     return (
       <FormattedMessage
         defaultMessage="Working on the latest turn"
-        id="localConversation.latestTurn.working"
+        id="composer.latestTurn.working"
       />
     );
   }
@@ -661,17 +681,28 @@ function LocalConversationThreadPage({
 }
 
 function SummaryPanelHeaderAction(): React.ReactElement {
+  const intl = useIntl();
   const scope = useScope(localConversationRouteScope) as Scope;
   const conversationId = scope.value?.conversationId as string | undefined;
   const pinned = useScopedValue(
     summaryPanelPinnedSignal,
     conversationId,
   ) as boolean;
+  const summaryToggleLabel = pinned
+    ? intl.formatMessage({
+        id: "localConversation.summaryPanel.togglePinned",
+        defaultMessage: "Toggle pinned summary",
+      })
+    : intl.formatMessage({
+        id: "localConversation.summaryPanel.toggle",
+        defaultMessage: "Toggle summary",
+      });
 
   const button = (
     <ThreadSummaryPanelChrome.HeaderButton
-      active={pinned}
+      label={summaryToggleLabel}
       onClick={() => toggleSummaryPanel(scope)}
+      pressed={pinned}
     />
   );
 
@@ -820,7 +851,7 @@ function ClientLocalThreadRoute(): React.ReactElement {
   const pendingStart = useScopedValue(
     pendingProjectlessLocalConversationSignal,
     clientThreadId,
-  ) as { title?: string } | null;
+  ) as PendingProjectlessThread | null;
   const navigate = useStableCallback((path: string) => {
     scope.set(appScope, { path });
   });
@@ -836,6 +867,15 @@ function ClientLocalThreadRoute(): React.ReactElement {
 
   if (!clientThreadId) {
     return <Navigate replace to="/" />;
+  }
+
+  if (pendingStart != null) {
+    return (
+      <PendingProjectlessThreadPage
+        onBack={() => scope.set(appScope, { path: "/" })}
+        pendingThread={pendingStart}
+      />
+    );
   }
 
   return (
@@ -867,7 +907,7 @@ function PendingWorktreeLocalConversationPage({
 }
 
 const initLocalConversationPageChunk = once(() => {
-  getChunkModuleExports("local-conversation-page-C379OsPf");
+  getChunkModuleExports("local-conversation-page-BU8CFfWN");
   initReactRuntime();
   initScopeRuntime();
   initRouteScope();

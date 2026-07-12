@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/appshot-availability-BgG_Trde.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Appshot availability is gated by platform, Statsig, and per-host config requirements.
 import { featureGateSignal as readStatsigGate } from "../../runtime/feature-gate-runtime";
 import {
@@ -43,4 +44,6 @@ const selectedHostAppshotAvailability = createAppScopeSelector(
   ({ get }: { get: <Value>(signal: unknown, key?: unknown) => Value }) =>
     get(appshotAvailabilityByHost, get(selectedHostIdSignal)),
 );
+export function initAppshotAvailabilityChunk(): void {}
+
 export { appshotAvailabilityByHost, selectedHostAppshotAvailability };

@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~new-thread-panel-page~onboarding-page~login-r~ehxf5gah-DKrCkXP8.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Summary hook that decides whether Windows sandbox setup or update is required.
 import * as React from "react";
 

@@ -9,6 +9,7 @@ import {
 } from "../boundaries/app-scope";
 import {
   resolvedThreadLocationIdAtom,
+  getRouteThreadLocationId,
   routeScope,
   threadScope,
   type RouteLocation,
@@ -68,7 +69,7 @@ export function RouteScopeProvider({
 }: RouteScopeProviderProps): React.ReactElement {
   const clientThreadId = appScopeA(
     resolvedThreadLocationIdAtom,
-    route,
+    getRouteThreadLocationId(route),
   ) as string;
   const threadScopeValue = useMemo<ThreadRouteScopeValue>(
     () => ({

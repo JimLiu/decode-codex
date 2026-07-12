@@ -22,6 +22,11 @@ export type LocalThreadRouteLocation = BaseRouteLocation & {
   conversationId: string;
   projectContext: ProjectRouteContext | null;
 };
+export type ClientLocalThreadRouteLocation = BaseRouteLocation & {
+  routeKind: "client-local-thread";
+  clientThreadId: string;
+  projectContext: ProjectRouteContext | null;
+};
 export type RemoteThreadRouteLocation = BaseRouteLocation & {
   routeKind: "remote-thread";
   taskId: string;
@@ -37,6 +42,7 @@ export type RouteLocation =
   | HomeRouteLocation
   | NewThreadPanelRouteLocation
   | LocalThreadRouteLocation
+  | ClientLocalThreadRouteLocation
   | RemoteThreadRouteLocation
   | ChatGptThreadRouteLocation
   | OtherRouteLocation;

@@ -2,11 +2,12 @@
 // Pure decision logic for whether the current ChatGPT-authenticated account may
 // access a plan-gated surface, plus the set of supported plan types.
 
-import { PlanType } from "../boundaries/onboarding-commons-externals.facade";
+import { PlanType } from "../runtime/plan-type-runtime";
 
 export interface ChatGptPlanAccessInput {
   accountId: string | null;
   accountLoading: boolean;
+  additionalRolloutEnabled?: boolean;
   authLoading: boolean;
   authMethod: string | null;
   authenticatedAccountId: string | null;
@@ -41,6 +42,8 @@ export const SUPPORTED_CHATGPT_PLAN_TYPES: readonly unknown[] = [
   PlanType.ENTERPRISE_CBP_AUTOMATION,
   PlanType.FINSERV,
   PlanType.EDUCATION_CBP,
+  PlanType.EDU_PLUS,
+  PlanType.EDU_PRO,
   PlanType.QUORUM,
   PlanType.DEPRECATED_ENTERPRISE,
   PlanType.HC,
@@ -67,6 +70,7 @@ export function resolveChatGptPlanAccess(
   const {
     accountId,
     accountLoading,
+    additionalRolloutEnabled,
     authLoading,
     authMethod,
     authenticatedAccountId,
@@ -77,7 +81,8 @@ export function resolveChatGptPlanAccess(
 
   if (!supportedSurface)
     return { status: "denied", reason: "unsupported-surface" };
-  if (!rolloutEnabled) return { status: "denied", reason: "rollout-disabled" };
+  if (!rolloutEnabled && !additionalRolloutEnabled)
+    return { status: "denied", reason: "rollout-disabled" };
   if (authLoading && authMethod == null) return { status: "loading" };
   if (authMethod !== "chatgpt")
     return { status: "denied", reason: "not-chatgpt-auth" };

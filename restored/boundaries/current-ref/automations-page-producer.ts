@@ -76,9 +76,11 @@ export { ProjectIcon } from "../../composer/project-selector/icons/project-icon"
 export { ComposerProjectSelector } from "../../composer/project-selector/project-selector";
 export {
   initRemoteHostedPipStateChunk,
-  remoteHostedPipAnyStreamActiveSignal,
-  remoteHostedPipVisibleSignal,
-} from "../../conversations/remote-hosted-pip/state";
+  isRemoteHostedPipThreadVisibleSignal,
+  remoteHostedPipHiddenThreadIdsSignal,
+  remoteHostedPipStreamActiveSignal,
+  updateRemoteHostedPipHiddenThreadIds,
+} from "../../features/remote-hosted-pip/state";
 export { initAvatarOverlayOpenStateChunk } from "../../features/avatar-overlay-open-state";
 export { initKeyboardShortcutsDialogChunk } from "../../features/keyboard-shortcuts";
 export {

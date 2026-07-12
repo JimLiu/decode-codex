@@ -19,6 +19,9 @@ export interface OpenBrowserTabOptions {
 }
 
 export interface OpenOrCreateBrowserTabOptions {
+  active?: boolean;
+  adoptionLease?: unknown;
+  adoptedWebContentsId?: number | null;
   browserConversationId?: string | null;
   browserHostDisplayName?: string;
   browserTabId?: string;

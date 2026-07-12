@@ -1,5 +1,6 @@
 // Restored from ref/webview/assets/use-fast-mode-personalized-estimate-BHhOBo0i.js
 // Also covers ref/webview/assets/app-initial~app-main~new-thread-panel-page~home-announcements~upgrade-plan-dialog-LPN09Qmo.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // use-fast-mode-personalized-estimate-BHhOBo0i chunk restored from the Codex webview bundle.
 import { useAtom } from "jotai";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -172,15 +173,15 @@ const fastModePersonalizedEstimateMessages = defineMessages({
   },
   threadCountOne: {
     id: "codex.fastModeHomeBanner.threadCount.one",
-    defaultMessage: "{count} chat",
+    defaultMessage: "{count} task",
     description:
-      "Thread count label used in the Fast mode home banner for a single thread",
+      "Task count label used in the Fast mode home banner for a single task",
   },
   threadCountOther: {
     id: "codex.fastModeHomeBanner.threadCount.other",
-    defaultMessage: "{count} chats",
+    defaultMessage: "{count} tasks",
     description:
-      "Thread count label used in the Fast mode home banner for multiple threads",
+      "Task count label used in the Fast mode home banner for multiple tasks",
   },
   durationHoursLabel: {
     id: "codex.fastModeHomeBanner.duration.hoursLabel",

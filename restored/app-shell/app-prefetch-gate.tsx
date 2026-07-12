@@ -6,10 +6,13 @@
 import React from "react";
 import { preloadDynamicImport } from "../runtime/dynamic-module-preload";
 import { lazyLoadWithSuspense } from "../runtime/appgen-library-hot-producer-runtime";
+import {
+  getNextAppPrefetchStage,
+  MAX_APP_PREFETCH_STAGE,
+} from "./app-prefetch-stages";
 
 const APP_PREFETCH_DELAY_MS = 5000;
 const APP_PREFETCH_IDLE_TIMEOUT_MS = 2000;
-
 const LazyAppPrefetchImpl = lazyLoadWithSuspense(async () => {
   const loadedModule = await preloadDynamicImport(
     () =>
@@ -23,15 +26,15 @@ const LazyAppPrefetchImpl = lazyLoadWithSuspense(async () => {
 });
 
 export function AppPrefetchGate() {
-  const [shouldPrefetch, setShouldPrefetch] = React.useState(false);
+  const [stage, setStage] = React.useState(0);
 
   React.useEffect(() => {
     let cancelPendingIdle: (() => void) | undefined;
-    const delayTimeout = globalThis.setTimeout(() => {
+    const scheduleIdleStage = () => {
       const requestIdle = window.requestIdleCallback?.bind(window);
       const cancelIdle = window.cancelIdleCallback?.bind(window);
       const startPrefetch = () => {
-        setShouldPrefetch(true);
+        setStage(getNextAppPrefetchStage(stage));
       };
       if (requestIdle && cancelIdle) {
         const idleHandle = requestIdle(startPrefetch, {
@@ -46,14 +49,25 @@ export function AppPrefetchGate() {
       cancelPendingIdle = () => {
         globalThis.clearTimeout(fallbackTimeout);
       };
-    }, APP_PREFETCH_DELAY_MS);
+    };
+
+    if (stage >= MAX_APP_PREFETCH_STAGE) return;
+    if (stage > 0) {
+      scheduleIdleStage();
+      return () => cancelPendingIdle?.();
+    }
+
+    const initialDelayTimeout = globalThis.setTimeout(
+      scheduleIdleStage,
+      APP_PREFETCH_DELAY_MS,
+    );
 
     return () => {
-      globalThis.clearTimeout(delayTimeout);
+      globalThis.clearTimeout(initialDelayTimeout);
       cancelPendingIdle?.();
     };
-  }, []);
+  }, [stage]);
 
-  if (!shouldPrefetch) return null;
-  return <LazyAppPrefetchImpl />;
+  if (stage === 0) return null;
+  return <LazyAppPrefetchImpl stage={stage} />;
 }

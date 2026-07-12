@@ -13,6 +13,7 @@ import {
   WRITE_SETTINGS_TOOL_NAME,
 } from "../settings/settings-tool-definitions";
 import { modelListFilter } from "../utils/model-list-filter";
+import { readThreadTerminalToolDefinition } from "./read-thread-terminal-tool";
 
 type JsonSchemaObject = {
   additionalProperties?: boolean;
@@ -43,21 +44,8 @@ const emptyInputSchema: JsonSchemaObject = {
 export const buildOpenInCodexTool = openInCodexTool;
 export const buildNavigateToCodexPageTool = navigateToCodexPageTool;
 
-export const alwaysAvailableCodexTool: ToolDefinition = {
-  name: "sleep",
-  description:
-    "Pause briefly before continuing. Use this only when waiting is required for the user's request, such as allowing background work or UI state to settle.",
-  inputSchema: {
-    type: "object",
-    properties: {
-      durationMs: {
-        type: "number",
-        description: "Milliseconds to wait before continuing.",
-      },
-    },
-    additionalProperties: false,
-  },
-};
+export const alwaysAvailableCodexTool: ToolDefinition =
+  readThreadTerminalToolDefinition;
 
 export const experimentalFileToolDefinition: ToolDefinition = {
   name: loadWorkspaceDependenciesToolName,

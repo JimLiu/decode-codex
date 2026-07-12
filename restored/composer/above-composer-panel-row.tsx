@@ -1,5 +1,6 @@
 // Restored from ref/webview/assets/above-composer-panel-row-B4ykE4a7.js
 // Also covers ref/webview/assets/app-initial~app-main~remote-conversation-page~new-thread-panel-page~appgen-library-page~hot~ji9pfk68-Zbu9owWw.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Composer tray wrappers and comment attachment grouping helpers.
 import React, {
   createContext,

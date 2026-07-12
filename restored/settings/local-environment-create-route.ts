@@ -1,10 +1,12 @@
 // Restored from ref/webview/assets/app-initial~app-main~automations-page-BfqUlSo6.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Route helpers for creating local environment settings entries.
 export const LOCAL_ENVIRONMENT_CREATE_ROUTE =
   "/settings/local-environments/create";
 
 export type LocalEnvironmentCreateRouteParams = {
   hostId: string;
+  reopenStableWorktreeId?: string;
   returnTo: string;
 };
 
@@ -34,11 +36,13 @@ export function parseLocalEnvironmentCreateRoute(
   params: Partial<LocalEnvironmentCreateRouteParams>,
 ): LocalEnvironmentCreateRouteState | null {
   const hostId = params.hostId;
+  const reopenStableWorktreeId = params.reopenStableWorktreeId;
   const returnTo = params.returnTo;
   const workspaceRoot = searchParams.get("workspaceRoot");
   if (
     hostId == null ||
     hostId.length === 0 ||
+    (reopenStableWorktreeId != null && reopenStableWorktreeId.length === 0) ||
     returnTo == null ||
     !isSafeAbsoluteReturnPath(returnTo) ||
     workspaceRoot == null ||
@@ -53,6 +57,7 @@ export function parseLocalEnvironmentCreateRoute(
   return {
     configPath,
     hostId,
+    ...(reopenStableWorktreeId == null ? {} : { reopenStableWorktreeId }),
     returnTo,
     workspaceRoot,
   };

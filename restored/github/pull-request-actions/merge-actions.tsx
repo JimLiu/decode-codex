@@ -1,4 +1,4 @@
-// Restored from ref/webview/assets/pull-request-check-rows-B2iGS9CB.js
+// Restored from ref/webview/assets/local-conversation-page-BU8CFfWN.js
 // Pull request merge, auto-merge, and draft-state controls.
 import { useState } from "react";
 import { once } from "../../runtime/commonjs-interop";
@@ -49,7 +49,7 @@ type PullRequestMergeRequest = {
   headBranch?: string | null;
   hostId?: string | null;
   number?: number | null;
-  repo?: unknown;
+  repo?: string | null;
 };
 
 export type PullRequestMergeActionsProps = {
@@ -402,56 +402,84 @@ function PullRequestSidePanelMergeControls({
   }
   if (isAutoMergeEnabled) {
     return (
-      <div className="inline-flex h-token-button-composer items-center gap-1 self-start rounded-lg bg-token-foreground/5 px-2 text-base leading-[18px] text-token-text-secondary">
-        <span
-          aria-hidden={true}
-          className="size-2.5 rounded-full bg-token-charts-green"
-        />
-        <FormattedMessage
-          id="pullRequestsPage.detail.actions.autoMerge.status"
-          defaultMessage="Auto-merge"
-          description="Label for the pull request auto-merge control"
-        />
-        <Button
-          aria-label="Disable auto-merge"
-          color="ghostMuted"
-          disabled={autoMergeDisabled}
-          size="iconSm"
-          onClick={() => onAutoMergeChange(false)}
-        >
-          <ChevronIcon className="icon-2xs opacity-40" />
-        </Button>
-      </div>
+      <Tooltip
+        tooltipContent={
+          <FormattedMessage
+            id="pullRequestsPage.detail.actions.autoMerge.tooltip"
+            defaultMessage="Branch will be automatically merged when all requirements are met"
+          />
+        }
+      >
+        <div className="inline-flex h-token-button-composer items-center gap-1 self-start rounded-lg bg-token-foreground/5 px-2 text-base leading-[18px] text-token-text-secondary">
+          <span
+            aria-hidden={true}
+            className="size-2.5 rounded-full bg-token-charts-green"
+          />
+          <FormattedMessage
+            id="pullRequestsPage.detail.actions.autoMerge.status"
+            defaultMessage="Auto-merge"
+            description="Label for the pull request auto-merge control"
+          />
+          <Button
+            aria-label="Disable auto-merge"
+            color="ghostMuted"
+            disabled={autoMergeDisabled}
+            size="iconSm"
+            onClick={() => onAutoMergeChange(false)}
+          >
+            <span className="sr-only">
+              <FormattedMessage
+                id="pullRequestsPage.detail.actions.disableAutoMerge"
+                defaultMessage="Disable auto-merge"
+              />
+            </span>
+            <ChevronIcon className="icon-2xs opacity-40" />
+          </Button>
+        </div>
+      </Tooltip>
     );
   }
   return (
-    <div className={classNames("inline-flex items-center gap-1")}>
-      <Button
-        color="secondary"
-        disabled={mergeDisabled}
-        size="toolbar"
-        onClick={onMerge}
-      >
-        <FormattedMessage
-          id={
-            mergeDisabled
-              ? "pullRequestsPage.detail.actions.enableAutoMerge.trigger"
-              : "pullRequestsPage.detail.actions.merge.trigger"
-          }
-          defaultMessage={mergeDisabled ? "Enable auto-merge" : "Merge"}
-          description="Button label for pull request merge actions"
-        />
-      </Button>
-      <Button
-        aria-label="Enable auto-merge"
-        color="ghostMuted"
-        disabled={autoMergeDisabled}
-        size="iconSm"
-        onClick={() => onAutoMergeChange(true)}
-      >
+    <details className={classNames("relative inline-flex items-center gap-1")}>
+      <summary className="flex cursor-interaction list-none items-center gap-1 rounded-md bg-token-bg-secondary px-2 py-1.5 text-sm">
+        {mergeDisabled ? (
+          <FormattedMessage
+            id="pullRequestsPage.detail.actions.autoMerge.trigger"
+            defaultMessage="Auto-merge"
+          />
+        ) : (
+          <FormattedMessage
+            id="pullRequestsPage.detail.actions.merge.trigger"
+            defaultMessage="Merge"
+          />
+        )}
         <ChevronIcon className="icon-2xs text-token-input-placeholder-foreground" />
-      </Button>
-    </div>
+      </summary>
+      <div className="absolute end-0 top-full z-10 mt-1 min-w-36 rounded-md border border-token-border-default bg-token-bg-primary p-1 shadow-lg">
+        <button
+          className="w-full rounded px-2 py-1 text-start text-sm hover:bg-token-bg-secondary disabled:opacity-50"
+          disabled={mergeDisabled}
+          onClick={onMerge}
+          type="button"
+        >
+          <FormattedMessage
+            id="pullRequestsPage.detail.actions.merge.menuItem"
+            defaultMessage="Merge"
+          />
+        </button>
+        <button
+          className="w-full rounded px-2 py-1 text-start text-sm hover:bg-token-bg-secondary disabled:opacity-50"
+          disabled={autoMergeDisabled}
+          onClick={() => onAutoMergeChange(true)}
+          type="button"
+        >
+          <FormattedMessage
+            id="pullRequestsPage.detail.actions.autoMerge.menuItem"
+            defaultMessage="Auto-merge"
+          />
+        </button>
+      </div>
+    </details>
   );
 }
 

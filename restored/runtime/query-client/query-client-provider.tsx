@@ -1,5 +1,6 @@
 // Restored from ref/webview/assets/app-CAW031s_.js
-// app-CAW031s_ chunk restored from the Codex webview bundle.
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
+// Query-client scope provider restored from the current Codex webview bundle.
 import type { ReactNode } from "react";
 import { _appScopeN as AppScopeQueryClientProvider } from "../../boundaries/app-scope";
 import { vscodeApiA as useQueryClient } from "../../boundaries/vscode-api";

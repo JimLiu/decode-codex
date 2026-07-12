@@ -10,7 +10,7 @@ import {
   useQueries,
 } from "../boundaries/onboarding-commons-externals.facade";
 
-export const THEME_PREVIEW_SEED_QUERY_KEY = "command-menu-theme-preview-seed";
+export const THEME_PREVIEW_SEED_QUERY_KEY = "code-theme-preview-seed";
 
 export interface ThemePresetPreviewRowsProps {
   close: () => void;

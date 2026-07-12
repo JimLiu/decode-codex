@@ -7,6 +7,8 @@ export const PlanType = {
   DEPRECATED_ENTERPRISE: "deprecated_enterprise",
   DEPRECATED_ENTERPRISE_2: "deprecated_enterprise_2",
   EDUCATION_CBP: "education_cbp",
+  EDU_PLUS: "edu_plus",
+  EDU_PRO: "edu_pro",
   ENTERPRISE_CBP: "enterprise_cbp",
   ENTERPRISE_CBP_AUTOMATION: "enterprise_cbp_automation",
   ENTERPRISE_CBP_USAGE_BASED: "enterprise_cbp_usage_based",
@@ -21,4 +23,3 @@ export const PlanType = {
   SELF_SERVE_BUSINESS: "self_serve_business",
   SELF_SERVE_BUSINESS_USAGE_BASED: "self_serve_business_usage_based",
 } as const;
-

@@ -1,4 +1,4 @@
-// Restored from ref/webview/assets/local-conversation-thread-BwqAGxoz.js
+// Restored from ref/webview/assets/local-conversation-page-BU8CFfWN.js
 // Reviewer request popover used from the pull request side-panel overview row.
 import { useState, type ReactNode } from "react";
 import { initPlusIcon, PlusIcon } from "../../icons/plus-icon";
@@ -77,7 +77,7 @@ type PullRequestUpdateMutation = {
       action: "request-reviewers";
       cwd: string;
       number: number;
-      repo: unknown;
+      repo: string | null;
       reviewers: string[];
     },
     options: {
@@ -91,7 +91,8 @@ type PullRequestReviewerRequestButtonProps = {
   hostId: string;
   item: PullRequestBoardItem;
   pendingReviewerLogins: readonly string[];
-  repo: unknown;
+  repo: string | null;
+  triggerVariant?: "icon" | "text";
 };
 
 type GithubUserSearchQuery = unknown;
@@ -195,6 +196,7 @@ export function RequestPullRequestReviewersButton({
   item,
   pendingReviewerLogins,
   repo,
+  triggerVariant = "icon",
 }: PullRequestReviewerRequestButtonProps) {
   let scope = useScope(appScope),
     intl = useIntl(),
@@ -290,16 +292,30 @@ export function RequestPullRequestReviewersButton({
     setOpen(nextOpen);
     if (!nextOpen) clearReviewerPicker();
   };
-  let triggerLabel = intl.formatMessage({
-    id: "pullRequestSidePanel.approvals.open",
-    defaultMessage: "Request reviewers",
-    description:
-      "Accessible label for opening the pull request reviewer picker",
-  });
+  let triggerLabel =
+    triggerVariant === "icon"
+      ? intl.formatMessage({
+          id: "pullRequestSidePanel.approvals.open",
+          defaultMessage: "Request reviewers",
+          description:
+            "Accessible label for opening the pull request reviewer picker",
+        })
+      : undefined;
   let triggerButton = (
     <PopoverTrigger asChild={true}>
-      <Button aria-label={triggerLabel} color="secondary" size="iconMd">
-        <PlusIcon aria-hidden={true} className="icon-2xs" />
+      <Button
+        aria-label={triggerLabel}
+        color={triggerVariant === "text" ? "ghost" : "secondary"}
+        size={triggerVariant === "text" ? "default" : "iconMd"}
+      >
+        {triggerVariant === "text" ? (
+          <FormattedMessage
+            id="pullRequestSidePanel.approvals.requestReview"
+            defaultMessage="Request review"
+          />
+        ) : (
+          <PlusIcon aria-hidden={true} className="icon-2xs" />
+        )}
       </Button>
     </PopoverTrigger>
   );

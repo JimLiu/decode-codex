@@ -4,6 +4,10 @@ export {
   SettingsPage,
   SettingsPage as SettingsPageIcon,
 } from "./settings-page";
+export {
+  initSettingsPageShellChunk,
+  SettingsPageShell,
+} from "./settings-page-shell";
 export { SettingsNavigationSidebar } from "./settings-navigation-sidebar";
 export { useSettingsPageNavigation } from "./settings-page-navigation";
 export {

@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/permission-request-model-FfJwWzP9.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Permission request model restored from the current Codex webview bundle.
 type FileSystemSpecialPath =
   | {
@@ -58,6 +59,8 @@ type PermissionModel =
       paths: string[];
     };
 export function initPermissionRequestModelChunk(): void {}
+/** Empty source initializer for the permission-access summary helpers. */
+export function initPermissionAccessSummaryChunk(): void {}
 export function permissionRequestModel(
   request: PermissionRequest,
 ): PermissionModel[] {

@@ -2,13 +2,12 @@
 // Background chat-process manager panel: the sortable, resizable, keyboard-navigable
 // table of running/stopped chat-started processes shown inside the process manager popover.
 import { useEffectEvent, useState } from "react";
-import { FormattedMessage, useIntl } from "../../vendor/react-intl";
+import { useIntl } from "../../vendor/react-intl";
 import { classNames as cn } from "../../utils/class-names";
 import { buildProcessManagerColumns } from "./process-manager-columns";
 import {
   createInitialColumnWidths,
   getColumnLabelMessage,
-  MIN_VISIBLE_ROWS,
   PROCESS_MANAGER_COLUMN_CONFIG,
 } from "./process-manager-column-config";
 import type {
@@ -32,8 +31,14 @@ import type {
   ProcessManagerColumnId,
 } from "./process-manager-types";
 import type { ProcessRowWithMetrics } from "./types";
+import {
+  ProcessManagerEmptyState,
+  ProcessManagerFillerRows,
+} from "./process-manager-table-fillers";
 
 export type { ProcessManagerPanelProps } from "./process-manager-panel-types";
+
+export function initProcessManagerPanelChunk(): void {}
 
 export function ProcessManagerPanel({
   highlightedProcessTarget,
@@ -153,25 +158,9 @@ export function ProcessManagerPanel({
     effectiveActionStates,
     effectiveNowMs,
   );
-  const fillerRowIndices = Array.from(
-    { length: Math.max(0, MIN_VISIBLE_ROWS - sortedRows.length) },
-    (_, offset) => sortedRows.length + offset,
-  );
-
-  const emptyState =
-    effectiveRows.length === 0 ? (
-      <div className="pointer-events-none absolute inset-x-0 top-9 bottom-0 z-[1] flex items-center justify-center px-6 text-sm text-token-description-foreground">
-        <FormattedMessage
-          id="codex.processManager.empty"
-          defaultMessage="No running chat-started processes"
-          description="Empty state in the process manager popover"
-        />
-      </div>
-    ) : null;
-
   return (
     <div className="relative">
-      {emptyState}
+      <ProcessManagerEmptyState visible={effectiveRows.length === 0} />
       <div
         className="h-[240px] overflow-auto"
         data-process-manager-scroll={true}
@@ -281,18 +270,10 @@ export function ProcessManagerPanel({
                 </tr>
               );
             })}
-            {fillerRowIndices.map((index) => (
-              <tr
-                key={`empty-${index}`}
-                aria-hidden={true}
-                className={cn(
-                  "h-10 border-b border-token-border/20 last:border-b-0",
-                  rowBackgroundClass(index, false),
-                )}
-              >
-                <td colSpan={columns.length} />
-              </tr>
-            ))}
+            <ProcessManagerFillerRows
+              columnCount={columns.length}
+              rowCount={sortedRows.length}
+            />
           </tbody>
         </table>
       </div>

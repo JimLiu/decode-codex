@@ -5,10 +5,10 @@ import { appScopeRoot, useAppScopeValue } from "../boundaries/app-scope";
 import { LOCAL_HOST_ID } from "../boundaries/use-host-config.facade";
 import {
   createVscodeQueryOptions,
-  vscodeApiA as useQueryClient,
   vscodeApiR as createVscodeQueryKey,
   vscodeApiU as queryTimes,
 } from "../boundaries/vscode-api";
+import { useQueryClient } from "../runtime/query-client/react-query-context";
 import { useAppServerManagerForHost } from "../app-server/app-server-manager-hooks";
 import { useGlobalState } from "../utils/use-global-state";
 import {
@@ -21,7 +21,7 @@ import {
 
 export type { AuthState } from "./use-auth-state";
 
-type AuthContextValue = AuthState & {
+export type AuthContextValue = AuthState & {
   isLoading: boolean;
   isCopilotApiAvailable: boolean;
   accountId: null;
@@ -63,8 +63,9 @@ function useAuthForHost(hostId: string): AuthContextValue | null {
     useAppServerManagerForHost(hostId) as AuthManager | null,
   );
 }
-function useAuthForManager(
+export function useAuthForManager(
   manager: AuthManager | null | undefined,
+  options: { onLogout?: () => void } = {},
 ): AuthContextValue | null {
   const hostId = manager?.getHostId();
   const isLocalHost = hostId === LOCAL_HOST_ID;
@@ -83,6 +84,7 @@ function useAuthForManager(
     isCopilotApiAvailable: copilotAvailableForHost,
     useCopilotAuthIfAvailable: shouldUseCopilotAuth,
     shouldUseWindowsStartupAuthTimeout,
+    onLogout: options.onLogout,
   });
   if (manager == null) return null;
   return {

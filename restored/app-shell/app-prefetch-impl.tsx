@@ -259,7 +259,16 @@ const initSyncedBranchPrefetchHooks = runOnce(() => {
   worktreeNewThreadQueryCompatSlotUpperNLowerF();
   initSyncedBranchPrefetchRuntime();
 });
-export function appPrefetchImpl(): null {
+export interface AppPrefetchImplProps {
+  stage: number;
+}
+
+export function appPrefetchImpl({ stage }: AppPrefetchImplProps): null {
+  const basicPrefetchEnabled = stage >= 2;
+  const workspaceQueriesEnabled = stage >= 3;
+  const workspaceOperationsEnabled = stage >= 4;
+  const pullRequestPrefetchEnabled = stage >= 5;
+  const marketplacePrefetchStageEnabled = stage >= 6;
   useEffect(() => {
     preloadDynamicRoute(
       () => import("../conversations/local-conversation-page"),
@@ -274,7 +283,11 @@ export function appPrefetchImpl(): null {
       import.meta.url,
     ).catch(() => undefined);
   }, []);
-  useCurrentSignalValue(threadSidePanelPrefetchEnabledSignal) &&
+  const shouldPrefetchThreadSidePanel = useCurrentSignalValue(
+    threadSidePanelPrefetchEnabledSignal,
+  );
+  basicPrefetchEnabled &&
+    shouldPrefetchThreadSidePanel &&
     preloadDynamicRoute(
       () => import("./thread-side-panel-tabs"),
       mapPrefetchDependencies([
@@ -289,16 +302,21 @@ export function appPrefetchImpl(): null {
     hostConfigQuerySignal,
     activeHostId,
   );
-  const isWorkspaceAvailable =
-    useCurrentAppInitialQuery(workspaceAvailabilityQuerySignal, {
+  const workspaceAvailability = useCurrentAppInitialQuery(
+    workspaceAvailabilityQuerySignal,
+    {
       hostConfig,
       operationSource: "startup_prefetch",
-    }).data?.available === true;
+    },
+  );
+  const isWorkspaceAvailable =
+    workspaceQueriesEnabled && workspaceAvailability.data?.available === true;
   const workspaceRootsQuery = useCurrentAppInitialQuery(
     workspaceRootsQuerySignal,
     {
       hostId: activeHostId,
     },
+    { enabled: workspaceQueriesEnabled },
   );
   const currentWorkspaceCwd = useCurrentSignalValue(workspaceCwdSignal);
   const prefetchableWorkspaceCwd = isWorkspaceCwdEnabled(
@@ -315,7 +333,7 @@ export function appPrefetchImpl(): null {
     hostConfig,
     "startup_prefetch",
     {
-      enabled: isWorkspaceAvailable,
+      enabled: workspaceOperationsEnabled && isWorkspaceAvailable,
       watchForGitInit: true,
     },
   );
@@ -324,7 +342,7 @@ export function appPrefetchImpl(): null {
     hostConfig,
     "startup_prefetch",
     {
-      enabled: isWorkspaceAvailable,
+      enabled: workspaceOperationsEnabled && isWorkspaceAvailable,
     },
   );
   appMainCurrentCompatSlotLowerZLowerL(
@@ -332,7 +350,7 @@ export function appPrefetchImpl(): null {
     hostConfig,
     "startup_prefetch",
     {
-      enabled: isWorkspaceAvailable,
+      enabled: workspaceOperationsEnabled && isWorkspaceAvailable,
     },
   );
   useGitSubmodulePathsPrefetch(
@@ -340,31 +358,42 @@ export function appPrefetchImpl(): null {
     hostConfig,
     "startup_prefetch",
     {
-      enabled: isWorkspaceAvailable,
+      enabled: workspaceOperationsEnabled && isWorkspaceAvailable,
     },
   );
   useGitConfigValue(
-    isWorkspaceAvailable ? prefetchableWorkspaceCwd : null,
+    workspaceOperationsEnabled && isWorkspaceAvailable
+      ? prefetchableWorkspaceCwd
+      : null,
     hostConfig,
     currentAppInitialSharedCompatSlotUpperFLowerN,
     "worktree",
     "startup_prefetch",
   );
   useSyncedBranchPrefetch(
-    isWorkspaceAvailable ? prefetchableWorkspaceCwd : null,
+    workspaceOperationsEnabled && isWorkspaceAvailable
+      ? prefetchableWorkspaceCwd
+      : null,
     hostConfig,
     "startup_prefetch",
   );
   useCurrentAppInitialQuery(pullRequestNewThreadCompatSlotUpperBLowerT, {
     authMethod,
+    enabled: pullRequestPrefetchEnabled,
     hostId: activeHostId,
   });
-  useCurrentAppInitialQuery(pullRequestPreferencesQuerySignal, activeHostId);
+  useCurrentAppInitialQuery(pullRequestPreferencesQuerySignal, activeHostId, {
+    enabled: pullRequestPrefetchEnabled,
+  });
   appMainCurrentCompatSlotUpperPLowerP({
+    enabled: pullRequestPrefetchEnabled,
     hostId: activeHostId,
   });
-  useCurrentAppInitialQuery(pullRequestRepositoryQuerySignal, activeHostId);
+  useCurrentAppInitialQuery(pullRequestRepositoryQuerySignal, activeHostId, {
+    enabled: pullRequestPrefetchEnabled,
+  });
   useWorkspaceDirectoryPrefetch({
+    enabled: pullRequestPrefetchEnabled,
     hostId: activeHostId,
   });
   const workspaceRoots = workspaceRootsQuery.data?.roots ?? [];
@@ -374,7 +403,10 @@ export function appPrefetchImpl(): null {
   });
   const isSharedWithMePrefetchEnabled = useFeatureGateEnabled("1269116100");
   const marketplacePrefetchEnabled =
-    rootsReady && isSharedWithMePrefetchEnabled;
+    marketplacePrefetchStageEnabled &&
+    rootsReady &&
+    isSharedWithMePrefetchEnabled;
+  const appgenAccessStatus = useCurrentSignalValue(appgenAccessStatusSignal);
   return (
     useWorkspaceMarketplacePrefetch(activeHostId, workspaceRoots, {
       enabled: marketplacePrefetchEnabled,
@@ -391,7 +423,8 @@ export function appPrefetchImpl(): null {
       marketplaceKind: "workspace-directory",
     }),
     useAppgenProjectAccessQuery({
-      enabled: useCurrentSignalValue(appgenAccessStatusSignal) === "available",
+      enabled:
+        marketplacePrefetchStageEnabled && appgenAccessStatus === "available",
     }),
     null
   );

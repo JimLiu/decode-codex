@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~hotkey-window-thread-page~thread-app-shell-ch~ou5otpha-1Hh4BDD9.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Background-terminal side-panel tab helpers.
 import type { ReactElement } from "react";
 

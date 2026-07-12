@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-server-notification-debug-signals-DCt-THUZ.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 import * as React from "react";
 import { appScopeRoot, createAppScopeSignal } from "../boundaries/app-scope";
 import { formatDebugParamsPreview } from "../boundaries/thread-context-inputs.facade";

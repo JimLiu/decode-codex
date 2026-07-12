@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~hotkey-window-thread-page~thread-app-shell-ch~oc6ebzsr-DX7Jokr-.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Store helpers for thread handoff operation state.
 import { useSyncExternalStore } from "react";
 

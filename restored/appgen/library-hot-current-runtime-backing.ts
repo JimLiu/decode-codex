@@ -1,5 +1,8 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~new-thread-panel-page~appgen-library-page~hot~djo67r4n-CrVrqCBe.js
 // Current appgen library hot-path backing runtime with restored dependency imports.
+import { SettingsGearIcon } from "../icons/settings-gear-icon";
+import { ShieldCodeIcon } from "../icons/shield-code-icon";
+
 const __vite__mapDeps = (
   i,
   m = __vite__mapDeps,
@@ -102,6 +105,17 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import { once as e, toEsModule as t } from "../runtime/commonjs-interop";
+import { FullAccessConfirmationDialog } from "../composer/full-access-confirmation-dialog";
+import { AskForApprovalIcon } from "../icons/ask-for-approval-icon";
+import {
+  filterVisiblePermissionModes,
+  getPermissionMenuOptionState,
+  getPermissionsDropdownDisplayModel,
+  includeCustomPermissionMode,
+  isSelectablePermissionProfile,
+  normalizePermissionModeVisibility,
+  normalizePermissionProfileId,
+} from "../composer/composer-permissions-dropdown-model";
 import {
   $s as n,
   Ao as r,
@@ -22765,25 +22779,7 @@ var uR,
   dR = e(() => {
     uR = null;
   }),
-  fR,
-  pR,
-  mR = e(() => {
-    (t(U()),
-      (fR = J()),
-      (pR = (e) =>
-        (0, fR.jsx)(`svg`, {
-          width: 20,
-          height: 20,
-          viewBox: `0 0 20 20`,
-          fill: `none`,
-          xmlns: `http://www.w3.org/2000/svg`,
-          ...e,
-          children: (0, fR.jsx)(`path`, {
-            d: `M12.6683 4.16699C12.6683 3.84391 12.4065 3.58203 12.0834 3.58203C11.7603 3.58203 11.4984 3.84391 11.4984 4.16699V7.91699L11.4847 8.05078C11.4227 8.35375 11.1547 8.58203 10.8334 8.58203C10.4662 8.58203 10.1685 8.28411 10.1683 7.91699V3.75C10.1683 3.42691 9.90646 3.16504 9.58337 3.16504C9.26029 3.16504 8.99841 3.42691 8.99841 3.75V7.91699C8.99824 8.28411 8.70053 8.58203 8.33337 8.58203C7.96621 8.58203 7.66851 8.28411 7.66833 7.91699V5C7.66833 4.67691 7.40646 4.41504 7.08337 4.41504C6.76029 4.41504 6.49841 4.67691 6.49841 5V9.30371C6.53326 9.3429 6.56715 9.38359 6.59998 9.42578L8.02478 11.2588C8.25005 11.5486 8.19821 11.9659 7.90857 12.1914C7.6187 12.4169 7.20048 12.365 6.97498 12.0752L5.55017 10.2432C5.15812 9.7391 4.41813 9.73637 4.01501 10.1924C4.04396 10.426 4.11486 10.8323 4.25525 11.3486C4.44664 12.0525 4.75404 12.9113 5.21619 13.7383C6.14103 15.3931 7.62465 16.835 10.0004 16.835C12.8545 16.8348 15.1682 14.5211 15.1683 11.667V6.25C15.1683 5.92691 14.9065 5.66504 14.5834 5.66504C14.2603 5.66504 13.9984 5.92691 13.9984 6.25V9.16699C13.9982 9.53411 13.7005 9.83203 13.3334 9.83203C12.9662 9.83203 12.6685 9.53411 12.6683 9.16699V4.16699ZM13.9984 4.42578C14.1828 4.36671 14.3794 4.33496 14.5834 4.33496C15.641 4.33496 16.4984 5.19237 16.4984 6.25V11.667C16.4982 15.2557 13.589 18.1649 10.0004 18.165C6.95953 18.165 5.10939 16.2734 4.05505 14.3867C3.52774 13.4431 3.1843 12.4787 2.97205 11.6982C2.76447 10.9349 2.66834 10.2954 2.66833 10C2.66833 9.87959 2.70117 9.76148 2.76306 9.6582C3.28988 8.78018 4.26555 8.40372 5.16833 8.56152V5C5.16833 3.94237 6.02575 3.08496 7.08337 3.08496C7.31706 3.08496 7.54039 3.12845 7.74744 3.20508C7.98218 2.41297 8.7151 1.83496 9.58337 1.83496C10.1836 1.83496 10.7186 2.11176 11.0697 2.54395C11.3639 2.35978 11.7107 2.25195 12.0834 2.25195C13.141 2.25195 13.9984 3.10937 13.9984 4.16699V4.42578Z`,
-            fill: `currentColor`,
-          }),
-        })));
-  });
+  mR = e(() => {});
 function hR(e) {
   return gR[e];
 }
@@ -23523,11 +23519,11 @@ function NR(e) {
         ? x.resolvedConfig.default_permissions
         : null,
     { defaultProfileId: F, profiles: I } = Wg(N, x.requirements, P),
-    L = _ ? [] : I.filter(FR),
+    L = _ ? [] : I.filter(isSelectablePermissionProfile),
     R = Pg(),
     ee = Xh(R, x),
     te = $h(F, ee),
-    ne = TR(je(jR)),
+    ne = normalizePermissionModeVisibility(je(jR)),
     [z, B] = (0, BR.useState)(f),
     re;
   t[9] !== n || t[10] !== i || t[11] !== r || t[12] !== c
@@ -23551,9 +23547,7 @@ function NR(e) {
     se;
   t[14] === U
     ? (se = t[15])
-    : ((se = U != null && !U.startsWith(`:`) ? U : null),
-      (t[14] = U),
-      (t[15] = se));
+    : ((se = normalizePermissionProfileId(U)), (t[14] = U), (t[15] = se));
   let ce = se ?? (!ie && L.length === 1 ? L[0].id : null),
     [K, le] = Me(cv),
     ue = FA().isEnabled && r === `local`,
@@ -23587,8 +23581,11 @@ function NR(e) {
       defaultWorkspaceWriteMode: ee,
       hasAuthoritativeGuardianApprovalDefault: me,
     }),
-    Se = OR({ availableAgentModes: he, visibility: ne }),
-    Ce = kR({ availableAgentModes: he, visibleAgentModes: Se }),
+    Se = filterVisiblePermissionModes({
+      availableAgentModes: he,
+      visibility: ne,
+    }),
+    Ce = includeCustomPermissionMode(he, Se),
     J = lh(x.requirements),
     we;
   t[21] !== n || t[22] !== i || t[23] !== r || t[24] !== c
@@ -23618,7 +23615,7 @@ function NR(e) {
       canShowFullAccess: Pe,
       optionCount: Fe,
       showGuardianOption: Ie,
-    } = DR({
+    } = getPermissionMenuOptionState({
       canShowDefaultPermissions: J,
       canSelectGuardianMode: De,
       canShowConfigCustom: ge,
@@ -23627,15 +23624,21 @@ function NR(e) {
       selectionAgentModes: Ce,
       visibleAgentModes: Se,
     }),
-    Le = Fe + L.length,
-    Re = ye || (Le <= 1 && (L.length === 0 || ce != null)),
+    permissionsDisplayModel = getPermissionsDropdownDisplayModel({
+      agentMode: V,
+      appMode: R,
+      builtInOptionCount: Fe,
+      isConfigDataPending: ye,
+      permissionProfileCount: L.length,
+      permissionProfileId: U,
+      requirementsAllowDefaultPermissions: J,
+      shouldSendPermissionOverrides: ie,
+      solePermissionProfileId: L.length === 1 ? L[0].id : null,
+    }),
+    Le = permissionsDisplayModel.optionCount,
+    Re = permissionsDisplayModel.disabled,
     ze = !Pe,
-    Be =
-      ce == null &&
-      J &&
-      V !== `guardian-approvals` &&
-      V !== `full-access` &&
-      V !== `custom`,
+    Be = permissionsDisplayModel.triggerKind === `default`,
     Ve,
     He,
     Ue;
@@ -23643,7 +23646,8 @@ function NR(e) {
     Ue = (0, VR.jsx)(VR.Fragment, { children: ce });
     let e;
     (t[26] === Symbol.for(`react.memo_cache_sentinel`)
-      ? ((e = (0, VR.jsx)(si, { className: `icon-xs shrink-0` })), (t[26] = e))
+      ? ((e = (0, VR.jsx)(SettingsGearIcon, { className: `icon-xs shrink-0` })),
+        (t[26] = e))
       : (e = t[26]),
       (He = e));
   } else if (Be) {
@@ -23659,7 +23663,10 @@ function NR(e) {
       (Ue = e));
     let n;
     (t[28] === Symbol.for(`react.memo_cache_sentinel`)
-      ? ((n = (0, VR.jsx)(pR, { className: `icon-xs shrink-0` })), (t[28] = n))
+      ? ((n = (0, VR.jsx)(AskForApprovalIcon, {
+          className: `icon-xs shrink-0`,
+        })),
+        (t[28] = n))
       : (n = t[28]),
       (He = n));
   } else if (V === `full-access`) {
@@ -23694,7 +23701,9 @@ function NR(e) {
       (Ue = e));
     let n;
     (t[32] === Symbol.for(`react.memo_cache_sentinel`)
-      ? ((n = (0, VR.jsx)(ev, { className: Y(`icon-xs shrink-0`, UR) })),
+      ? ((n = (0, VR.jsx)(ShieldCodeIcon, {
+          className: Y(`icon-xs shrink-0`, UR),
+        })),
         (t[32] = n))
       : (n = t[32]),
       (He = n));
@@ -23711,7 +23720,8 @@ function NR(e) {
       (Ue = e));
     let n;
     (t[34] === Symbol.for(`react.memo_cache_sentinel`)
-      ? ((n = (0, VR.jsx)(si, { className: `icon-xs shrink-0` })), (t[34] = n))
+      ? ((n = (0, VR.jsx)(SettingsGearIcon, { className: `icon-xs shrink-0` })),
+        (t[34] = n))
       : (n = t[34]),
       (He = n));
   }
@@ -23936,7 +23946,7 @@ function NR(e) {
       : (n = t[85]),
       (lt = n));
   }
-  if (!_ && R === `STEPS_PROSE` && Le <= 1 && J) return null;
+  if (!_ && permissionsDisplayModel.hidden) return null;
   let ut = vs,
     dt = `start`,
     ft = lt,
@@ -23975,7 +23985,7 @@ function NR(e) {
     : (mt = t[87]);
   let ht = J
       ? (0, VR.jsx)(Cc.Item, {
-          LeftIcon: pR,
+          LeftIcon: AskForApprovalIcon,
           RightIcon: Be ? La : void 0,
           onClick: Xe,
           allowWrap: !0,
@@ -23996,7 +24006,7 @@ function NR(e) {
       : null,
     gt = Ie
       ? (0, VR.jsx)(Cc.Item, {
-          LeftIcon: ev,
+          LeftIcon: ShieldCodeIcon,
           RightIcon: ce == null && V === `guardian-approvals` ? La : void 0,
           onClick: Ze,
           disabled: !De,
@@ -24054,7 +24064,7 @@ function NR(e) {
       (0, VR.jsx)(
         Cc.Item,
         {
-          LeftIcon: si,
+          LeftIcon: SettingsGearIcon,
           RightIcon: ce === e.id ? La : void 0,
           onClick: () => {
             (Ee(null), B(!1), G(e.id));
@@ -24076,7 +24086,7 @@ function NR(e) {
   t[88] !== ce || t[89] !== Ne || t[90] !== et || t[91] !== V
     ? ((yt = Ne
         ? (0, VR.jsx)(Cc.Item, {
-            LeftIcon: si,
+            LeftIcon: SettingsGearIcon,
             RightIcon: ce == null && V === `custom` ? La : void 0,
             onClick: et,
             allowWrap: !0,
@@ -24154,154 +24164,11 @@ function NR(e) {
 function PR(e) {
   qs({ event: e, href: lv, initiator: `open_in_browser_bridge` });
 }
-function FR(e) {
-  let { id: t } = e;
-  return !t.startsWith(`:`);
-}
 function IR(e) {
-  let t = (0, zR.c)(23),
-    { onClose: n, onConfirm: r } = e,
-    i;
-  t[0] !== n || t[1] !== r
-    ? ((i = () => {
-        (r(), n());
-      }),
-      (t[0] = n),
-      (t[1] = r),
-      (t[2] = i))
-    : (i = t[2]);
-  let a = i,
-    o;
-  t[3] === n
-    ? (o = t[4])
-    : ((o = (e) => {
-        e || n();
-      }),
-      (t[3] = n),
-      (t[4] = o));
-  let s;
-  t[5] === a
-    ? (s = t[6])
-    : ((s = (e) => {
-        (e.preventDefault(), a());
-      }),
-      (t[5] = a),
-      (t[6] = s));
-  let c;
-  t[7] === Symbol.for(`react.memo_cache_sentinel`)
-    ? ((c = (0, VR.jsx)(as, {
-        children: (0, VR.jsx)(Pl, {
-          titleSize: `base`,
-          title: (0, VR.jsx)(X, {
-            id: `composer.mode.agentMode.fullAccessConfirm.warningTitle`,
-            defaultMessage: `Are you sure?`,
-            description: `Title for confirmation dialog when switching to full-access permissions mode`,
-          }),
-        }),
-      })),
-      (t[7] = c))
-    : (c = t[7]);
-  let l;
-  t[8] === Symbol.for(`react.memo_cache_sentinel`)
-    ? ((l = (0, VR.jsx)(as, {
-        children: (0, VR.jsx)(`p`, {
-          className: `text-pretty`,
-          children: (0, VR.jsx)(X, {
-            id: `composer.mode.agentMode.fullAccessConfirm.warningDescription`,
-            defaultMessage: `Full access lets Codex access the internet and edit any file on your computer without asking for your approval. This comes with risks like data loss and prompt injection. <link>Learn more.</link>`,
-            description: `Body text in the confirmation dialog shown before enabling full-access permissions mode. The link opens documentation about Codex permissions and sandboxing.`,
-            values: { link: LR },
-          }),
-        }),
-      })),
-      (t[8] = l))
-    : (l = t[8]);
-  let u;
-  t[9] === n
-    ? (u = t[10])
-    : ((u = () => {
-        n();
-      }),
-      (t[9] = n),
-      (t[10] = u));
-  let d;
-  t[11] === Symbol.for(`react.memo_cache_sentinel`)
-    ? ((d = (0, VR.jsx)(X, {
-        id: `composer.mode.agentMode.fullAccessConfirm.goBack`,
-        defaultMessage: `Cancel`,
-        description: `Button to cancel enabling full-access`,
-      })),
-      (t[11] = d))
-    : (d = t[11]);
-  let f;
-  t[12] === u
-    ? (f = t[13])
-    : ((f = (0, VR.jsx)(go, {
-        color: `secondary`,
-        size: `large`,
-        onClick: u,
-        children: d,
-      })),
-      (t[12] = u),
-      (t[13] = f));
-  let p;
-  t[14] === Symbol.for(`react.memo_cache_sentinel`)
-    ? ((p = (0, VR.jsxs)(go, {
-        color: `danger`,
-        size: `large`,
-        type: `submit`,
-        children: [
-          (0, VR.jsx)(ah, { className: `icon-xs shrink-0` }),
-          (0, VR.jsx)(X, {
-            id: `composer.mode.agentMode.fullAccessConfirm.turnOnButton`,
-            defaultMessage: `Turn on full access`,
-            description: `Primary button in the confirmation dialog that enables full-access permissions mode`,
-          }),
-        ],
-      })),
-      (t[14] = p))
-    : (p = t[14]);
-  let m;
-  t[15] === f
-    ? (m = t[16])
-    : ((m = (0, VR.jsx)(as, {
-        children: (0, VR.jsxs)(pl, { children: [f, p] }),
-      })),
-      (t[15] = f),
-      (t[16] = m));
-  let h;
-  t[17] !== m || t[18] !== s
-    ? ((h = (0, VR.jsxs)(Jo, { as: `form`, onSubmit: s, children: [c, l, m] })),
-      (t[17] = m),
-      (t[18] = s),
-      (t[19] = h))
-    : (h = t[19]);
-  let g;
-  return (
-    t[20] !== h || t[21] !== o
-      ? ((g = (0, VR.jsx)(Cl, {
-          open: !0,
-          onOpenChange: o,
-          contentClassName: `!w-[450px]`,
-          children: h,
-        })),
-        (t[20] = h),
-        (t[21] = o),
-        (t[22] = g))
-      : (g = t[22]),
-    g
-  );
-}
-function LR(e) {
-  return (0, VR.jsx)(`button`, {
-    type: `button`,
-    className: `cursor-interaction underline underline-offset-2 hover:text-token-description-foreground`,
-    onClick: RR,
-    children: e,
+  return (0, VR.jsx)(FullAccessConfirmationDialog, {
+    ...e,
+    productName: `Codex`,
   });
-}
-function RR(e) {
-  qs({ event: e, href: lv, initiator: `open_in_browser_bridge` });
 }
 var zR,
   BR,
@@ -39995,6 +39862,60 @@ var TJ,
       sh(),
       (DJ = J()));
   });
+export function getSidebarThreadListModelRuntimeDependencies() {
+  return {
+    hasConnectedRemoteHostsSignal: Tb,
+    getEffectiveOrganizeMode: Eb,
+    isRecentModeSuppressedSignal: nm,
+    preferChatsBeforeThreadsSignal: im,
+    sidebarThreadKeysSignal: jx,
+    resolveSidebarItems: Mx,
+    persistedSidebarKeys: p,
+    readPersistedSidebarValue: qu,
+    reconcileThreadProjectAssignments: Wp,
+    primeSidebarThreadModelSignal: mo,
+    observeSidebarThreadKeysSignal: Va,
+    resolveProjectGroups: gs,
+    hasSidebarSearchSignal: NS,
+    hidePinnedThreadsFromGroups: es,
+    buildHomeContainerIdByThreadId: AS,
+    splitPinnedProjectGroups: qc,
+    sortProjectGroupsByRecency: qb,
+    removePinnedProjectThreads: CS,
+    selectProjectlessItems: nx,
+    groupItemsByConnection: Wc,
+    createConnectionGroups: fs,
+    remoteProjectsSignal: ji,
+    hasMatchingRemoteProject: wS,
+    selectItemsByThreadKeys: Xb,
+    wrapThreadItems: tx,
+    selectConnectionItems: Yb,
+    buildNavigationItems: bS,
+  };
+}
+
+export function initSidebarThreadListModelRuntimeDependencies() {
+  R();
+  k();
+  bu();
+  c();
+  Nc();
+  ex();
+  SS();
+  Db();
+  wo();
+  Dc();
+  tm();
+  so();
+  ix();
+  $r();
+  Nx();
+  uu();
+  eo();
+  MS ??= [];
+  NS ??= i(d, ({ get: read }) => read(rm) != null);
+}
+
 export {
   QF as $,
   fC as $n,

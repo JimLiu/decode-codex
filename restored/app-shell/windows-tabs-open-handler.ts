@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~automations-page-BfqUlSo6.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Main-window implementation for the windows.tabs.open app action.
 import {
   getRouteThreadId,
@@ -213,6 +214,8 @@ export function windowsTabsOpenHandler(
     }
   }
 }
+
+export function initWindowsTabsOpenHandlerChunk(): void {}
 
 function getVisibleThreadId(route: AppViewRouteForThreadId): string | null {
   switch (route.routeKind) {

@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~new-thread-panel-page~onboarding-page~login-r~ehxf5gah-DKrCkXP8.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Shared Windows sandbox setup constants, state names, and pure decision helpers.
 import { createAppScopedSignal } from "../../runtime/app-scope-runtime";
 

@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~hotkey-window-thread-page~thread-app-shell-ch~ou5otpha-1Hh4BDD9.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Matching logic between conversation process rows and live child-process metrics.
 import {
   commandTextMatches,
@@ -9,9 +10,9 @@ import type {
   ProcessMetric,
   ProcessRowWithMetrics,
 } from "./types";
+import { HIDDEN_RECENT_PROCESS_AGE_SECONDS } from "./process-manager-runtime";
 
 const COMMAND_START_TIME_MATCH_TOLERANCE_SECONDS = 60;
-const HIDDEN_RECENT_PROCESS_AGE_SECONDS = 3;
 
 export function matchProcessMetrics(
   process: ConversationProcessRow,

@@ -1,4 +1,4 @@
-// Restored from ref/webview/assets/local-conversation-thread-BwqAGxoz.js
+// Restored from ref/webview/assets/local-conversation-page-BU8CFfWN.js
 // Merge-conflict section for the pull request side panel.
 import type { ReactNode } from "react";
 import { once } from "../../runtime/commonjs-interop";
@@ -133,7 +133,11 @@ export function PullRequestSidePanelConflictsSection({
     </div>
   );
   return (
-    <details open={true} className="group flex flex-col gap-2">
+    <details
+      id="pull-request-conflicts"
+      open={true}
+      className="group flex flex-col gap-2"
+    >
       {header}
       {body}
     </details>

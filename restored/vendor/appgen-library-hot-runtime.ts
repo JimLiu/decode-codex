@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~new-thread-panel-page~appgen-library-page~hot~djo67r4n-CrVrqCBe.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Current app-main appgen-library hot-path runtime exports.
 import { createContext, type ComponentType, type ReactNode } from "react";
 import {

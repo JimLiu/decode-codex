@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~projects-index-page~hotkey-window-new-thread-page~hotkey-window-home-p~hswrsggc-D-_P9low.js
+// Current export provenance: ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Composer project selector dropdown with typed project data and footer actions.
 
 import { useMemo, useState } from "react";

@@ -1,4 +1,4 @@
-// Restored from ref/webview/assets/local-conversation-page-C379OsPf.js
+// Restored from ref/webview/assets/local-conversation-page-BU8CFfWN.js
 import React from "react";
 
 export type Scope = {
@@ -30,6 +30,11 @@ export type SubagentThread = {
   conversationId?: string | null;
   children?: SubagentThread[];
   items?: unknown[];
+  displayName?: string | null;
+  lastAssistantMessage?: string | null;
+  lastAssistantMessageAtMs?: number | null;
+  showInlineActivity?: boolean;
+  statusSummary?: string | null;
 };
 
 export type FormatMessage = (

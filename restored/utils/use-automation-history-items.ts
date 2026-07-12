@@ -1,5 +1,6 @@
 // Restored from ref/webview/assets/use-automation-history-items-B6uja7Kv.js
 // Updated against ref/webview/assets/app-initial~app-main~automations-page-BfqUlSo6.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 import React from "react";
 import { _appScopeS, _appScopeT } from "../boundaries/app-scope";
 import {
@@ -15,20 +16,20 @@ type AutomationHistoryItem = {
   readAt: number | null;
   status?: string;
   threadId?: string | null;
-  [key: string]: any;
+  [key: string]: unknown;
 };
 type AutomationHistoryData = {
   items: AutomationHistoryItem[];
   unreadRunCounts?: {
-    automationIds: any[];
+    automationIds: string[];
     total: number;
     unreadRuns?: Array<{
       automationId: string;
       threadId: string;
     }>;
-    [key: string]: any;
+    [key: string]: unknown;
   };
-  [key: string]: any;
+  [key: string]: unknown;
 };
 type AutomationHistoryQueryResult = {
   data?: AutomationHistoryData;

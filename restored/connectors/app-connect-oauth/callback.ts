@@ -4,10 +4,8 @@ import {
   sendAppServerRequest,
   useHostConfigXt as createMcpElicitationResponse,
 } from "../../boundaries/use-host-config.facade";
-import {
-  vscodeApiA as useQueryClient,
-  vscodeApiH as vscodeLogger,
-} from "../../boundaries/vscode-api";
+import { vscodeApiH as vscodeLogger } from "../../boundaries/vscode-api";
+import { useQueryClient } from "../../runtime/query-client/react-query-context";
 import { codexRequest } from "../../runtime/request";
 import { parseCodexApiErrorDetail } from "../../utils/codex-api-error";
 import { invalidateQueriesAndBroadcast } from "../../utils/invalidate-queries-and-broadcast";

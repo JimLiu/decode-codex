@@ -346,6 +346,9 @@ export function openOrCreateBrowserTab(
   options: OpenOrCreateBrowserTabOptions = {},
 ): string | null {
   const {
+    active = true,
+    adoptionLease,
+    adoptedWebContentsId,
     browserConversationId,
     browserHostDisplayName,
     browserTabId,
@@ -387,6 +390,8 @@ export function openOrCreateBrowserTab(
   }
   if (isNewTab) {
     ensureBrowserPageState(conversationId, resolvedTabId, {
+      adoptionLease,
+      adoptedWebContentsId,
       initialUrl,
       initiator,
       source,
@@ -395,7 +400,7 @@ export function openOrCreateBrowserTab(
 
   const opened = openBrowserTab(
     store,
-    true,
+    active,
     {
       browserConversationId: conversationId,
       browserHostDisplayName,
@@ -426,6 +431,8 @@ export function openOrCreateBrowserTab(
     if (finalTabId !== resolvedTabId) {
       removeBrowserPageState(conversationId, resolvedTabId);
       ensureBrowserPageState(conversationId, finalTabId, {
+        adoptionLease,
+        adoptedWebContentsId,
         initialUrl,
         initiator,
         source,
@@ -433,6 +440,8 @@ export function openOrCreateBrowserTab(
     }
   } else {
     ensureBrowserPageState(conversationId, finalTabId, {
+      adoptionLease,
+      adoptedWebContentsId,
       initialUrl,
       initiator,
       source,

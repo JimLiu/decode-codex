@@ -16,6 +16,7 @@ export {
 export {
   conversationProcessRowsSignal,
   initActiveConversationProcessRowsChunk,
+  initConversationProcessInventoryChunk,
 } from "./conversation-process-signal";
 export {
   getProcessRuntimeAgeSeconds,

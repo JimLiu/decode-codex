@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/heartbeat-automation-eligibility-C1_JL34W.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Also covers ref/webview/assets/app-initial~app-main~remote-conversation-page~projects-index-page~hotkey-window-thread-page~ki4n9fl3-Dgn7MiTN.js.
 import {
   _appScopeL as createComputedSignalFamily,

@@ -20,12 +20,11 @@ import {
 } from "../../boundaries/src-l0hb-mz-p";
 import { vscodeApiH as logger } from "../../boundaries/vscode-api";
 import { agentModeByHostIdAtom } from "../permissions-mode-defaults";
-import { useThreadDetailLevel } from "../thread-detail-level";
 import { usePermissionsConfigData } from "./config-data";
 import { UNSET_PERMISSION_PROFILE_ID } from "./constants";
 import {
-  getConfigAwareDefaultAgentMode,
-  getDetailLevelDefaultAgentMode,
+  getProjectlessDefaultAgentMode,
+  getTargetConfigAwareDefaultAgentMode,
   permissionProfileIdToAgentMode,
   canAgentModeUseOverrides,
   resolveDefaultAgentModeForHost,
@@ -49,7 +48,6 @@ import type {
   PermissionProfileId,
   QueryResult,
   SettableValue,
-  ThreadDetailLevel,
   UsePermissionsModeOptions,
   UsePermissionsModeResult,
   WorkspaceContext,
@@ -73,7 +71,6 @@ export function usePermissionsMode({
     ? (cwdOverride ?? null)
     : (conversationCwd ?? workspaceContext?.roots?.[0] ?? null);
   const isCwdRequiredButMissing = hasExplicitCwdOverride && cwd == null;
-  const detailLevel = useThreadDetailLevel() as ThreadDetailLevel;
   const configData = usePermissionsConfigData({
     conversationId,
     cwdOverride,
@@ -103,13 +100,10 @@ export function usePermissionsMode({
             ? configData.resolvedConfig.default_permissions
             : null,
         );
-  const detailDefaultMode = getConfigAwareDefaultAgentMode(
-    detailLevel,
-    configData,
-  );
+  const detailDefaultMode = getTargetConfigAwareDefaultAgentMode(configData);
   const profileDefaultMode = permissionProfileIdToAgentMode(
     availableProfiles?.defaultProfileId,
-    getDetailLevelDefaultAgentMode(detailLevel, configData),
+    getProjectlessDefaultAgentMode(configData),
   );
   const customDefaultPermissionProfileId =
     profileDefaultMode == null

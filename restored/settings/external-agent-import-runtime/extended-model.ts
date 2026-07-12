@@ -4,6 +4,7 @@ import type {
   ExternalAgentImportItem,
   ExternalAgentImportItemType,
 } from "../general-appearance-runtime/types";
+import { sendHostRequest } from "../../runtime/host-request-runtime";
 
 type ExternalAgentImportDetectedItem = ExternalAgentImportItem & {
   details?: {
@@ -38,6 +39,10 @@ const IMPORT_ITEM_ORDER: Record<ExternalAgentImportItemType, number> = {
   SESSIONS: 8,
 };
 
+const EXTERNAL_AGENT_PROVIDER_IDS = ["claude-code", "claude-cowork"] as const;
+let runningExternalAgentImport: Promise<{ projectRoots: string[] }> | null =
+  null;
+
 export function sortExternalAgentImportItems<
   TItem extends ExternalAgentImportDetectedItem,
 >(items: readonly TItem[]): TItem[] {
@@ -62,6 +67,7 @@ export function filterNonSessionImportItems<
 }
 
 export async function detectExternalAgentImportItems({
+  hostId,
   includeHome = true,
   workspaceRoots,
 }: {
@@ -69,18 +75,49 @@ export async function detectExternalAgentImportItems({
   includeHome?: boolean;
   workspaceRoots?: readonly string[];
 }): Promise<ExternalAgentImportDetectionResult> {
-  void includeHome;
-  void workspaceRoots;
-  return { items: [] };
+  return sendHostRequest<ExternalAgentImportDetectionResult>(
+    "external-agent-import-detect",
+    {
+      params: {
+        hostId,
+        includeHome,
+        providers: EXTERNAL_AGENT_PROVIDER_IDS,
+        workspaceRoots:
+          workspaceRoots == null || workspaceRoots.length === 0
+            ? undefined
+            : workspaceRoots,
+      },
+    },
+  );
 }
 
 export async function importExternalAgentItems({
+  hostId,
   items,
 }: {
   hostId: string;
   items: readonly ExternalAgentImportDetectedItem[];
 }): Promise<{ projectRoots: string[] }> {
-  return items.length === 0 ? { projectRoots: [] } : { projectRoots: [] };
+  if (items.length === 0) return { projectRoots: [] };
+  if (runningExternalAgentImport != null) {
+    throw Error("External agent import already in progress");
+  }
+  const request = sendHostRequest<{ projectRoots: string[] }>(
+    "external-agent-import-import",
+    { params: { hostId, items } },
+  );
+  runningExternalAgentImport = request;
+  try {
+    return await request;
+  } finally {
+    if (runningExternalAgentImport === request) {
+      runningExternalAgentImport = null;
+    }
+  }
+}
+
+export function isExternalAgentImportRunning(): boolean {
+  return runningExternalAgentImport != null;
 }
 
 export function useExternalAgentImportModel({

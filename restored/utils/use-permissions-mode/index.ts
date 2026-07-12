@@ -19,6 +19,8 @@ export { usePermissionsConfigData } from "./config-data";
 export {
   getAvailablePermissionModeState,
   getDetailLevelDefaultAgentMode,
+  getProjectlessDefaultAgentMode,
+  getTargetConfigAwareDefaultAgentMode,
   canUseWorkspaceWriteOnRequest,
 } from "./mode-rules";
 export { usePreferredNonFullAccessMode } from "./preferred-mode";

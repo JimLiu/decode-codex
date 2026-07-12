@@ -1,7 +1,10 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~new-thread-panel-page~onboarding-page~login-r~ehxf5gah-DKrCkXP8.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Hook-level controller for Windows sandbox setup and update flows.
 import * as React from "react";
 
+import { useAppScopeValue } from "../../boundaries/app-scope";
+import { selectedHostIdSignal } from "../../boundaries/thread-context-inputs.facade";
 import { generalSettingDefinitions } from "../../boundaries/src-l0hb-mz-p";
 import { hostMessageBridge } from "../../runtime/app-main-host-runtime";
 import { useScope } from "../../runtime/app-scope-hooks";
@@ -149,13 +152,15 @@ async function completeWindowsSandboxEnable({
 }
 
 export function useWindowsSandboxSetupController(
-  hostId: string,
+  hostId?: string,
   cwd?: string,
 ): WindowsSandboxSetupController {
+  const selectedHostId = useAppScopeValue(selectedHostIdSignal) as string;
+  const resolvedHostId = hostId ?? selectedHostId;
   const scope = useScope(sharedObjectAppScopeRoot);
   const osInfo = useOsInfoQuery();
-  const requirementsQuery = useConfigRequirementsQuery(hostId);
-  const updateMode = useUpdateWindowsSandboxModeMutation(hostId);
+  const requirementsQuery = useConfigRequirementsQuery(resolvedHostId);
+  const updateMode = useUpdateWindowsSandboxModeMutation(resolvedHostId);
   const queryClient = useQueryClient();
   const runInWslEnabled = useGlobalSettingValue<boolean>(
     generalSettingDefinitions.runCodexInWsl,
@@ -194,10 +199,10 @@ export function useWindowsSandboxSetupController(
 
   const markReady = React.useCallback(() => {
     queryClient.setQueryData?.(
-      getWindowsSandboxReadinessQueryKey(hostId),
+      getWindowsSandboxReadinessQueryKey(resolvedHostId),
       "ready",
     );
-  }, [hostId, queryClient]);
+  }, [queryClient, resolvedHostId]);
 
   const startSetup = React.useCallback(
     (mode: WindowsSandboxMode, allowFallback: boolean) =>
@@ -213,12 +218,12 @@ export function useWindowsSandboxSetupController(
                 "start-windows-sandbox-setup-for-host",
                 {
                   cwd,
-                  hostId,
+                  hostId: resolvedHostId,
                   mode,
                 },
               ),
           }),
-    [allowedImplementations, cwd, hostId, isPending],
+    [allowedImplementations, cwd, isPending, resolvedHostId],
   );
 
   const startSetupCompletion = React.useCallback(
@@ -256,12 +261,12 @@ export function useWindowsSandboxSetupController(
           markReady,
           restart: () => {
             hostMessageBridge.dispatchMessage("codex-app-server-restart", {
-              hostId,
+              hostId: resolvedHostId,
             });
           },
           runInWslEnabled: runInWslEnabled === true,
           setAgentModeAuto: () => {
-            setDefaultAgentModeForHost(hostId, "auto");
+            setDefaultAgentModeForHost(resolvedHostId, "auto");
           },
           shouldSetAgentModeAuto: setAgentModeAuto,
           waitForRestart: () =>
@@ -281,7 +286,7 @@ export function useWindowsSandboxSetupController(
         throw caughtError;
       }
     },
-    [hostId, markReady, runInWslEnabled, scope, updateMode],
+    [markReady, resolvedHostId, runInWslEnabled, scope, updateMode],
   );
 
   const finalizeUpdate = React.useCallback(async () => {
@@ -338,7 +343,7 @@ export function useWindowsSandboxSetupController(
         requirementsQuery.refetch();
       },
       setLimitedAccessMode: () => {
-        setDefaultAgentModeForHost(hostId, "read-only");
+        setDefaultAgentModeForHost(resolvedHostId, "read-only");
       },
       showUnelevatedSetupAlternative,
       startNext: () => {
@@ -361,7 +366,7 @@ export function useWindowsSandboxSetupController(
       error,
       finalizeEnable,
       finalizeUpdate,
-      hostId,
+      resolvedHostId,
       isPending,
       isRequirementsError,
       isRequirementsPending,

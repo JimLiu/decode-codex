@@ -22,6 +22,11 @@ import {
   speakToUserFeatureKey,
   nonDeferredCodexToolNames,
 } from "../boundaries/onboarding-commons-externals.facade";
+import {
+  buildPluginManagementNamespace,
+  type PluginManagementQueryClient,
+} from "../plugins/plugin-management-dynamic-tool";
+import { hasWorkspaceDependenciesFeature } from "../features/workspace-dependencies";
 
 export const CODEX_APP_TOOL_NAMESPACE = "codex_app";
 
@@ -62,9 +67,12 @@ type BuildCodexAppToolNamespaceOptions = {
   listExperimentalFeatures: ListExperimentalFeatures;
   listModels: ListModels;
   modelAvailabilityConfig: any;
+  mode?: string;
+  queryClient: PluginManagementQueryClient;
   navigateToCodexPageEnabled?: boolean;
   speakToUserEnabled?: boolean;
   speakToUserToolDescription?: string;
+  supportsDynamicToolNamespaces?: boolean;
   threadStartKind?: string;
 };
 
@@ -80,9 +88,11 @@ export async function buildCodexAppToolNamespace({
   listExperimentalFeatures,
   listModels,
   modelAvailabilityConfig,
+  queryClient,
   navigateToCodexPageEnabled = true,
   speakToUserEnabled = false,
   speakToUserToolDescription,
+  supportsDynamicToolNamespaces = true,
   threadStartKind = "default",
 }: BuildCodexAppToolNamespaceOptions) {
   const isLocal = isLocalHost(hostId);
@@ -94,7 +104,7 @@ export async function buildCodexAppToolNamespace({
 
   const [experimentalFileToolVisible, availableModels] = await Promise.all([
     isLocal
-      ? hasAnyExperimentalFeature(listExperimentalFeatures)
+      ? hasWorkspaceDependenciesExperiment(listExperimentalFeatures)
       : Promise.resolve(false),
     threadToolsEnabled
       ? loadThreadToolModelGuidance({
@@ -108,48 +118,47 @@ export async function buildCodexAppToolNamespace({
       : Promise.resolve([]),
   ]);
 
-  return [
-    {
-      type: "namespace",
-      name: CODEX_APP_TOOL_NAMESPACE,
-      description: "Tools provided by the Codex app.",
-      tools: [
-        ...(isLocal ? [settingsToolNamespaceEntries()] : []),
-        ...(featureOverrides?.open_in_codex === true
-          ? [buildOpenInCodexTool]
-          : []),
-        ...(isLocal && navigateToCodexPageEnabled
-          ? [buildNavigateToCodexPageTool]
-          : []),
-        alwaysAvailableCodexTool,
-        ...(isLocal && experimentalFileToolVisible
-          ? [experimentalFileToolDefinition]
-          : []),
-        ...(threadToolsEnabled
-          ? buildThreadTools({
-              availableHandoffHosts,
-              availableModels,
-              crossHostHandoffEnabled,
-              forkThreadEnabled: true,
-            })
-          : []),
-        ...(isLocal && experimentalFileToolEnabled ? experimentalToolPair : []),
-        ...(threadStartKind === "conversational_onboarding"
-          ? [conversationalOnboardingTool]
-          : []),
-        ...(speakToUserEnabled &&
-        threadStartKind !== "conversational_onboarding"
-          ? [...speakToUserToolDefinitions, speakToUserToolDefinition]
-          : []),
-      ].map((tool: any) => ({
-        type: "function",
-        ...tool,
-        ...(nonDeferredCodexToolNames.has(tool.name)
-          ? {}
-          : { deferLoading: true }),
-      })),
-    },
-  ];
+  const tools = [
+    ...(isLocal ? [settingsToolNamespaceEntries()] : []),
+    ...(featureOverrides?.open_in_codex === true ? [buildOpenInCodexTool] : []),
+    ...(isLocal && navigateToCodexPageEnabled
+      ? [buildNavigateToCodexPageTool]
+      : []),
+    alwaysAvailableCodexTool,
+    ...(isLocal && experimentalFileToolVisible
+      ? [experimentalFileToolDefinition]
+      : []),
+    ...(threadToolsEnabled
+      ? buildThreadTools({
+          availableHandoffHosts,
+          availableModels,
+          crossHostHandoffEnabled,
+          forkThreadEnabled: true,
+        })
+      : []),
+    ...(isLocal && experimentalFileToolEnabled ? experimentalToolPair : []),
+    ...(threadStartKind === "conversational_onboarding"
+      ? [conversationalOnboardingTool]
+      : []),
+    ...(speakToUserEnabled && threadStartKind !== "conversational_onboarding"
+      ? [...speakToUserToolDefinitions, speakToUserToolDefinition]
+      : []),
+  ].map((tool: any) => ({
+    type: "function",
+    ...tool,
+    ...(nonDeferredCodexToolNames.has(tool.name) ? {} : { deferLoading: true }),
+  }));
+  return supportsDynamicToolNamespaces
+    ? [
+        {
+          type: "namespace",
+          name: CODEX_APP_TOOL_NAMESPACE,
+          description: "Tools provided by the Codex app.",
+          tools,
+        },
+        ...buildPluginManagementNamespace(hostId, queryClient),
+      ]
+    : tools;
 }
 
 async function loadThreadToolModelGuidance({
@@ -179,7 +188,12 @@ async function loadThreadToolModelGuidance({
       models: rawModels,
       useHiddenModels: modelAvailabilityConfig.useHiddenModels,
     });
-    return models;
+    return models.map((model: any) => ({
+      ...model,
+      supportedReasoningEfforts:
+        rawModels.find((rawModel) => rawModel.model === model.model)
+          ?.supportedReasoningEfforts ?? model.supportedReasoningEfforts,
+    }));
   } catch {
     return [];
   }
@@ -215,7 +229,7 @@ async function loadAllModels(listModels: ListModels): Promise<ModelGuidance[]> {
   return models;
 }
 
-async function hasAnyExperimentalFeature(
+async function hasWorkspaceDependenciesExperiment(
   listExperimentalFeatures: ListExperimentalFeatures,
   cursor: string | null = null,
 ): Promise<boolean> {
@@ -224,9 +238,9 @@ async function hasAnyExperimentalFeature(
       cursor,
       limit: EXPERIMENTAL_FEATURES_PAGE_SIZE,
     });
-    if (page.data.length > 0) return true;
+    if (hasWorkspaceDependenciesFeature(page.data as never)) return true;
     if (page.nextCursor == null) return false;
-    return await hasAnyExperimentalFeature(
+    return await hasWorkspaceDependenciesExperiment(
       listExperimentalFeatures,
       page.nextCursor,
     );

@@ -98,3 +98,5 @@ export const LazyThreadAppShellChrome = lazyLoadWithSuspense(
       )
     ).ThreadAppShellChrome,
 );
+
+export function initHomeLazyModulesChunk(): void {}

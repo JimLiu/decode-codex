@@ -1,16 +1,17 @@
 // Restored from ref/webview/assets/app-initial~app-main~automations-page-Bc0ZtIBr.js
-// Remote-hosted picture-in-picture (PiP) state: visibility, active-stream, and
-// per-conversation stream-state signals plus the host-message effect wiring.
+// Remote-hosted picture-in-picture (PiP) host-message effect wiring.
 import {
-  _appScopeL as createAppScopeKeyedSignal,
   _appScopeO as getAppScopeStore,
-  appScopeRoot,
-  createAppScopeSignal,
   useAppScopeValue,
 } from "../../boundaries/app-scope";
 import { useHostMessageSubscription } from "../../runtime/app-main-host-runtime";
 import { once } from "../../runtime/commonjs-interop";
 import { useEffect } from "react";
+import {
+  remoteHostedPipHiddenThreadIdsSignal,
+  remoteHostedPipStreamActiveSignal,
+  updateRemoteHostedPipHiddenThreadIds,
+} from "../../features/remote-hosted-pip/state";
 
 type WindowWithElectronBridge = Window &
   typeof globalThis & {
@@ -25,68 +26,82 @@ type WindowWithElectronBridge = Window &
 type RemoteHostedPipStreamStateChangedMessage = {
   conversationId: string;
   isActive: boolean;
-  isAnyActive: boolean;
 };
 
 type RemoteHostedPipVisibilityRequestedMessage = {
+  conversationIds: string[];
   isVisible: boolean;
 };
 
-export const remoteHostedPipVisibleSignal = createAppScopeSignal<boolean>(
-  appScopeRoot,
-  true,
-);
-
-export const remoteHostedPipAnyStreamActiveSignal =
-  createAppScopeSignal<boolean>(appScopeRoot, false);
-
-export const remoteHostedPipStreamStateByConversationSignal =
-  createAppScopeKeyedSignal<boolean>(appScopeRoot, () => false);
+type RemoteHostedPipHiddenThreadIdsRequestedMessage = {
+  hiddenThreadIds: string[];
+};
 
 export function RemoteHostedPipStreamStateListener(): null {
   const store = getAppScopeStore();
   useHostMessageSubscription(
     "remote-hosted-pip-stream-state-changed",
     (message) => {
-      const { conversationId, isActive, isAnyActive } =
+      const { conversationId, isActive } =
         message as RemoteHostedPipStreamStateChangedMessage;
-      store.set(
-        remoteHostedPipStreamStateByConversationSignal,
-        conversationId,
-        isActive,
-      );
-      store.set(remoteHostedPipAnyStreamActiveSignal, isAnyActive);
+      store.set(remoteHostedPipStreamActiveSignal, conversationId, isActive);
     },
     [store],
   );
   return null;
 }
 
-export function RemoteHostedPipVisibilityController(): null {
+export function RemoteHostedPipHiddenThreadsController(): null {
   const store = getAppScopeStore();
-  const isVisible = useAppScopeValue<boolean>(remoteHostedPipVisibleSignal);
+  const hiddenThreadIds = useAppScopeValue<string[]>(
+    remoteHostedPipHiddenThreadIdsSignal,
+  );
 
   useHostMessageSubscription(
     "remote-hosted-pip-visibility-requested",
     (message) => {
-      const { isVisible: nextVisible } =
+      const { conversationIds, isVisible } =
         message as RemoteHostedPipVisibilityRequestedMessage;
-      if (isVisible !== nextVisible) {
-        store.set(remoteHostedPipVisibleSignal, nextVisible);
-      }
+      store.set(
+        remoteHostedPipHiddenThreadIdsSignal,
+        (current: string[] | undefined) =>
+          conversationIds.reduce(
+            (next, conversationId) =>
+              updateRemoteHostedPipHiddenThreadIds(
+                next,
+                conversationId,
+                isVisible,
+              ),
+            current ?? [],
+          ),
+      );
     },
-    [isVisible, store],
+    [store],
+  );
+
+  useHostMessageSubscription(
+    "remote-hosted-pip-hidden-thread-ids-requested",
+    (message) => {
+      const { hiddenThreadIds: requestedHiddenThreadIds } =
+        message as RemoteHostedPipHiddenThreadIdsRequestedMessage;
+      store.set(remoteHostedPipHiddenThreadIdsSignal, requestedHiddenThreadIds);
+    },
+    [store],
   );
 
   useEffect(() => {
     (window as WindowWithElectronBridge).electronBridge?.sendMessageFromView?.({
-      isVisible,
-      type: "remote-hosted-pip-visibility-changed",
+      hiddenThreadIds,
+      type: "remote-hosted-pip-hidden-thread-ids-changed",
     });
-  }, [isVisible]);
+  }, [hiddenThreadIds]);
 
   return null;
 }
+
+/** @deprecated Use RemoteHostedPipHiddenThreadsController. */
+export const RemoteHostedPipVisibilityController =
+  RemoteHostedPipHiddenThreadsController;
 
 export function emitRemoteHostedPipActiveThreadChanged(
   conversationId: string | null,

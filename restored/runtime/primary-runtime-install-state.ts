@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/primary-runtime-install-state-BkTYe0Xa.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 import { appScopeRoot, createAppScopeSignal } from "../boundaries/app-scope";
 import { appServices } from "../boundaries/rpc.facade";
 import { LOCAL_HOST_ID } from "../boundaries/use-host-config.facade";

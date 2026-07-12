@@ -1,8 +1,10 @@
 // Restored from ref/webview/assets/appshot-window-GtPT4otG.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Semantic icon module: named React component with JSX return value.
 
 import type { SVGProps } from "react";
 export type IconProps = SVGProps<SVGSVGElement>;
+export function initAppshotWindowIconChunk(): void {}
 export function AppshotWindowIcon(props: IconProps) {
   return (
     <svg

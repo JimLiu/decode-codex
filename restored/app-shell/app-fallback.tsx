@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~automations-page-BfqUlSo6.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Error-boundary fallback used by the Electron app shell root.
 import { once } from "../runtime/commonjs-interop";
 

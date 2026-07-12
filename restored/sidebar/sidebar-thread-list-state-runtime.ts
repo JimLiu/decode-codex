@@ -3,6 +3,13 @@
 import { appScopeRoot, appScopeUnderscore } from "../boundaries/app-scope";
 import { createParametricAtom } from "../runtime/onboarding-scope-runtime";
 import { createAtom } from "../vendor/jotai-runtime";
+import { initSidebarThreadListModelRuntimeDependencies } from "../appgen/library-hot-current-runtime-backing";
+export {
+  mainSidebarThreadListModelAtom,
+  pinnedSidebarThreadListModelAtom,
+  projectsSidebarModelAtom,
+  sidebarSectionsModelAtom,
+} from "./sidebar-thread-list-selectors";
 
 export type AppScopeStoreLike = {
   get<TValue = unknown>(signal: unknown, key?: unknown): TValue;
@@ -98,22 +105,6 @@ export const featureGateAtomFamily = createParametricAtom(
   (featureId: unknown) => featureId === WORKSPACE_STATE_MOVES_GATE,
 );
 
-export const sidebarSectionsModelAtom = createParametricAtom(
-  appScopeRoot,
-  (_options: unknown, { get }) => ({
-    discoveredThreadWorkspaceRootHints: get(discoveredWorkspaceHintsSignal),
-    homeContainerIdByThreadId: {},
-    isWorkspaceRootOptionsLoading: false,
-    shortcutThreadKeys: [],
-    visibleSidebarSectionKeys: ["chats"],
-  }),
-);
-
-export const projectsSidebarModelAtom = createParametricAtom(
-  appScopeRoot,
-  (_options: unknown, { get }) => ({
-    allProjectGroups: [] as SidebarProjectGroup[],
-    allSidebarItems: [] as SidebarItem[],
-    threadProjectAssignments: get(threadProjectAssignmentsSignal),
-  }),
-);
+export function initSidebarThreadListModelsChunk(): void {
+  initSidebarThreadListModelRuntimeDependencies();
+}

@@ -8,6 +8,9 @@ import { DialogLayout, DialogTitle } from "../ui/dialog-layout";
 import { useIntl } from "../vendor/react-intl";
 import type { FeatureAnnouncementModalProps } from "./appgen-announcement-types";
 
+// Current export provenance: ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
+export function initFeatureAnnouncementModalChunk(): void {}
+
 export function FeatureAnnouncementModal({
   body,
   closeButtonClassName,

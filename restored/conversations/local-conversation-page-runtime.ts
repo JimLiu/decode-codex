@@ -1,4 +1,4 @@
-// Restored from ref/webview/assets/local-conversation-page-C379OsPf.js
+// Restored from ref/webview/assets/local-conversation-page-BU8CFfWN.js
 // Local conversation page container runtime bindings and side-effect helpers.
 import { initIntlMessageRuntime } from "../runtime/intl-message-runtime";
 
@@ -51,7 +51,6 @@ import {
   Tr as pendingClientLocalConversationSignal,
   pl as reviewSourceWorkspaceRootSignal,
   rd as rightPanelVisibleSignal,
-  Yl as rightPanelController,
   nd as rightPanelOpenSignal,
   ql as rightPanelTabController,
   j as selectedSummaryPanelSignal,
@@ -142,6 +141,8 @@ import {
 } from "../runtime/connector-apps-runtime";
 import { useCommandRegistration } from "../runtime/command-registration-runtime";
 
+export { Yl as rightPanelController } from "../vendor/projects-app-shared-runtime";
+
 export {
   activeHostIdSignal,
   activeWorkspaceDiffSignal,
@@ -222,7 +223,6 @@ export {
   reviewPaneSnapshotMetricsSignal,
   reviewSourceSignal,
   reviewSourceWorkspaceRootSignal,
-  rightPanelController,
   rightPanelOpenSignal,
   rightPanelTabController,
   rightPanelVisibleSignal,

@@ -1,4 +1,4 @@
-// Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~pull-requests-page~projects-index-page~hotkey~ek7ayrmo-CFM_IGPy.js
+// Restored from ref/webview/assets/local-conversation-page-BU8CFfWN.js
 // app-initial~app-main~remote-conversation-page~pull-requests-page~projects-index-page~hotkey~ek7ayrmo-CFM_IGPy chunk restored from the Codex webview bundle.
 import { FormattedMessage } from "react-intl";
 import { CheckCircleFilledIcon } from "../icons/check-circle-filled-icon";
@@ -18,7 +18,7 @@ function pullRequestChecksStatusLabel(status: PullRequestCiStatus) {
     case "failing":
       return (
         <FormattedMessage
-          id="localConversation.pullRequest.actions.checksFailing"
+          id="pullRequestSidePanel.overview.checks.failing"
           defaultMessage="Checks failing"
           description="Status row shown when pull request checks are failing"
         />
@@ -26,7 +26,7 @@ function pullRequestChecksStatusLabel(status: PullRequestCiStatus) {
     case "none":
       return (
         <FormattedMessage
-          id="localConversation.pullRequest.actions.noCiChecks"
+          id="pullRequestSidePanel.overview.checks.none"
           defaultMessage="No CI checks"
           description="Status row shown when the pull request currently has no CI checks"
         />
@@ -34,7 +34,7 @@ function pullRequestChecksStatusLabel(status: PullRequestCiStatus) {
     case "passing":
       return (
         <FormattedMessage
-          id="localConversation.pullRequest.actions.checksSuccessful"
+          id="pullRequestSidePanel.overview.checks.passing"
           defaultMessage="Checks successful"
           description="Status row shown when pull request checks are passing"
         />
@@ -42,7 +42,7 @@ function pullRequestChecksStatusLabel(status: PullRequestCiStatus) {
     case "pending":
       return (
         <FormattedMessage
-          id="localConversation.pullRequest.actions.checksPending"
+          id="pullRequestSidePanel.overview.checks.pending"
           defaultMessage="Checks pending"
           description="Status row shown when pull request checks are still pending"
         />

@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/app-initial~app-main~remote-conversation-page~hotkey-window-thread-page~thread-app-shell-ch~ou5otpha-1Hh4BDD9.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // Pending/stopping process row state that keeps UI rows stable while process actions settle.
 import {
   _appScopeC as createAppScopeSelector,
@@ -7,13 +8,12 @@ import {
 } from "../../boundaries/app-scope";
 import { getProcessRuntimeAgeSeconds } from "./process-metrics";
 import { isSameProcessRow } from "./process-rows";
+import { STARTING_PROCESS_BACKDATE_MS } from "./process-manager-runtime";
 import type {
   AppScopeStore,
   PendingProcessRowState,
   ProcessRowWithMetrics,
 } from "./types";
-
-const STARTING_PROCESS_BACKDATE_MS = 1_000;
 
 export const pendingBackgroundProcessRowsSignal = createAppScopeSignal(
   appScopeRoot,

@@ -3,11 +3,6 @@
 // connector task factory, host path opening and completion dynamic tool shape.
 
 import * as React from "react";
-import { z } from "zod";
-import {
-  createJsonSchemaParser,
-  zodToJsonSchema,
-} from "../boundaries/src-l0hb-mz-p";
 import {
   appScopeUnderscore as createScopedAtom,
 } from "../boundaries/app-scope";
@@ -19,6 +14,7 @@ import { AppWindowIcon } from "../icons/app-window-icon";
 import { ChatIcon } from "../icons/chat-icon";
 import { ImagesIcon } from "../icons/images-icon";
 import { conversationalOnboardingTaskScope } from "./conversational-onboarding-task-scope";
+import { conversationalOnboardingCompletionTool } from "./conversational-onboarding-plugin-task-output";
 
 type StoreLike = {
   get<TValue = unknown>(signal: unknown): TValue;
@@ -234,18 +230,8 @@ export function createConnectorOnboardingTask(options: ConnectorTaskOptions) {
   };
 }
 
-const completionSchema = z.object({
-  outputType: z.literal("text").optional(),
-  output: z.string().trim().min(1),
-  url: z.string().url(),
-});
-
-export const conversationalOnboardingTool = {
-  name: "complete_conversational_onboarding_task",
-  description:
-    "Report the completed plugin-based conversational onboarding task before the final response. Include a short text result and the created event or message URL.",
-  inputSchema: createJsonSchemaParser().parse(zodToJsonSchema(completionSchema)),
-};
+export const conversationalOnboardingTool =
+  conversationalOnboardingCompletionTool;
 
 type KnownAppLogoProps = Omit<
   React.ComponentProps<typeof ConnectorLogo>,

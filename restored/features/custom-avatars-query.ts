@@ -1,6 +1,7 @@
 // Restored from ref/webview/assets/custom-avatars-query-Bodwj3U-.js
 // Also matches ref/webview/assets/custom-avatars-query-tr8cLFBL.js.
 // Updated with exports from ref/webview/assets/app-initial~app-main~pet-install-modal-host~avatar-overlay-page~avatar-overlay-native-page~~s9e72i2g-DsW4BsRC.js.
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js.
 // Current tr8cLFBL source rechecked against custom avatar query signals.
 import {
   _appScopeM as createQuerySignal,
@@ -28,12 +29,16 @@ type AvatarDefinition = {
   description: string;
   displayName: string;
   id: string;
+  spriteVersionNumber: number;
   spritesheetUrl?: string;
+  upgradeDirectoryPath?: string;
 };
 type CustomAvatar = {
+  directoryPath?: string;
   description: string;
   displayName: string;
   id: string;
+  spriteVersionNumber?: number;
   spritesheetDataUrl: string;
 };
 type CustomAvatarsResponse = {
@@ -67,54 +72,63 @@ export const DEFAULT_AVATARS: AvatarDefinition[] = [
     description: "The original Codex companion.",
     displayName: "Codex",
     id: "codex",
+    spriteVersionNumber: 2,
   },
   {
     assetRef: "dewey",
     description: "A tidy duck for calm workspace days.",
     displayName: "Dewey",
     id: "dewey",
+    spriteVersionNumber: 2,
   },
   {
     assetRef: "fireball",
     description: "Hot path energy for fast iteration.",
     displayName: "Fireball",
     id: "fireball",
+    spriteVersionNumber: 2,
   },
   {
     assetRef: "hoots",
     description: "A sharp-eyed owl for polished work in a blink.",
     displayName: "Hoots",
     id: "hoots",
+    spriteVersionNumber: 2,
   },
   {
     assetRef: "rocky",
     description: "A steady rock when the diff gets large.",
     displayName: "Rocky",
     id: "rocky",
+    spriteVersionNumber: 2,
   },
   {
     assetRef: "seedy",
     description: "Small green shoots for new ideas.",
     displayName: "Seedy",
     id: "seedy",
+    spriteVersionNumber: 2,
   },
   {
     assetRef: "stacky",
     description: "A balanced stack for deep work.",
     displayName: "Stacky",
     id: "stacky",
+    spriteVersionNumber: 2,
   },
   {
     assetRef: "bsod",
     description: "A tiny blue-screen gremlin.",
     displayName: "BSOD",
     id: "bsod",
+    spriteVersionNumber: 2,
   },
   {
     assetRef: "null-signal",
     description: "Quiet signal from the void.",
     displayName: "Null Signal",
     id: "null-signal",
+    spriteVersionNumber: 2,
   },
 ];
 const SELECTED_AVATAR_SETTING = globalSettingKeys.selectedAvatarId;
@@ -138,13 +152,19 @@ export function buildAvatarDefinitions(
   }
   return [
     ...DEFAULT_AVATARS,
-    ...customAvatars.map((avatar) => ({
-      assetRef: CODEX_AVATAR_ID,
-      description: avatar.description,
-      displayName: avatar.displayName,
-      id: avatar.id,
-      spritesheetUrl: avatar.spritesheetDataUrl,
-    })),
+    ...customAvatars.map((avatar) => {
+      const spriteVersionNumber = avatar.spriteVersionNumber ?? 1;
+      return {
+        assetRef: CODEX_AVATAR_ID,
+        description: avatar.description,
+        displayName: avatar.displayName,
+        id: avatar.id,
+        spriteVersionNumber,
+        spritesheetUrl: avatar.spritesheetDataUrl,
+        upgradeDirectoryPath:
+          spriteVersionNumber < 2 ? avatar.directoryPath : undefined,
+      };
+    }),
   ];
 }
 function findAvatarById(

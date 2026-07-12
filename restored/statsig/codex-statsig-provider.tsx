@@ -92,7 +92,7 @@ interface StatsigClientInstance {
 }
 
 interface CodexAuthState {
-  authMethod: string;
+  authMethod: string | null;
   accountId?: string | null;
   computeResidency?: unknown;
   email?: string | null;
@@ -131,7 +131,7 @@ export interface CodexStatsigProviderProps {
 export function CodexStatsigProvider({
   children,
 }: CodexStatsigProviderProps): React.ReactElement {
-  const auth = useAuth() as unknown as CodexAuthState;
+  const auth: CodexAuthState = useAuth();
   const { data: hostInfo, isLoading: isHostInfoLoading } = useHostInfoQuery(
     hostAppInfoQueryOptions,
   );

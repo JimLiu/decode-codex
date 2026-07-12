@@ -259,6 +259,12 @@ export function runKeyboardCommand(
 export function hasBuiltInCommand(commandId: string): boolean {
   return getBuiltInCommandHandler(commandId) != null;
 }
+export function hasCommand(commandId: string): boolean {
+  return (
+    getBuiltInCommandHandler(commandId) != null ||
+    (registeredCommandHandlers.get(commandId)?.length ?? 0) > 0
+  );
+}
 function executeCommand(
   commandId: string,
   keyboardEvent: unknown,

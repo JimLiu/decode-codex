@@ -35103,6 +35103,36 @@
       "stage3Review": "Host self-review: existing restored target conversations/local-conversation-page.tsx is the accepted current surface for local-conversation-page-B5rs1it6; focused quality-gate is run separately for tracked source files.",
       "stage3Note": "Accepted as an alias/current surface over an already restored semantic module."
     },
+    "local-conversation-page-BU8CFfWN": {
+      "restored": "conversations/local-conversation-page.tsx",
+      "related": [
+        "conversations/local-conversation-page-runtime.ts",
+        "conversations/local-conversation-page-parts/route.tsx",
+        "conversations/local-conversation-page-parts/background-subagents-panel.tsx",
+        "conversations/local-conversation-page-parts/debug-panel.tsx",
+        "conversations/local-conversation-page-parts/pending-projectless-thread.tsx",
+        "conversations/local-conversation-page-parts/remote-connection-unavailable.tsx",
+        "conversations/local-conversation-page-parts/route-model.ts",
+        "conversations/local-conversation-page-parts/subagent-model.ts",
+        "conversations/local-conversation-page-parts/workspace-repositories.ts",
+        "github/pull-request-auto-fix/index.ts",
+        "github/pull-request-side-panel/index.ts",
+        "github/pull-request-actions/merge-actions.tsx",
+        "github/pull-request-checks-summary.tsx",
+        "conversations/local-conversation-thread-parts/pull-request-reviewer-request-button.tsx",
+        "conversations/local-conversation-thread-parts/pull-request-side-panel-conflicts-section.tsx",
+        "conversations/local-conversation-thread-parts/pull-request-side-panel-overview-section.tsx"
+      ],
+      "exports": {
+        "LocalConversationPage": "LocalConversationPage"
+      },
+      "note": "Deep-restored current Rolldown composition, split into typed local-conversation route, subagent, pending/remote state, workspace-repository, pull-request status/reviewer/merge, and auto-fix modules instead of promoting the 5,202-line mechanical checkpoint.",
+      "status": "done",
+      "lastUpdated": "2026-07-11T18:40:00.000Z",
+      "stage3Accepted": true,
+      "stage3AcceptedAt": "2026-07-11T18:40:00.000Z",
+      "stage3Review": "Host self-review: reviewed all 17 mapped public entry files against E1 naming, E2 typed readability, E3 formatting, and E4 imports/exports. New modules were reviewed end-to-end; existing split modules were reviewed across changed regions and dependency context. All mapped files pass focused quality-gate and Prettier checks; 90/90 current message IDs are represented and 24 focused tests pass."
+    },
     "mcp-settings-BYrm_Fbg": {
       "restored": "settings/mcp-settings.tsx",
       "exports": {
@@ -43303,6 +43333,16 @@
       "stage3AcceptedAt": "2026-07-01T00:00:00.000Z",
       "lastUpdated": "2026-07-01T00:00:00.000Z",
       "stage3Review": "Host self-review: exact current ref asset timeline-definition-GMOUNBTQ-BZhsMWQ-.js exists, export aliases were re-derived from the current tail export table, vendor/timeline-definition-gmounbtq.ts preserves the semantic surface, and the changed import-map entry is covered by quality-gate."
+    },
+    "app-initial~app-main~page-hSvsQcNf": {
+      "restored": "app-shell/codex-app.tsx",
+      "status": "partial",
+      "exportCount": 174,
+      "semanticFileCount": 101,
+      "checkpointCount": 376,
+      "exportMap": ".deobfuscate-javascript/app-initial~app-main~page-hSvsQcNf/semantic-export-map.json",
+      "note": "Target-specific deep restore ledger. All 174 public aliases are mapped to real semantic exports and all 376 internal checkpoints have been inventoried; mapped files pass the deterministic quality gate. Exact target oU ComposerPermissionsDropdown and PS cross-host sidebar aggregation model are promoted and Stage 3 reviewed with their obsolete backing exports removed. Completion remains partial while the complete CodexApp provider/route tree has not passed Stage 3 acceptance.",
+      "lastUpdated": "2026-07-11T00:00:00.000Z"
     },
     "workbook-from-csv-DpUw-8ko": {
       "restored": "utils/workbook-from-csv.ts",

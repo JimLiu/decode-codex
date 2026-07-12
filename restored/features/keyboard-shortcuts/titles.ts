@@ -1,4 +1,5 @@
 // Restored from ref/webview/assets/keyboard-shortcuts-search-input-C1dmntOi.js
+// Also restored from ref/webview/assets/app-initial~app-main~page-hSvsQcNf.js
 // keyboard-shortcuts-search-input-C1dmntOi chunk restored from the Codex webview bundle.
 import { appIdentity } from "../../utils/app-identity";
 import { commandHasDescription } from "../../utils/electron-menu-shortcuts";
@@ -25,7 +26,7 @@ function messageFrom(
   }
   return messages[messageId];
 }
-function getKeyboardShortcutCommandTitle(
+export function getKeyboardShortcutCommandTitle(
   command: KeyboardShortcutCommand,
   intl: IntlFormatter,
 ): string {

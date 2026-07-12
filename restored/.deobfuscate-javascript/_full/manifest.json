@@ -102300,6 +102300,2446 @@
         "decidedAt": "2026-06-30T23:21:25.587Z"
       }
     },
+    "local-conversation-page-BU8CFfWN": {
+      "path": "ref/webview/assets/local-conversation-page-BU8CFfWN.js",
+      "basename": "local-conversation-page-BU8CFfWN",
+      "kind": "local",
+      "depth": 0,
+      "size": 164838,
+      "lineCount": 6195,
+      "imports": [
+        {
+          "source": "./rolldown-runtime-Czos8NxU.js",
+          "target": "rolldown-runtime-Czos8NxU",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "e",
+              "kind": "named"
+            },
+            {
+              "imported": "s",
+              "local": "t",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~onboarding-page~hotkey-window-thread-page~quick-chat-window-page~chatg~gwqc41kz-Bj9ubaFn.js",
+          "target": "app-initial~app-main~onboarding-page~hotkey-window-thread-page~quick-chat-window-page~chatg~gwqc41kz-Bj9ubaFn",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "$0",
+              "local": "n",
+              "kind": "named"
+            },
+            {
+              "imported": "$A",
+              "local": "r",
+              "kind": "named"
+            },
+            {
+              "imported": "$c",
+              "local": "i",
+              "kind": "named"
+            },
+            {
+              "imported": "$g",
+              "local": "a",
+              "kind": "named"
+            },
+            {
+              "imported": "AY",
+              "local": "o",
+              "kind": "named"
+            },
+            {
+              "imported": "A_",
+              "local": "s",
+              "kind": "named"
+            },
+            {
+              "imported": "Aw",
+              "local": "c",
+              "kind": "named"
+            },
+            {
+              "imported": "BA",
+              "local": "l",
+              "kind": "named"
+            },
+            {
+              "imported": "Bd",
+              "local": "u",
+              "kind": "named"
+            },
+            {
+              "imported": "C0",
+              "local": "d",
+              "kind": "named"
+            },
+            {
+              "imported": "CV",
+              "local": "f",
+              "kind": "named"
+            },
+            {
+              "imported": "DJ",
+              "local": "p",
+              "kind": "named"
+            },
+            {
+              "imported": "DK",
+              "local": "m",
+              "kind": "named"
+            },
+            {
+              "imported": "DT",
+              "local": "h",
+              "kind": "named"
+            },
+            {
+              "imported": "Ds",
+              "local": "g",
+              "kind": "named"
+            },
+            {
+              "imported": "Ed",
+              "local": "_",
+              "kind": "named"
+            },
+            {
+              "imported": "FK",
+              "local": "v",
+              "kind": "named"
+            },
+            {
+              "imported": "Fd",
+              "local": "y",
+              "kind": "named"
+            },
+            {
+              "imported": "Fj",
+              "local": "b",
+              "kind": "named"
+            },
+            {
+              "imported": "Fp",
+              "local": "x",
+              "kind": "named"
+            },
+            {
+              "imported": "Fq",
+              "local": "S",
+              "kind": "named"
+            },
+            {
+              "imported": "Fs",
+              "local": "C",
+              "kind": "named"
+            },
+            {
+              "imported": "GJ",
+              "local": "w",
+              "kind": "named"
+            },
+            {
+              "imported": "Gb",
+              "local": "T",
+              "kind": "named"
+            },
+            {
+              "imported": "I2",
+              "local": "E",
+              "kind": "named"
+            },
+            {
+              "imported": "IA",
+              "local": "D",
+              "kind": "named"
+            },
+            {
+              "imported": "IJ",
+              "local": "O",
+              "kind": "named"
+            },
+            {
+              "imported": "IK",
+              "local": "k",
+              "kind": "named"
+            },
+            {
+              "imported": "IY",
+              "local": "A",
+              "kind": "named"
+            },
+            {
+              "imported": "Ip",
+              "local": "j",
+              "kind": "named"
+            },
+            {
+              "imported": "Is",
+              "local": "M",
+              "kind": "named"
+            },
+            {
+              "imported": "JA",
+              "local": "ee",
+              "kind": "named"
+            },
+            {
+              "imported": "JT",
+              "local": "te",
+              "kind": "named"
+            },
+            {
+              "imported": "Jd",
+              "local": "N",
+              "kind": "named"
+            },
+            {
+              "imported": "Jw",
+              "local": "P",
+              "kind": "named"
+            },
+            {
+              "imported": "KJ",
+              "local": "ne",
+              "kind": "named"
+            },
+            {
+              "imported": "KT",
+              "local": "re",
+              "kind": "named"
+            },
+            {
+              "imported": "Kb",
+              "local": "ie",
+              "kind": "named"
+            },
+            {
+              "imported": "Km",
+              "local": "ae",
+              "kind": "named"
+            },
+            {
+              "imported": "Kq",
+              "local": "F",
+              "kind": "named"
+            },
+            {
+              "imported": "L2",
+              "local": "I",
+              "kind": "named"
+            },
+            {
+              "imported": "LK",
+              "local": "L",
+              "kind": "named"
+            },
+            {
+              "imported": "Lj",
+              "local": "oe",
+              "kind": "named"
+            },
+            {
+              "imported": "Lp",
+              "local": "se",
+              "kind": "named"
+            },
+            {
+              "imported": "MU",
+              "local": "ce",
+              "kind": "named"
+            },
+            {
+              "imported": "Ml",
+              "local": "le",
+              "kind": "named"
+            },
+            {
+              "imported": "Mq",
+              "local": "ue",
+              "kind": "named"
+            },
+            {
+              "imported": "Ms",
+              "local": "de",
+              "kind": "named"
+            },
+            {
+              "imported": "NA",
+              "local": "fe",
+              "kind": "named"
+            },
+            {
+              "imported": "NT",
+              "local": "pe",
+              "kind": "named"
+            },
+            {
+              "imported": "NU",
+              "local": "me",
+              "kind": "named"
+            },
+            {
+              "imported": "Nl",
+              "local": "he",
+              "kind": "named"
+            },
+            {
+              "imported": "Nq",
+              "local": "ge",
+              "kind": "named"
+            },
+            {
+              "imported": "Nv",
+              "local": "_e",
+              "kind": "named"
+            },
+            {
+              "imported": "O2",
+              "local": "ve",
+              "kind": "named"
+            },
+            {
+              "imported": "OT",
+              "local": "ye",
+              "kind": "named"
+            },
+            {
+              "imported": "P$",
+              "local": "be",
+              "kind": "named"
+            },
+            {
+              "imported": "PK",
+              "local": "xe",
+              "kind": "named"
+            },
+            {
+              "imported": "Pd",
+              "local": "Se",
+              "kind": "named"
+            },
+            {
+              "imported": "Pq",
+              "local": "Ce",
+              "kind": "named"
+            },
+            {
+              "imported": "Ps",
+              "local": "we",
+              "kind": "named"
+            },
+            {
+              "imported": "Pv",
+              "local": "Te",
+              "kind": "named"
+            },
+            {
+              "imported": "Q0",
+              "local": "Ee",
+              "kind": "named"
+            },
+            {
+              "imported": "QY",
+              "local": "De",
+              "kind": "named"
+            },
+            {
+              "imported": "Qw",
+              "local": "Oe",
+              "kind": "named"
+            },
+            {
+              "imported": "R$",
+              "local": "ke",
+              "kind": "named"
+            },
+            {
+              "imported": "RA",
+              "local": "Ae",
+              "kind": "named"
+            },
+            {
+              "imported": "RJ",
+              "local": "je",
+              "kind": "named"
+            },
+            {
+              "imported": "RK",
+              "local": "Me",
+              "kind": "named"
+            },
+            {
+              "imported": "Rj",
+              "local": "Ne",
+              "kind": "named"
+            },
+            {
+              "imported": "Rp",
+              "local": "Pe",
+              "kind": "named"
+            },
+            {
+              "imported": "S0",
+              "local": "R",
+              "kind": "named"
+            },
+            {
+              "imported": "SK",
+              "local": "Fe",
+              "kind": "named"
+            },
+            {
+              "imported": "SU",
+              "local": "Ie",
+              "kind": "named"
+            },
+            {
+              "imported": "SV",
+              "local": "Le",
+              "kind": "named"
+            },
+            {
+              "imported": "TT",
+              "local": "Re",
+              "kind": "named"
+            },
+            {
+              "imported": "Td",
+              "local": "ze",
+              "kind": "named"
+            },
+            {
+              "imported": "Ts",
+              "local": "Be",
+              "kind": "named"
+            },
+            {
+              "imported": "Ug",
+              "local": "Ve",
+              "kind": "named"
+            },
+            {
+              "imported": "Us",
+              "local": "He",
+              "kind": "named"
+            },
+            {
+              "imported": "VT",
+              "local": "Ue",
+              "kind": "named"
+            },
+            {
+              "imported": "WA",
+              "local": "We",
+              "kind": "named"
+            },
+            {
+              "imported": "WJ",
+              "local": "Ge",
+              "kind": "named"
+            },
+            {
+              "imported": "Wj",
+              "local": "Ke",
+              "kind": "named"
+            },
+            {
+              "imported": "Wl",
+              "local": "qe",
+              "kind": "named"
+            },
+            {
+              "imported": "Ws",
+              "local": "Je",
+              "kind": "named"
+            },
+            {
+              "imported": "XT",
+              "local": "Ye",
+              "kind": "named"
+            },
+            {
+              "imported": "YT",
+              "local": "Xe",
+              "kind": "named"
+            },
+            {
+              "imported": "YU",
+              "local": "Ze",
+              "kind": "named"
+            },
+            {
+              "imported": "Yj",
+              "local": "Qe",
+              "kind": "named"
+            },
+            {
+              "imported": "Yq",
+              "local": "$e",
+              "kind": "named"
+            },
+            {
+              "imported": "Zj",
+              "local": "et",
+              "kind": "named"
+            },
+            {
+              "imported": "Zq",
+              "local": "tt",
+              "kind": "named"
+            },
+            {
+              "imported": "_0",
+              "local": "z",
+              "kind": "named"
+            },
+            {
+              "imported": "_C",
+              "local": "nt",
+              "kind": "named"
+            },
+            {
+              "imported": "_Y",
+              "local": "B",
+              "kind": "named"
+            },
+            {
+              "imported": "aE",
+              "local": "rt",
+              "kind": "named"
+            },
+            {
+              "imported": "aG",
+              "local": "it",
+              "kind": "named"
+            },
+            {
+              "imported": "aJ",
+              "local": "at",
+              "kind": "named"
+            },
+            {
+              "imported": "aa",
+              "local": "ot",
+              "kind": "named"
+            },
+            {
+              "imported": "ax",
+              "local": "st",
+              "kind": "named"
+            },
+            {
+              "imported": "bJ",
+              "local": "ct",
+              "kind": "named"
+            },
+            {
+              "imported": "bK",
+              "local": "lt",
+              "kind": "named"
+            },
+            {
+              "imported": "bx",
+              "local": "ut",
+              "kind": "named"
+            },
+            {
+              "imported": "c2",
+              "local": "dt",
+              "kind": "named"
+            },
+            {
+              "imported": "cT",
+              "local": "ft",
+              "kind": "named"
+            },
+            {
+              "imported": "cY",
+              "local": "pt",
+              "kind": "named"
+            },
+            {
+              "imported": "c_",
+              "local": "mt",
+              "kind": "named"
+            },
+            {
+              "imported": "cj",
+              "local": "ht",
+              "kind": "named"
+            },
+            {
+              "imported": "d$",
+              "local": "gt",
+              "kind": "named"
+            },
+            {
+              "imported": "dC",
+              "local": "_t",
+              "kind": "named"
+            },
+            {
+              "imported": "dJ",
+              "local": "vt",
+              "kind": "named"
+            },
+            {
+              "imported": "dT",
+              "local": "yt",
+              "kind": "named"
+            },
+            {
+              "imported": "dW",
+              "local": "bt",
+              "kind": "named"
+            },
+            {
+              "imported": "dl",
+              "local": "xt",
+              "kind": "named"
+            },
+            {
+              "imported": "dx",
+              "local": "St",
+              "kind": "named"
+            },
+            {
+              "imported": "ec",
+              "local": "Ct",
+              "kind": "named"
+            },
+            {
+              "imported": "el",
+              "local": "wt",
+              "kind": "named"
+            },
+            {
+              "imported": "fG",
+              "local": "Tt",
+              "kind": "named"
+            },
+            {
+              "imported": "fJ",
+              "local": "Et",
+              "kind": "named"
+            },
+            {
+              "imported": "fm",
+              "local": "Dt",
+              "kind": "named"
+            },
+            {
+              "imported": "gD",
+              "local": "Ot",
+              "kind": "named"
+            },
+            {
+              "imported": "gK",
+              "local": "kt",
+              "kind": "named"
+            },
+            {
+              "imported": "gl",
+              "local": "At",
+              "kind": "named"
+            },
+            {
+              "imported": "h1",
+              "local": "jt",
+              "kind": "named"
+            },
+            {
+              "imported": "hE",
+              "local": "Mt",
+              "kind": "named"
+            },
+            {
+              "imported": "hK",
+              "local": "Nt",
+              "kind": "named"
+            },
+            {
+              "imported": "hU",
+              "local": "Pt",
+              "kind": "named"
+            },
+            {
+              "imported": "hh",
+              "local": "Ft",
+              "kind": "named"
+            },
+            {
+              "imported": "hl",
+              "local": "It",
+              "kind": "named"
+            },
+            {
+              "imported": "hm",
+              "local": "Lt",
+              "kind": "named"
+            },
+            {
+              "imported": "ia",
+              "local": "Rt",
+              "kind": "named"
+            },
+            {
+              "imported": "js",
+              "local": "zt",
+              "kind": "named"
+            },
+            {
+              "imported": "jw",
+              "local": "Bt",
+              "kind": "named"
+            },
+            {
+              "imported": "k2",
+              "local": "V",
+              "kind": "named"
+            },
+            {
+              "imported": "kK",
+              "local": "Vt",
+              "kind": "named"
+            },
+            {
+              "imported": "k_",
+              "local": "Ht",
+              "kind": "named"
+            },
+            {
+              "imported": "lm",
+              "local": "Ut",
+              "kind": "named"
+            },
+            {
+              "imported": "m$",
+              "local": "Wt",
+              "kind": "named"
+            },
+            {
+              "imported": "mD",
+              "local": "Gt",
+              "kind": "named"
+            },
+            {
+              "imported": "mM",
+              "local": "Kt",
+              "kind": "named"
+            },
+            {
+              "imported": "mY",
+              "local": "H",
+              "kind": "named"
+            },
+            {
+              "imported": "ml",
+              "local": "qt",
+              "kind": "named"
+            },
+            {
+              "imported": "mm",
+              "local": "Jt",
+              "kind": "named"
+            },
+            {
+              "imported": "nJ",
+              "local": "U",
+              "kind": "named"
+            },
+            {
+              "imported": "nK",
+              "local": "Yt",
+              "kind": "named"
+            },
+            {
+              "imported": "nt",
+              "local": "Xt",
+              "kind": "named"
+            },
+            {
+              "imported": "oJ",
+              "local": "Zt",
+              "kind": "named"
+            },
+            {
+              "imported": "pG",
+              "local": "Qt",
+              "kind": "named"
+            },
+            {
+              "imported": "pM",
+              "local": "$t",
+              "kind": "named"
+            },
+            {
+              "imported": "pT",
+              "local": "en",
+              "kind": "named"
+            },
+            {
+              "imported": "pl",
+              "local": "tn",
+              "kind": "named"
+            },
+            {
+              "imported": "qJ",
+              "local": "nn",
+              "kind": "named"
+            },
+            {
+              "imported": "qT",
+              "local": "rn",
+              "kind": "named"
+            },
+            {
+              "imported": "qd",
+              "local": "an",
+              "kind": "named"
+            },
+            {
+              "imported": "qm",
+              "local": "on",
+              "kind": "named"
+            },
+            {
+              "imported": "qw",
+              "local": "sn",
+              "kind": "named"
+            },
+            {
+              "imported": "rE",
+              "local": "cn",
+              "kind": "named"
+            },
+            {
+              "imported": "rG",
+              "local": "ln",
+              "kind": "named"
+            },
+            {
+              "imported": "rJ",
+              "local": "un",
+              "kind": "named"
+            },
+            {
+              "imported": "rK",
+              "local": "dn",
+              "kind": "named"
+            },
+            {
+              "imported": "rm",
+              "local": "fn",
+              "kind": "named"
+            },
+            {
+              "imported": "s$",
+              "local": "pn",
+              "kind": "named"
+            },
+            {
+              "imported": "sJ",
+              "local": "mn",
+              "kind": "named"
+            },
+            {
+              "imported": "sK",
+              "local": "hn",
+              "kind": "named"
+            },
+            {
+              "imported": "sY",
+              "local": "gn",
+              "kind": "named"
+            },
+            {
+              "imported": "tJ",
+              "local": "_n",
+              "kind": "named"
+            },
+            {
+              "imported": "tc",
+              "local": "vn",
+              "kind": "named"
+            },
+            {
+              "imported": "tm",
+              "local": "yn",
+              "kind": "named"
+            },
+            {
+              "imported": "tt",
+              "local": "bn",
+              "kind": "named"
+            },
+            {
+              "imported": "u$",
+              "local": "xn",
+              "kind": "named"
+            },
+            {
+              "imported": "uW",
+              "local": "Sn",
+              "kind": "named"
+            },
+            {
+              "imported": "um",
+              "local": "Cn",
+              "kind": "named"
+            },
+            {
+              "imported": "vh",
+              "local": "wn",
+              "kind": "named"
+            },
+            {
+              "imported": "w0",
+              "local": "Tn",
+              "kind": "named"
+            },
+            {
+              "imported": "wT",
+              "local": "En",
+              "kind": "named"
+            },
+            {
+              "imported": "wd",
+              "local": "Dn",
+              "kind": "named"
+            },
+            {
+              "imported": "x0",
+              "local": "W",
+              "kind": "named"
+            },
+            {
+              "imported": "x2",
+              "local": "On",
+              "kind": "named"
+            },
+            {
+              "imported": "y2",
+              "local": "kn",
+              "kind": "named"
+            },
+            {
+              "imported": "yE",
+              "local": "An",
+              "kind": "named"
+            },
+            {
+              "imported": "yJ",
+              "local": "jn",
+              "kind": "named"
+            },
+            {
+              "imported": "yT",
+              "local": "Mn",
+              "kind": "named"
+            },
+            {
+              "imported": "yY",
+              "local": "Nn",
+              "kind": "named"
+            },
+            {
+              "imported": "yx",
+              "local": "Pn",
+              "kind": "named"
+            },
+            {
+              "imported": "zK",
+              "local": "Fn",
+              "kind": "named"
+            },
+            {
+              "imported": "zT",
+              "local": "In",
+              "kind": "named"
+            },
+            {
+              "imported": "zZ",
+              "local": "Ln",
+              "kind": "named"
+            },
+            {
+              "imported": "zd",
+              "local": "Rn",
+              "kind": "named"
+            },
+            {
+              "imported": "zg",
+              "local": "zn",
+              "kind": "named"
+            },
+            {
+              "imported": "zv",
+              "local": "Bn",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~onboarding-page~hotkey-window-thread-page~quick-chat-window-page~chatg~c1urrgy0-DDu6e9kb.js",
+          "target": "app-initial~app-main~onboarding-page~hotkey-window-thread-page~quick-chat-window-page~chatg~c1urrgy0-DDu6e9kb",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "An",
+              "local": "Vn",
+              "kind": "named"
+            },
+            {
+              "imported": "Bc",
+              "local": "Hn",
+              "kind": "named"
+            },
+            {
+              "imported": "Bn",
+              "local": "Un",
+              "kind": "named"
+            },
+            {
+              "imported": "Dn",
+              "local": "Wn",
+              "kind": "named"
+            },
+            {
+              "imported": "Ei",
+              "local": "Gn",
+              "kind": "named"
+            },
+            {
+              "imported": "Et",
+              "local": "Kn",
+              "kind": "named"
+            },
+            {
+              "imported": "Fn",
+              "local": "qn",
+              "kind": "named"
+            },
+            {
+              "imported": "In",
+              "local": "Jn",
+              "kind": "named"
+            },
+            {
+              "imported": "Nn",
+              "local": "Yn",
+              "kind": "named"
+            },
+            {
+              "imported": "On",
+              "local": "Xn",
+              "kind": "named"
+            },
+            {
+              "imported": "Pn",
+              "local": "Zn",
+              "kind": "named"
+            },
+            {
+              "imported": "Rn",
+              "local": "Qn",
+              "kind": "named"
+            },
+            {
+              "imported": "Ti",
+              "local": "$n",
+              "kind": "named"
+            },
+            {
+              "imported": "Tt",
+              "local": "er",
+              "kind": "named"
+            },
+            {
+              "imported": "bc",
+              "local": "tr",
+              "kind": "named"
+            },
+            {
+              "imported": "xc",
+              "local": "nr",
+              "kind": "named"
+            },
+            {
+              "imported": "yc",
+              "local": "rr",
+              "kind": "named"
+            },
+            {
+              "imported": "zc",
+              "local": "ir",
+              "kind": "named"
+            },
+            {
+              "imported": "zn",
+              "local": "ar",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~page-hSvsQcNf.js",
+          "target": "app-initial~app-main~page-hSvsQcNf",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "At",
+              "local": "or",
+              "kind": "named"
+            },
+            {
+              "imported": "Ct",
+              "local": "sr",
+              "kind": "named"
+            },
+            {
+              "imported": "Ht",
+              "local": "cr",
+              "kind": "named"
+            },
+            {
+              "imported": "Vt",
+              "local": "lr",
+              "kind": "named"
+            },
+            {
+              "imported": "fn",
+              "local": "ur",
+              "kind": "named"
+            },
+            {
+              "imported": "kt",
+              "local": "dr",
+              "kind": "named"
+            },
+            {
+              "imported": "nn",
+              "local": "fr",
+              "kind": "named"
+            },
+            {
+              "imported": "pn",
+              "local": "pr",
+              "kind": "named"
+            },
+            {
+              "imported": "tn",
+              "local": "mr",
+              "kind": "named"
+            },
+            {
+              "imported": "wt",
+              "local": "hr",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~onboarding-page-D4eTO0KG.js",
+          "target": "app-initial~app-main~onboarding-page-D4eTO0KG",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "Ao",
+              "local": "gr",
+              "kind": "named"
+            },
+            {
+              "imported": "Bs",
+              "local": "_r",
+              "kind": "named"
+            },
+            {
+              "imported": "Ca",
+              "local": "vr",
+              "kind": "named"
+            },
+            {
+              "imported": "Ds",
+              "local": "yr",
+              "kind": "named"
+            },
+            {
+              "imported": "Es",
+              "local": "br",
+              "kind": "named"
+            },
+            {
+              "imported": "Ft",
+              "local": "xr",
+              "kind": "named"
+            },
+            {
+              "imported": "G",
+              "local": "Sr",
+              "kind": "named"
+            },
+            {
+              "imported": "Gi",
+              "local": "Cr",
+              "kind": "named"
+            },
+            {
+              "imported": "H",
+              "local": "wr",
+              "kind": "named"
+            },
+            {
+              "imported": "Ji",
+              "local": "Tr",
+              "kind": "named"
+            },
+            {
+              "imported": "K",
+              "local": "Er",
+              "kind": "named"
+            },
+            {
+              "imported": "Ki",
+              "local": "Dr",
+              "kind": "named"
+            },
+            {
+              "imported": "Os",
+              "local": "Or",
+              "kind": "named"
+            },
+            {
+              "imported": "Po",
+              "local": "kr",
+              "kind": "named"
+            },
+            {
+              "imported": "Pt",
+              "local": "Ar",
+              "kind": "named"
+            },
+            {
+              "imported": "Sa",
+              "local": "jr",
+              "kind": "named"
+            },
+            {
+              "imported": "Tn",
+              "local": "Mr",
+              "kind": "named"
+            },
+            {
+              "imported": "U",
+              "local": "Nr",
+              "kind": "named"
+            },
+            {
+              "imported": "V",
+              "local": "Pr",
+              "kind": "named"
+            },
+            {
+              "imported": "Vo",
+              "local": "Fr",
+              "kind": "named"
+            },
+            {
+              "imported": "W",
+              "local": "Ir",
+              "kind": "named"
+            },
+            {
+              "imported": "Xi",
+              "local": "Lr",
+              "kind": "named"
+            },
+            {
+              "imported": "Yi",
+              "local": "Rr",
+              "kind": "named"
+            },
+            {
+              "imported": "_a",
+              "local": "zr",
+              "kind": "named"
+            },
+            {
+              "imported": "_s",
+              "local": "Br",
+              "kind": "named"
+            },
+            {
+              "imported": "ba",
+              "local": "Vr",
+              "kind": "named"
+            },
+            {
+              "imported": "bn",
+              "local": "Hr",
+              "kind": "named"
+            },
+            {
+              "imported": "ec",
+              "local": "Ur",
+              "kind": "named"
+            },
+            {
+              "imported": "ga",
+              "local": "Wr",
+              "kind": "named"
+            },
+            {
+              "imported": "ha",
+              "local": "Gr",
+              "kind": "named"
+            },
+            {
+              "imported": "hs",
+              "local": "Kr",
+              "kind": "named"
+            },
+            {
+              "imported": "ma",
+              "local": "qr",
+              "kind": "named"
+            },
+            {
+              "imported": "mc",
+              "local": "Jr",
+              "kind": "named"
+            },
+            {
+              "imported": "ms",
+              "local": "Yr",
+              "kind": "named"
+            },
+            {
+              "imported": "nc",
+              "local": "Xr",
+              "kind": "named"
+            },
+            {
+              "imported": "pc",
+              "local": "Zr",
+              "kind": "named"
+            },
+            {
+              "imported": "qi",
+              "local": "Qr",
+              "kind": "named"
+            },
+            {
+              "imported": "vs",
+              "local": "$r",
+              "kind": "named"
+            },
+            {
+              "imported": "xa",
+              "local": "ei",
+              "kind": "named"
+            },
+            {
+              "imported": "zs",
+              "local": "ti",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~quick-chat-window-page-BcSWfURC.js",
+          "target": "app-initial~app-main~quick-chat-window-page-BcSWfURC",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "at",
+              "local": "ni",
+              "kind": "named"
+            },
+            {
+              "imported": "it",
+              "local": "ri",
+              "kind": "named"
+            },
+            {
+              "imported": "nt",
+              "local": "ii",
+              "kind": "named"
+            },
+            {
+              "imported": "rt",
+              "local": "ai",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~projects-index-page~hotkey-window-thread-page~thread-app-shell-chrome~~bg7586oi-CciHdJrc.js",
+          "target": "app-initial~app-main~projects-index-page~hotkey-window-thread-page~thread-app-shell-chrome~~bg7586oi-CciHdJrc",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "$t",
+              "local": "oi",
+              "kind": "named"
+            },
+            {
+              "imported": "In",
+              "local": "si",
+              "kind": "named"
+            },
+            {
+              "imported": "Jn",
+              "local": "ci",
+              "kind": "named"
+            },
+            {
+              "imported": "Ln",
+              "local": "li",
+              "kind": "named"
+            },
+            {
+              "imported": "Qt",
+              "local": "ui",
+              "kind": "named"
+            },
+            {
+              "imported": "_",
+              "local": "di",
+              "kind": "named"
+            },
+            {
+              "imported": "_n",
+              "local": "fi",
+              "kind": "named"
+            },
+            {
+              "imported": "bn",
+              "local": "pi",
+              "kind": "named"
+            },
+            {
+              "imported": "cn",
+              "local": "mi",
+              "kind": "named"
+            },
+            {
+              "imported": "g",
+              "local": "hi",
+              "kind": "named"
+            },
+            {
+              "imported": "h",
+              "local": "gi",
+              "kind": "named"
+            },
+            {
+              "imported": "on",
+              "local": "_i",
+              "kind": "named"
+            },
+            {
+              "imported": "qn",
+              "local": "vi",
+              "kind": "named"
+            },
+            {
+              "imported": "v",
+              "local": "yi",
+              "kind": "named"
+            },
+            {
+              "imported": "yn",
+              "local": "bi",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~projects-index-page~remote-conversation-page-THP8fcuf.js",
+          "target": "app-initial~app-main~projects-index-page~remote-conversation-page-THP8fcuf",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "$t",
+              "local": "xi",
+              "kind": "named"
+            },
+            {
+              "imported": "F",
+              "local": "Si",
+              "kind": "named"
+            },
+            {
+              "imported": "Kt",
+              "local": "Ci",
+              "kind": "named"
+            },
+            {
+              "imported": "L",
+              "local": "wi",
+              "kind": "named"
+            },
+            {
+              "imported": "Qt",
+              "local": "Ti",
+              "kind": "named"
+            },
+            {
+              "imported": "en",
+              "local": "Ei",
+              "kind": "named"
+            },
+            {
+              "imported": "fr",
+              "local": "Di",
+              "kind": "named"
+            },
+            {
+              "imported": "l",
+              "local": "Oi",
+              "kind": "named"
+            },
+            {
+              "imported": "qt",
+              "local": "ki",
+              "kind": "named"
+            },
+            {
+              "imported": "sr",
+              "local": "Ai",
+              "kind": "named"
+            },
+            {
+              "imported": "tn",
+              "local": "ji",
+              "kind": "named"
+            },
+            {
+              "imported": "u",
+              "local": "Mi",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~settings-page~browser-use-settings~computer-use-settings-BLBT7saQ.js",
+          "target": "app-initial~app-main~settings-page~browser-use-settings~computer-use-settings-BLBT7saQ",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "C",
+              "local": "Ni",
+              "kind": "named"
+            },
+            {
+              "imported": "Jt",
+              "local": "Pi",
+              "kind": "named"
+            },
+            {
+              "imported": "Xt",
+              "local": "Fi",
+              "kind": "named"
+            },
+            {
+              "imported": "Zt",
+              "local": "Ii",
+              "kind": "named"
+            },
+            {
+              "imported": "b",
+              "local": "Li",
+              "kind": "named"
+            },
+            {
+              "imported": "lt",
+              "local": "Ri",
+              "kind": "named"
+            },
+            {
+              "imported": "pt",
+              "local": "zi",
+              "kind": "named"
+            },
+            {
+              "imported": "qt",
+              "local": "Bi",
+              "kind": "named"
+            },
+            {
+              "imported": "w",
+              "local": "Vi",
+              "kind": "named"
+            },
+            {
+              "imported": "y",
+              "local": "Hi",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~new-thread-panel-page~onboarding-page~projects-index-page~appgen-libra~ggy53w99-CqMu8hJo.js",
+          "target": "app-initial~app-main~new-thread-panel-page~onboarding-page~projects-index-page~appgen-libra~ggy53w99-CqMu8hJo",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "C",
+              "local": "Ui",
+              "kind": "named"
+            },
+            {
+              "imported": "S",
+              "local": "Wi",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~onboarding-page~projects-index-page~hotkey-window-thread-page~quick-ch~iiv1g666-DJ6LyiO1.js",
+          "target": "app-initial~app-main~onboarding-page~projects-index-page~hotkey-window-thread-page~quick-ch~iiv1g666-DJ6LyiO1",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "C",
+              "local": "Gi",
+              "kind": "named"
+            },
+            {
+              "imported": "J",
+              "local": "Ki",
+              "kind": "named"
+            },
+            {
+              "imported": "S",
+              "local": "qi",
+              "kind": "named"
+            },
+            {
+              "imported": "U",
+              "local": "Ji",
+              "kind": "named"
+            },
+            {
+              "imported": "W",
+              "local": "Yi",
+              "kind": "named"
+            },
+            {
+              "imported": "X",
+              "local": "Xi",
+              "kind": "named"
+            },
+            {
+              "imported": "Z",
+              "local": "Zi",
+              "kind": "named"
+            },
+            {
+              "imported": "a",
+              "local": "Qi",
+              "kind": "named"
+            },
+            {
+              "imported": "er",
+              "local": "$i",
+              "kind": "named"
+            },
+            {
+              "imported": "i",
+              "local": "ea",
+              "kind": "named"
+            },
+            {
+              "imported": "n",
+              "local": "ta",
+              "kind": "named"
+            },
+            {
+              "imported": "nr",
+              "local": "na",
+              "kind": "named"
+            },
+            {
+              "imported": "rr",
+              "local": "ra",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "ia",
+              "kind": "named"
+            },
+            {
+              "imported": "tr",
+              "local": "aa",
+              "kind": "named"
+            },
+            {
+              "imported": "vs",
+              "local": "oa",
+              "kind": "named"
+            },
+            {
+              "imported": "ys",
+              "local": "sa",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~new-thread-panel-page~onboarding-page~projects-index-page~appgen-libra~lpb6mnim-BqYcBFmq.js",
+          "target": "app-initial~app-main~new-thread-panel-page~onboarding-page~projects-index-page~appgen-libra~lpb6mnim-BqYcBFmq",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "I",
+              "local": "ca",
+              "kind": "named"
+            },
+            {
+              "imported": "L",
+              "local": "la",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~artifact-tab-content.electron~app-main~new-thread-panel-page~onboarding-page~pr~hvg1xey5-Civ_pNCm.js",
+          "target": "app-initial~artifact-tab-content.electron~app-main~new-thread-panel-page~onboarding-page~pr~hvg1xey5-Civ_pNCm",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "c",
+              "local": "ua",
+              "kind": "named"
+            },
+            {
+              "imported": "l",
+              "local": "da",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~onboarding-page~appearance-settings~import-settings~general-settings-CjgX07KN.js",
+          "target": "app-initial~app-main~onboarding-page~appearance-settings~import-settings~general-settings-CjgX07KN",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "nt",
+              "local": "fa",
+              "kind": "named"
+            },
+            {
+              "imported": "tt",
+              "local": "pa",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~new-thread-panel-page~appgen-library-page~hotkey-window-thread-page~ho~jodr0e7v-CZ6beq_4.js",
+          "target": "app-initial~app-main~new-thread-panel-page~appgen-library-page~hotkey-window-thread-page~ho~jodr0e7v-CZ6beq_4",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "C",
+              "local": "ma",
+              "kind": "named"
+            },
+            {
+              "imported": "b",
+              "local": "ha",
+              "kind": "named"
+            },
+            {
+              "imported": "i",
+              "local": "ga",
+              "kind": "named"
+            },
+            {
+              "imported": "s",
+              "local": "_a",
+              "kind": "named"
+            },
+            {
+              "imported": "x",
+              "local": "va",
+              "kind": "named"
+            },
+            {
+              "imported": "y",
+              "local": "ya",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~pull-request-route~new-thread-panel-page~onboarding-page~projects-inde~oqn7zfcy-C31oGzdP.js",
+          "target": "app-initial~app-main~pull-request-route~new-thread-panel-page~onboarding-page~projects-inde~oqn7zfcy-C31oGzdP",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "i",
+              "local": "ba",
+              "kind": "named"
+            },
+            {
+              "imported": "r",
+              "local": "xa",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~pull-request-route~plugin-detail-page~new-thread-panel-page~projects-i~jb98qw1m-Cjjbtt3X.js",
+          "target": "app-initial~app-main~pull-request-route~plugin-detail-page~new-thread-panel-page~projects-i~jb98qw1m-Cjjbtt3X",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "Sa",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "Ca",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~chatgpt-conversation-page~keyboard-shortcuts-settings~remote-conversat~e5c4ajsk-Df0kRLgc.js",
+          "target": "app-initial~app-main~chatgpt-conversation-page~keyboard-shortcuts-settings~remote-conversat~e5c4ajsk-Df0kRLgc",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "wa",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "Ta",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~local-conversation-page-DmnCwxFx.js",
+          "target": "app-initial~app-main~local-conversation-page-DmnCwxFx",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "Ea",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "Da",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~appgen-library-page~remote-conversation-page~local-conversation-page-D8rujHdw.js",
+          "target": "app-initial~app-main~appgen-library-page~remote-conversation-page~local-conversation-page-D8rujHdw",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "Oa",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "ka",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./app-initial~app-main~projects-index-page~appgen-library-page~work-home-page~chatgpt-convers~n7kdxxbv-_36znuKl.js",
+          "target": "app-initial~app-main~projects-index-page~appgen-library-page~work-home-page~chatgpt-convers~n7kdxxbv-_36znuKl",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "Aa",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "ja",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./play-CmjVMTYz.js",
+          "target": "play-CmjVMTYz",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "Ma",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "Na",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./share-invite-autocomplete-DyCTFLLo.js",
+          "target": "share-invite-autocomplete-DyCTFLLo",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "Pa",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "Fa",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./use-thread-summary-panel-OrzkfYb8.js",
+          "target": "use-thread-summary-panel-OrzkfYb8",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "a",
+              "local": "Ia",
+              "kind": "named"
+            },
+            {
+              "imported": "i",
+              "local": "La",
+              "kind": "named"
+            },
+            {
+              "imported": "r",
+              "local": "Ra",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "za",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./toggle-thread-summary-panel-DtQ_hYKt.js",
+          "target": "toggle-thread-summary-panel-DtQ_hYKt",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "i",
+              "local": "Ba",
+              "kind": "named"
+            },
+            {
+              "imported": "n",
+              "local": "Va",
+              "kind": "named"
+            },
+            {
+              "imported": "r",
+              "local": "Ha",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "Ua",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./use-debug-panel-C8DJOSDY.js",
+          "target": "use-debug-panel-C8DJOSDY",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "a",
+              "local": "Wa",
+              "kind": "named"
+            },
+            {
+              "imported": "c",
+              "local": "Ga",
+              "kind": "named"
+            },
+            {
+              "imported": "i",
+              "local": "Ka",
+              "kind": "named"
+            },
+            {
+              "imported": "l",
+              "local": "qa",
+              "kind": "named"
+            },
+            {
+              "imported": "n",
+              "local": "Ja",
+              "kind": "named"
+            },
+            {
+              "imported": "r",
+              "local": "Ya",
+              "kind": "named"
+            },
+            {
+              "imported": "s",
+              "local": "Xa",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "Za",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./local-conversation-stream-role-product-event-DBxrua5i.js",
+          "target": "local-conversation-stream-role-product-event-DBxrua5i",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "i",
+              "local": "Qa",
+              "kind": "named"
+            },
+            {
+              "imported": "n",
+              "local": "$a",
+              "kind": "named"
+            },
+            {
+              "imported": "r",
+              "local": "eo",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "to",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./local-conversation-thread-BLEibV-Y.js",
+          "target": "local-conversation-thread-BLEibV-Y",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "A",
+              "local": "no",
+              "kind": "named"
+            },
+            {
+              "imported": "C",
+              "local": "ro",
+              "kind": "named"
+            },
+            {
+              "imported": "D",
+              "local": "io",
+              "kind": "named"
+            },
+            {
+              "imported": "E",
+              "local": "ao",
+              "kind": "named"
+            },
+            {
+              "imported": "M",
+              "local": "oo",
+              "kind": "named"
+            },
+            {
+              "imported": "N",
+              "local": "so",
+              "kind": "named"
+            },
+            {
+              "imported": "O",
+              "local": "co",
+              "kind": "named"
+            },
+            {
+              "imported": "S",
+              "local": "lo",
+              "kind": "named"
+            },
+            {
+              "imported": "T",
+              "local": "uo",
+              "kind": "named"
+            },
+            {
+              "imported": "_",
+              "local": "fo",
+              "kind": "named"
+            },
+            {
+              "imported": "a",
+              "local": "po",
+              "kind": "named"
+            },
+            {
+              "imported": "b",
+              "local": "mo",
+              "kind": "named"
+            },
+            {
+              "imported": "c",
+              "local": "ho",
+              "kind": "named"
+            },
+            {
+              "imported": "d",
+              "local": "go",
+              "kind": "named"
+            },
+            {
+              "imported": "f",
+              "local": "_o",
+              "kind": "named"
+            },
+            {
+              "imported": "g",
+              "local": "vo",
+              "kind": "named"
+            },
+            {
+              "imported": "h",
+              "local": "yo",
+              "kind": "named"
+            },
+            {
+              "imported": "i",
+              "local": "bo",
+              "kind": "named"
+            },
+            {
+              "imported": "j",
+              "local": "xo",
+              "kind": "named"
+            },
+            {
+              "imported": "k",
+              "local": "So",
+              "kind": "named"
+            },
+            {
+              "imported": "l",
+              "local": "Co",
+              "kind": "named"
+            },
+            {
+              "imported": "m",
+              "local": "wo",
+              "kind": "named"
+            },
+            {
+              "imported": "n",
+              "local": "To",
+              "kind": "named"
+            },
+            {
+              "imported": "o",
+              "local": "Eo",
+              "kind": "named"
+            },
+            {
+              "imported": "p",
+              "local": "Do",
+              "kind": "named"
+            },
+            {
+              "imported": "r",
+              "local": "Oo",
+              "kind": "named"
+            },
+            {
+              "imported": "s",
+              "local": "ko",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "Ao",
+              "kind": "named"
+            },
+            {
+              "imported": "u",
+              "local": "jo",
+              "kind": "named"
+            },
+            {
+              "imported": "v",
+              "local": "Mo",
+              "kind": "named"
+            },
+            {
+              "imported": "w",
+              "local": "No",
+              "kind": "named"
+            },
+            {
+              "imported": "x",
+              "local": "Po",
+              "kind": "named"
+            },
+            {
+              "imported": "y",
+              "local": "Fo",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./pull-request-fix-button-CkC9dxz3.js",
+          "target": "pull-request-fix-button-CkC9dxz3",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "Io",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "Lo",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./thread-overflow-menu-DTub2LQu.js",
+          "target": "thread-overflow-menu-DTub2LQu",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "Ro",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "zo",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./detail-section-DXp9_iJg.js",
+          "target": "detail-section-DXp9_iJg",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "a",
+              "local": "Bo",
+              "kind": "named"
+            },
+            {
+              "imported": "i",
+              "local": "Vo",
+              "kind": "named"
+            },
+            {
+              "imported": "o",
+              "local": "Ho",
+              "kind": "named"
+            },
+            {
+              "imported": "r",
+              "local": "Uo",
+              "kind": "named"
+            },
+            {
+              "imported": "s",
+              "local": "Wo",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./pull-request-reviewer-status-list-wRucN1NU.js",
+          "target": "pull-request-reviewer-status-list-wRucN1NU",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "a",
+              "local": "Go",
+              "kind": "named"
+            },
+            {
+              "imported": "c",
+              "local": "Ko",
+              "kind": "named"
+            },
+            {
+              "imported": "d",
+              "local": "qo",
+              "kind": "named"
+            },
+            {
+              "imported": "f",
+              "local": "Jo",
+              "kind": "named"
+            },
+            {
+              "imported": "i",
+              "local": "Yo",
+              "kind": "named"
+            },
+            {
+              "imported": "l",
+              "local": "Xo",
+              "kind": "named"
+            },
+            {
+              "imported": "n",
+              "local": "Zo",
+              "kind": "named"
+            },
+            {
+              "imported": "o",
+              "local": "Qo",
+              "kind": "named"
+            },
+            {
+              "imported": "p",
+              "local": "$o",
+              "kind": "named"
+            },
+            {
+              "imported": "r",
+              "local": "es",
+              "kind": "named"
+            },
+            {
+              "imported": "s",
+              "local": "ts",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "ns",
+              "kind": "named"
+            },
+            {
+              "imported": "u",
+              "local": "rs",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        },
+        {
+          "source": "./thread-app-shell-chrome-G7vno0lf.js",
+          "target": "thread-app-shell-chrome-G7vno0lf",
+          "kind": "local",
+          "specifiers": [
+            {
+              "imported": "n",
+              "local": "is",
+              "kind": "named"
+            },
+            {
+              "imported": "r",
+              "local": "as",
+              "kind": "named"
+            },
+            {
+              "imported": "t",
+              "local": "os",
+              "kind": "named"
+            }
+          ],
+          "reExport": false
+        }
+      ],
+      "exports": [
+        {
+          "exported": "LocalConversationPage",
+          "local": "yu",
+          "kind": "named"
+        }
+      ],
+      "stages": {
+        "extracted": true,
+        "renamed": true,
+        "polished": true,
+        "finalized": true,
+        "organized": true,
+        "promoted": true
+      },
+      "owner": null,
+      "claimedAt": null,
+      "lastUpdated": "2026-07-11T18:15:00.000Z",
+      "organization": {
+        "domain": "conversations",
+        "semanticPath": "conversations/local-conversation-page.tsx",
+        "recipe": "manual",
+        "classification": "app-feature",
+        "source": "agent-current-ref-delta",
+        "decidedAt": "2026-07-11T18:15:00.000Z"
+      }
+    },
     "local-conversation-page-B5rs1it6": {
       "path": "/Users/jimliu/GitHub/decode-codex/ref/webview/assets/local-conversation-page-B5rs1it6.js",
       "basename": "local-conversation-page-B5rs1it6",
