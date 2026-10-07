@@ -1,0 +1,43 @@
+@layer components {
+  ._surface_19s6j_2 {
+    --blue-50: #e8f3fe;
+    --blue-200: #63a8f8;
+    --blue-400: #3a83f7;
+    --blue-500: #2c67c5;
+    --blue-800: #133463;
+    --color-blue: #3a83f7;
+    --color-chart-blue: #3a83f7;
+    --color-surface: var(--lightningcss-light, #fff)
+      var(--lightningcss-dark, #212121);
+    --color-surface-elevated: var(--lightningcss-light, #fff)
+      var(--lightningcss-dark, #000);
+    --color-surface-tertiary: var(--lightningcss-light, #f3f3f3)
+      var(--lightningcss-dark, #414141);
+    --color-text: var(--lightningcss-light, #0d0d0d)
+      var(--lightningcss-dark, #fff);
+    --color-text-secondary: var(--lightningcss-light, #5d5d5d)
+      var(--lightningcss-dark, #b4b4b4);
+    --color-text-info: var(--lightningcss-light, var(--blue-400))
+      var(--lightningcss-dark, var(--blue-200));
+    --color-background-info-solid: #3a83f7;
+    --color-text-info-solid: #fff;
+    --color-border: var(--lightningcss-light, #00000026)
+      var(--lightningcss-dark, #ffffff26);
+    --color-background-primary-solid: var(--lightningcss-light, #0d0d0d)
+      var(--lightningcss-dark, #f9f9f9);
+    --color-text-primary-solid: var(--lightningcss-light, #fff)
+      var(--lightningcss-dark, #0d0d0d);
+    font-family:
+      -apple-system-body,
+      "ui-sans-serif",
+      -apple-system,
+      "system-ui",
+      Segoe UI,
+      Helvetica,
+      Apple Color Emoji,
+      Arial,
+      "sans-serif",
+      Segoe UI Emoji,
+      Segoe UI Symbol;
+  }
+}

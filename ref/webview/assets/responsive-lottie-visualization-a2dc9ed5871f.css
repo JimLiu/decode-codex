@@ -1,0 +1,189 @@
+@layer components {
+  ._surface_12gw2_1 {
+    --learning-block-lottie-primary: var(--learning-block-color-primary);
+    --learning-block-lottie-secondary: var(--learning-block-color-secondary);
+    --learning-block-lottie-warm: var(--learning-block-color-orange);
+    --learning-block-lottie-neutral: var(
+      --text-tertiary,
+      var(--text-secondary)
+    );
+    --learning-block-lottie-muted: var(--text-secondary);
+    --learning-block-lottie-oxygen: var(--red-400);
+    --learning-block-lottie-text-primary: color-mix(
+      in srgb,
+      var(--learning-block-lottie-primary) 65%,
+      var(--text-primary)
+    );
+    --learning-block-lottie-text-secondary: color-mix(
+      in srgb,
+      var(--learning-block-lottie-secondary) 65%,
+      var(--text-primary)
+    );
+    --learning-block-lottie-text-warm: color-mix(
+      in srgb,
+      var(--learning-block-lottie-warm) 65%,
+      var(--text-primary)
+    );
+    --learning-block-lottie-text-neutral: var(--text-secondary);
+    --learning-block-lottie-cloud: color-mix(
+      in srgb,
+      var(--text-inverted-static) 88%,
+      var(--learning-block-lottie-primary)
+    );
+    --learning-block-lottie-surface: var(
+      --learning-block-visualization-surface,
+      var(--bg-primary)
+    );
+    --learning-block-lottie-primary-surface: color-mix(
+      in srgb,
+      var(--learning-block-lottie-primary) 16%,
+      var(--learning-block-lottie-surface)
+    );
+    --learning-block-lottie-secondary-surface: color-mix(
+      in srgb,
+      var(--learning-block-lottie-secondary) 16%,
+      var(--learning-block-lottie-surface)
+    );
+    --learning-block-lottie-warm-surface: color-mix(
+      in srgb,
+      var(--learning-block-lottie-warm) 16%,
+      var(--learning-block-lottie-surface)
+    );
+    --learning-block-lottie-soil: color-mix(
+      in srgb,
+      var(--learning-block-lottie-warm) 38%,
+      var(--learning-block-lottie-surface)
+    );
+    --learning-block-lottie-wet-surface: color-mix(
+      in srgb,
+      var(--learning-block-lottie-secondary) 20%,
+      transparent
+    );
+    --learning-block-lottie-dry-surface: color-mix(
+      in srgb,
+      var(--learning-block-lottie-warm) 22%,
+      transparent
+    );
+    aspect-ratio: 8/5;
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+  }
+  [data-chat-theme="yellow"] ._surface_12gw2_1 {
+    --learning-block-lottie-secondary: var(--learning-block-color-third);
+  }
+  ._animation_12gw2_73 {
+    position: absolute;
+    inset: 0;
+  }
+  ._animated_12gw2_78,
+  ._animation_12gw2_73 svg {
+    width: 100%;
+    height: 100%;
+  }
+  ._animation_12gw2_73 svg text {
+    font-family: var(--font-sans) !important;
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-primary path {
+    fill: var(--learning-block-lottie-primary);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-primary path {
+    stroke: var(--learning-block-lottie-primary);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-secondary path {
+    fill: var(--learning-block-lottie-secondary);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-secondary path {
+    stroke: var(--learning-block-lottie-secondary);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-warm path {
+    fill: var(--learning-block-lottie-warm);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-warm path {
+    stroke: var(--learning-block-lottie-warm);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-neutral path {
+    fill: var(--learning-block-lottie-neutral);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-neutral path {
+    stroke: var(--learning-block-lottie-neutral);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-muted path {
+    fill: var(--learning-block-lottie-muted);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-muted path {
+    stroke: var(--learning-block-lottie-muted);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-oxygen path {
+    fill: var(--learning-block-lottie-oxygen);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-oxygen path {
+    stroke: var(--learning-block-lottie-oxygen);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-cloud path {
+    fill: var(--learning-block-lottie-cloud);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-surface path {
+    fill: var(--learning-block-lottie-surface);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-surface path {
+    stroke: var(--learning-block-lottie-surface);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-primary-surface path {
+    fill: var(--learning-block-lottie-primary-surface);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-secondary-surface path {
+    fill: var(--learning-block-lottie-secondary-surface);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-warm-surface path {
+    fill: var(--learning-block-lottie-warm-surface);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-wet-surface path {
+    fill: var(--learning-block-lottie-wet-surface);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-fill-dry-surface path {
+    fill: var(--learning-block-lottie-dry-surface);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-dry-surface path {
+    stroke: var(--learning-block-lottie-dry-surface);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-soil path {
+    stroke: var(--learning-block-lottie-soil);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-stroke-text path {
+    stroke: var(--text-primary);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-text-primary text {
+    color: var(--learning-block-lottie-text-primary);
+    fill: var(--learning-block-lottie-text-primary);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-text-text text,
+  ._surface_12gw2_1 .learning-block-lottie-text-undefined text {
+    color: var(--text-primary);
+    fill: var(--text-primary);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-text-secondary text {
+    color: var(--learning-block-lottie-text-secondary);
+    fill: var(--learning-block-lottie-text-secondary);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-text-warm text {
+    color: var(--learning-block-lottie-text-warm);
+    fill: var(--learning-block-lottie-text-warm);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-text-neutral text {
+    color: var(--learning-block-lottie-text-neutral);
+    fill: var(--learning-block-lottie-text-neutral);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-text-muted text {
+    color: var(--learning-block-lottie-muted);
+    fill: var(--learning-block-lottie-muted);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-text-oxygen text {
+    color: var(--learning-block-lottie-oxygen);
+    fill: var(--learning-block-lottie-oxygen);
+  }
+  ._surface_12gw2_1 .learning-block-lottie-text-surface text {
+    color: var(--learning-block-tooltip-text, var(--text-primary));
+    fill: var(--learning-block-tooltip-text, var(--text-primary));
+  }
+}

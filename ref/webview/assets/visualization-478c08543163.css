@@ -1,0 +1,10 @@
+@layer components {
+  ._visualization_q2tto_1 {
+    height: 204px;
+  }
+  @container (width>=28rem) {
+    ._visualization_q2tto_1 {
+      height: 280px;
+    }
+  }
+}

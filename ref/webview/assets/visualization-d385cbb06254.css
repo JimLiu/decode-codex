@@ -1,0 +1,14 @@
+@layer components {
+  @container (width>=28rem) {
+    ._comparison_1dpgn_2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+    ._linearDiagram_1dpgn_7 {
+      height: 132px;
+    }
+    ._ammoniumDiagram_1dpgn_11 {
+      height: 154px;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+@layer components {
+  ._reveal_1xm50_1 {
+    opacity: 0;
+    transition: grid-template-columns var(--transition-duration-basic)
+      var(--ease-basic);
+    flex-shrink: 0;
+    grid-template-columns: 0fr;
+    display: grid;
+  }
+  ._title_1xm50_10:is(:hover, :focus-visible, [aria-busy="true"])
+    ._reveal_1xm50_1 {
+    opacity: 1;
+    grid-template-columns: 1fr;
+  }
+  @media (hover: none) {
+    ._reveal_1xm50_1 {
+      opacity: 1;
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ._reveal_1xm50_1 {
+      transition: none;
+    }
+  }
+  ._chevron_1xm50_28 {
+    opacity: 0;
+  }
+  ._title_1xm50_10:is(:hover, :focus-visible, [data-state="open"])
+    ._chevron_1xm50_28 {
+    opacity: 1;
+  }
+}

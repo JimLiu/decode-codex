@@ -1,0 +1,12 @@
+[data-guitar-scale-patterns-board="wide"] {
+  display: none;
+}
+@container (width>=28rem) {
+  [data-guitar-scale-patterns-detail-labels],
+  [data-guitar-scale-patterns-board="compact"] {
+    display: none;
+  }
+  [data-guitar-scale-patterns-board="wide"] {
+    display: grid;
+  }
+}

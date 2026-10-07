@@ -1,0 +1,10 @@
+@layer components {
+  ._heapTree_prkl2_1 {
+    height: 142px;
+  }
+  @container (width>=28rem) {
+    ._heapTree_prkl2_1 {
+      height: 176px;
+    }
+  }
+}

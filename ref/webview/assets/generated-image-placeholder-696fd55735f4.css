@@ -1,0 +1,31 @@
+@layer components {
+  @keyframes _pulse_1r3vk_33 {
+    0%,
+    to {
+      opacity: 0.68;
+    }
+    50% {
+      opacity: 0.82;
+    }
+  }
+  ._Placeholder_1r3vk_12 {
+    background-color: color-mix(
+      in srgb,
+      var(--color-codex-description) 8%,
+      var(--color-surface)
+    );
+    opacity: 0.68;
+    animation: 2.4s ease-in-out infinite _pulse_1r3vk_33;
+  }
+  .dark ._Placeholder_1r3vk_12 {
+    background-color: color-mix(
+      in srgb,
+      var(--color-codex-description) 12%,
+      var(--color-surface)
+    );
+  }
+  :root[data-reduced-motion="true"] ._Placeholder_1r3vk_12 {
+    opacity: 0.76;
+    animation: none;
+  }
+}

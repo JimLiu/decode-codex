@@ -1,0 +1,36 @@
+@layer components {
+  @container (width>=28rem) {
+    ._keyboard_kyo1d_2 {
+      height: 9rem;
+    }
+  }
+  ._pitchButton_kyo1d_7 {
+    cursor: pointer;
+    background: 0 0;
+    border: 0;
+    border-radius: 9999px;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    display: grid;
+  }
+  ._pitchButton_kyo1d_7:focus-visible {
+    outline: 3px solid var(--learning-block-accent);
+    outline-offset: 2px;
+  }
+  ._playGlyph_kyo1d_24 {
+    background: var(--learning-block-color-primary);
+    width: 0.85rem;
+    height: 0.85rem;
+    color: var(--white);
+    border-radius: 9999px;
+    place-items: center;
+    font-size: 0.65rem;
+    line-height: 1;
+    display: grid;
+    position: absolute;
+    bottom: 0;
+    right: -0.15rem;
+  }
+}

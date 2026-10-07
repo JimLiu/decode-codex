@@ -1,0 +1,10 @@
+@layer components {
+  ._visualization_qe1vd_1 {
+    width: 100%;
+  }
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._visualization_qe1vd_1) {
+      width: 100%;
+    }
+  }
+}

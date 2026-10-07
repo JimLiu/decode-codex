@@ -1,0 +1,71 @@
+@layer components {
+  ._selectionChip_1ppdg_1 {
+    border-color: color-mix(
+      in srgb,
+      var(--browser-sidebar-annotation-selection-color) 42%,
+      transparent
+    );
+    background-color: color-mix(
+      in srgb,
+      var(--browser-sidebar-annotation-selection-color) 8%,
+      var(--color-background-primary-soft)
+    );
+  }
+  ._regionSelectionLabel_1ppdg_14 {
+    border-color: var(--browser-sidebar-annotation-selection-color);
+  }
+  ._SizingText_iroz8_1 {
+    font-size: var(--codex-chat-font-size);
+  }
+  ._SizingText_iroz8_1 p {
+    margin: 0;
+  }
+  ._DesignEditorEntry_1qftj_1 {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+  ._DesignEditorEntry_1qftj_1[data-animation-state="entering"] > svg {
+    animation: 90ms cubic-bezier(0.23, 1, 0.32, 1) both
+      _designEditorEntry_1qftj_51;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ._DesignEditorEntry_1qftj_1[data-animation-state="entering"] > svg {
+      animation: none;
+    }
+  }
+  ._DesignEditorEntry_1qftj_1[data-animation-state="visible"] > svg,
+  ._DesignEditorEntry_1qftj_1[data-animation-state="exiting"] > svg {
+    transition:
+      opacity 0.18s var(--ease-enter-snappy),
+      transform 0.18s var(--ease-enter-snappy);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ._DesignEditorEntry_1qftj_1[data-animation-state="visible"] > svg,
+    ._DesignEditorEntry_1qftj_1[data-animation-state="exiting"] > svg {
+      transition: none;
+    }
+  }
+  ._DesignEditorEntry_1qftj_1[data-animation-state="visible"] > svg {
+    opacity: 1;
+    transform: translate(0) rotate(0) scale(1);
+  }
+  ._DesignEditorEntry_1qftj_1[data-animation-state="exiting"] > svg {
+    opacity: 0;
+    transform: translateX(calc(var(--spacing) * -1)) rotate(-12deg) scale(0.82);
+  }
+  @keyframes _designEditorEntry_1qftj_51 {
+    0% {
+      opacity: 0;
+      transform: translate(0) rotate(-32deg) scale(0.42);
+    }
+    32% {
+      opacity: 0.36;
+      transform: translate(0) rotate(-18deg) scale(0.68);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0) rotate(0) scale(1);
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@layer components {
+  ._visualization_1hzp8_1 {
+    container-type: inline-size;
+  }
+  ._wideNumberLine_1hzp8_5 {
+    display: none;
+  }
+  @container (width>=28rem) {
+    ._compactNumberLine_1hzp8_10 {
+      display: none;
+    }
+    ._wideNumberLine_1hzp8_5 {
+      display: block;
+    }
+  }
+}

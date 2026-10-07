@@ -1,0 +1,47 @@
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    ._entering_ivzvx_2 path {
+      animation-duration: calc(
+        var(--transition-duration-relaxed) + var(--transition-duration-basic)
+      );
+      animation-timing-function: var(--ease-basic);
+      transform-origin: 50%;
+    }
+    ._entering_ivzvx_2 path:first-child {
+      animation-name: _cursorPulse_ivzvx_55;
+      animation-duration: calc(var(--transition-duration-relaxed) * 2);
+      transform-box: fill-box;
+    }
+    ._entering_ivzvx_2 path:not(:first-child) {
+      transform-box: view-box;
+      animation-name: _frameTilt_ivzvx_55;
+    }
+  }
+  @keyframes _frameTilt_ivzvx_55 {
+    0%,
+    to {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(-8deg);
+    }
+    60% {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes _cursorPulse_ivzvx_55 {
+    0%,
+    to {
+      transform: scale(1);
+    }
+    20% {
+      transform: scale(0.92);
+    }
+    50% {
+      transform: scale(1.22);
+    }
+    75% {
+      transform: scale(0.98);
+    }
+  }
+}

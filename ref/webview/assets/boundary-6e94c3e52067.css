@@ -1,0 +1,39 @@
+@layer components {
+  ._PortalBoundary_c81e4_2 {
+    min-width: 0;
+    color: var(--color-text);
+  }
+  ._PortalBoundary_c81e4_2 :where([data-theme]) {
+    color: var(--color-text);
+  }
+  ._PortalBoundary_c81e4_2 [data-exiting] {
+    pointer-events: none;
+  }
+  ._PortalBoundary_c81e4_2 [data-radix-popper-content-wrapper] {
+    zoom: calc(1 / var(--puik-portal-zoom, 1));
+    --puik-popper-anchor-width: var(--radix-popper-anchor-width);
+    --puik-popper-anchor-height: var(--radix-popper-anchor-height);
+    --puik-popper-available-width: var(--radix-popper-available-width);
+    --puik-popper-available-height: var(--radix-popper-available-height);
+  }
+  ._PortalBoundary_c81e4_2 [data-radix-popper-content-wrapper] > * {
+    z-index: 50;
+    zoom: var(--puik-portal-zoom, 1);
+    --radix-popper-anchor-width: calc(
+      var(--puik-popper-anchor-width) / var(--puik-portal-zoom, 1)
+    );
+    --radix-popper-anchor-height: calc(
+      var(--puik-popper-anchor-height) / var(--puik-portal-zoom, 1)
+    );
+    --radix-popper-available-width: calc(
+      var(--puik-popper-available-width) / var(--puik-portal-zoom, 1)
+    );
+    --radix-popper-available-height: calc(
+      var(--puik-popper-available-height) / var(--puik-portal-zoom, 1)
+    );
+  }
+  ._PortalSurface_c81e4_2 {
+    --color-surface-elevated: var(--color-surface-elevated-secondary);
+    display: contents;
+  }
+}

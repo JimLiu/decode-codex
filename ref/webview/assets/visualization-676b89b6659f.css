@@ -1,0 +1,6 @@
+@layer components {
+  [data-testid="math-block-layout-content"]
+    [class*="wideVisualization"]:has(._visualization_aiddy_2) {
+    width: 100%;
+  }
+}

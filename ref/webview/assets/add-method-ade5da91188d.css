@@ -1,0 +1,50 @@
+@layer components {
+  ._action_y1pte_1 {
+    width: 100%;
+    padding-top: 4px;
+  }
+  ._form_y1pte_6,
+  ._fields_y1pte_7 {
+    flex-direction: column;
+    gap: 20px;
+    display: flex;
+  }
+  ._fields_y1pte_7[inert] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  ._address_y1pte_18 {
+    flex-direction: column;
+    gap: 8px;
+    display: flex;
+  }
+  ._addressTitle_y1pte_24 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+  ._disclosure_y1pte_31 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  ._layout_vaiaj_1 {
+    flex-direction: column;
+    gap: 28px;
+    padding: 24px;
+    display: flex;
+  }
+  ._title_vaiaj_8 {
+    letter-spacing: -0.01em;
+    font-size: 22px;
+    font-weight: 510;
+    line-height: 28px;
+  }
+  ._header_vaiaj_15 {
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    display: flex;
+  }
+}

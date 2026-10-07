@@ -1,0 +1,23 @@
+@layer components {
+  ._captionLine_1kwsg_1 .base {
+    display: inline;
+  }
+  @font-face {
+    font-family: OpenAI Serif;
+    src: url(./OpenAISerif-Light-5ecdb837da98.woff2) format("woff2");
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+  }
+  ._openAISerif_1vs81_9,
+  ._openAISerif_1vs81_9 .katex {
+    font-family:
+      OpenAI Serif,
+      ui-serif,
+      Georgia,
+      Cambria,
+      Times New Roman,
+      serif;
+    font-weight: 300;
+  }
+}

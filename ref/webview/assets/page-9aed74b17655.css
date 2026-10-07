@@ -1,0 +1,97 @@
+@layer components {
+  ._fields_5lmnb_2 {
+    flex-direction: column;
+    gap: 24px;
+    display: flex;
+  }
+  ._fields_5lmnb_2[data-discounted] {
+    gap: 16px;
+  }
+  ._actions_5lmnb_12,
+  ._primaryActions_5lmnb_13 {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    display: flex;
+  }
+  ._actions_5lmnb_12 {
+    padding-top: 24px;
+  }
+  ._actions_5lmnb_12[data-enabled] {
+    justify-content: space-between;
+  }
+  ._primaryActions_5lmnb_13 {
+    margin-inline-start: auto;
+  }
+  ._field_5lmnb_2 {
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    display: flex;
+  }
+  ._label_5lmnb_40 {
+    color: var(--text-primary, var(--color-text));
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+  ._helper_5lmnb_47 {
+    color: var(--text-secondary, var(--color-text-secondary));
+    font-size: 14px;
+    line-height: 20px;
+  }
+  ._helper_5lmnb_47[data-error] {
+    color: var(--text-status-error, var(--color-text-danger));
+  }
+  ._inputContainer_5lmnb_57 {
+    border: 1px solid var(--border-heavy, var(--color-border-strong));
+    background: var(--bg-primary, var(--color-surface));
+    width: 100%;
+    height: 40px;
+    color: var(--text-primary, var(--color-text));
+    border-radius: 8px;
+    align-items: center;
+    padding-inline: 12px;
+    font-size: 14px;
+    display: flex;
+  }
+  ._inputContainer_5lmnb_57:focus-within {
+    outline: 1px solid var(--text-secondary, var(--color-text-secondary));
+  }
+  ._inputContainer_5lmnb_57[data-invalid] {
+    border-color: var(--text-status-error, var(--color-text-danger));
+    outline-color: var(--text-status-error, var(--color-text-danger));
+  }
+  ._inputContainer_5lmnb_57[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  ._input_5lmnb_57 {
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    box-shadow: none;
+    background: 0 0;
+    border: 0;
+    outline: none;
+    flex: 1;
+    padding: 0;
+  }
+  ._input_5lmnb_57:disabled {
+    cursor: not-allowed;
+  }
+  ._input_5lmnb_57::placeholder {
+    color: var(--text-tertiary, var(--color-text-tertiary));
+  }
+  ._endContent_5lmnb_108 {
+    color: var(--text-secondary, var(--color-text-secondary));
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    padding-inline-start: 12px;
+  }
+}

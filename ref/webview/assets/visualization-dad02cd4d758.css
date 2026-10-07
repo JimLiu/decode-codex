@@ -1,0 +1,17 @@
+@layer components {
+  ._visualization_1czqz_1 ._lane_1czqz_1 {
+    max-height: 92px;
+  }
+  @container (width>=640px) {
+    [class*="wideVisualization"]:has(._visualization_1czqz_1) {
+      width: 100%;
+      max-width: 680px;
+    }
+    ._visualization_1czqz_1 ._lane_1czqz_1 {
+      max-height: 100px;
+    }
+    ._visualization_1czqz_1 ._laneHeading_1czqz_15 {
+      min-height: 24px;
+    }
+  }
+}

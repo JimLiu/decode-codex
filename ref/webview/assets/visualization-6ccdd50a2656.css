@@ -1,0 +1,6 @@
+@layer components {
+  ._bitButton_1x1vn_1:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+}

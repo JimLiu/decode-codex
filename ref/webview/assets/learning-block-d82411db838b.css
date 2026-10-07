@@ -1,0 +1,132 @@
+@layer components {
+  ._main_1hizn_2:hover [data-constant="true"]:after {
+    opacity: 1;
+  }
+  ._visualizationLayer_1hizn_2:has(
+    [data-learning-block-visualization-overlay]
+  ) {
+    z-index: 30;
+  }
+  @container not (width>=28rem) {
+    ._visualizationLayer_1hizn_2:last-child {
+      margin-bottom: 0;
+    }
+  }
+  ._wideVisualization_1hizn_2 {
+    width: 100%;
+    min-height: 0;
+    position: relative;
+  }
+  ._visualizationSurface_1hizn_2:has([data-learning-block-responsive-image]) {
+    padding-top: 0;
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-safe-spacing {
+    padding-top: 0;
+    padding-bottom: calc(var(--spacing, 0.25rem) * 12);
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-safe-bottom {
+    padding-bottom: calc(var(--spacing, 0.25rem) * 12);
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-no-vertical-padding {
+    padding-block: 0;
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-no-top-padding {
+    padding-top: 0;
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-height-64 {
+    height: 4rem;
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-height-312 {
+    height: 312px;
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-height-320 {
+    height: 320px;
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-height-344 {
+    height: 344px;
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-min-height-268 {
+    min-height: 268px;
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-min-height-324 {
+    min-height: 324px;
+  }
+  ._wideVisualization_1hizn_2 .learning-block-wide-max-width-224 {
+    max-width: 14rem;
+  }
+  @container (width>=28rem) {
+    ._wideVisualization_1hizn_2 {
+      width: 50%;
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-time-loop]) {
+      width: 100%;
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-time-loop])
+      [data-learning-block-time-loop-content] {
+      width: 50%;
+      margin-inline: auto;
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="full"]) {
+      width: 100%;
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="32rem"]) {
+      width: min(100%, 32rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="34rem"]) {
+      width: min(100%, 34rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="36rem"]) {
+      width: min(100%, 36rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="37rem"]) {
+      width: min(100%, 37rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="38rem"]) {
+      width: min(100%, 38rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="40rem"]) {
+      width: min(100%, 40rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="42rem"]) {
+      width: min(100%, 42rem);
+    }
+    ._wideVisualization_1hizn_2:has(
+      [data-learning-block-wide-width="42.5rem"]
+    ) {
+      width: min(100%, 42.5rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="43rem"]) {
+      width: min(100%, 43rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="44rem"]) {
+      width: min(100%, 44rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="45rem"]) {
+      width: min(100%, 45rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="46rem"]) {
+      width: min(100%, 46rem);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="520px"]) {
+      width: min(100%, 520px);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="580px"]) {
+      width: min(100%, 580px);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="680px"]) {
+      width: min(100%, 680px);
+    }
+    ._wideVisualization_1hizn_2:has([data-learning-block-wide-width="720px"]) {
+      width: min(100%, 720px);
+    }
+  }
+}
+@layer utilities {
+  .learning-block-wide-playback [data-learning-block-time-loop] {
+    position: static;
+  }
+  .learning-block-wide-playback [data-learning-block-time-loop-control] {
+    inset-inline-end: calc(var(--spacing, 0.25rem) * 1);
+    bottom: var(--spacing, 0.25rem);
+  }
+}

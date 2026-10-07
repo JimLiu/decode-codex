@@ -1,0 +1,10 @@
+@layer components {
+  ._denseNote_1b2a5_1 {
+    width: 18px;
+  }
+  @container (width>=28rem) {
+    ._denseNote_1b2a5_1 {
+      width: 24px;
+    }
+  }
+}

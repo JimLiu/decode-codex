@@ -1,0 +1,46 @@
+@layer components {
+  ._root_1surx_1 {
+    color: var(--text-primary);
+  }
+  ._grid_1surx_5 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 4px;
+    width: min(100%, 680px);
+    margin-inline: auto;
+    display: grid;
+  }
+  ._cell_1surx_13 {
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    display: flex;
+  }
+  ._chromosomes_1surx_20 {
+    width: 100%;
+    max-width: 72px;
+    height: 56px;
+    display: block;
+    overflow: visible;
+  }
+  ._label_1surx_28 {
+    min-height: 18px;
+    color: var(--text-secondary);
+  }
+  ._extraLabel_1surx_33 {
+    color: var(--learning-block-color-secondary);
+  }
+  ._thumbnail_1surx_37 ._grid_1surx_5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  ._thumbnail_1surx_37 ._chromosomes_1surx_20 {
+    height: 44px;
+  }
+  @media (width<=480px) {
+    ._grid_1surx_5 {
+      row-gap: 4px;
+    }
+    ._chromosomes_1surx_20 {
+      height: 56px;
+    }
+  }
+}

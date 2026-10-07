@@ -1,0 +1,10 @@
+@layer components {
+  ._profile_12lbx_1 {
+    width: 38%;
+  }
+  @container (width>=28rem) {
+    ._profile_12lbx_1 {
+      width: 30%;
+    }
+  }
+}

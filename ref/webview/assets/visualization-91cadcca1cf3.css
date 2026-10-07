@@ -1,0 +1,11 @@
+@layer components {
+  ._desktopLane_144fh_1 {
+    grid-template-columns: minmax(5.5rem, 0.85fr) 1.5rem minmax(
+        8rem,
+        1.2fr
+      ) 1.5rem minmax(10rem, 1.45fr) 1.5rem minmax(6rem, 0.9fr) 1.5rem minmax(
+        6rem,
+        0.9fr
+      );
+  }
+}

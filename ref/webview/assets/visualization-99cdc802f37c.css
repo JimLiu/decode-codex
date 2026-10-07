@@ -1,0 +1,15 @@
+@layer components {
+  [class*="wideVisualization"]:has(._root_5t00r_1)
+    [data-learning-block-time-loop-content] {
+    width: 100%;
+  }
+  @media (width>=48rem) {
+    ._equation_5t00r_7 {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(
+          0,
+          1fr
+        ) auto minmax(0, 1fr);
+      display: grid;
+    }
+  }
+}

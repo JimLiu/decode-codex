@@ -1,0 +1,7 @@
+@layer components {
+  @container (width>=28rem) {
+    ._landscape_5b7e3_2 {
+      height: 236px;
+    }
+  }
+}

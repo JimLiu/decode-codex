@@ -1,0 +1,10 @@
+@layer components {
+  ._visualization_txrpn_1 {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+  [class*="wideVisualization"]:has(._visualization_txrpn_1) {
+    width: 100%;
+  }
+}

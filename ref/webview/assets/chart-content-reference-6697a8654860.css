@@ -1,0 +1,26 @@
+@layer components {
+  ._Root_4xkz5_2 {
+    z-index: 1;
+  }
+  ._Root_4xkz5_2:not([data-chart-widget-downloading])
+    .recharts-scatter-symbol:hover {
+    filter: brightness(0.9);
+  }
+  @container style(--theme-variant:dark) {
+    ._Root_4xkz5_2:not([data-chart-widget-downloading])
+      .recharts-scatter-symbol:hover {
+      filter: brightness(1.12);
+    }
+  }
+  ._Root_4xkz5_2:not([data-chart-widget-downloading])
+    [data-w-component="chart"]:not([data-bar-group-hover="enabled"])
+    .recharts-surface:has(.recharts-bar-rectangle:hover)
+    .recharts-bar-rectangle:not(:hover) {
+    opacity: 0.5;
+  }
+  ._Root_4xkz5_2:not([data-chart-widget-downloading])
+    .recharts-pie:has(.recharts-pie-sector:hover)
+    .recharts-pie-sector:not(:hover) {
+    opacity: 0.5;
+  }
+}

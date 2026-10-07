@@ -1,0 +1,16 @@
+@layer components {
+  ._visualization_81vvt_1 {
+    container-type: inline-size;
+  }
+  ._widePlot_81vvt_5 {
+    display: none;
+  }
+  @container (width>=28rem) {
+    ._compactPlot_81vvt_10 {
+      display: none;
+    }
+    ._widePlot_81vvt_5 {
+      display: block;
+    }
+  }
+}

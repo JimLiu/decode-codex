@@ -1,0 +1,5 @@
+@container (width>=28rem) {
+  [data-dynamics-and-articulation-staff] {
+    height: 152px;
+  }
+}

@@ -1,0 +1,47 @@
+@layer components {
+  ._topLabels_1da2m_1 {
+    flex-shrink: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.125rem 0.5rem;
+    min-height: 0;
+    display: grid;
+  }
+  ._monitoringLabel_1da2m_11 {
+    grid-area: 1/1;
+  }
+  ._treatmentLabel_1da2m_16 {
+    grid-area: 1/2;
+  }
+  ._gasLabel_1da2m_21 {
+    grid-area: 2/1 / auto/-1;
+  }
+  ._layerLabels_1da2m_26 {
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 0.125rem;
+    min-height: 0;
+    display: flex;
+  }
+  @container (width>=28rem) {
+    ._topLabels_1da2m_1 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    ._monitoringLabel_1da2m_11 {
+      grid-column: 1;
+    }
+    ._gasLabel_1da2m_21 {
+      grid-area: 1/2;
+    }
+    ._treatmentLabel_1da2m_16 {
+      grid-column: 3;
+    }
+    ._layerLabels_1da2m_26 {
+      grid-template-columns: 1.15fr 1.35fr 0.85fr;
+      align-items: start;
+      column-gap: 0.75rem;
+      display: grid;
+    }
+  }
+}

@@ -1,0 +1,135 @@
+@layer components {
+  ._transition_esjpm_1::view-transition-old(root) {
+    animation: none;
+  }
+  ._transition_esjpm_1::view-transition-new(root) {
+    animation: none;
+  }
+  ._transition_esjpm_1::view-transition-group(immersive-map-canvas) {
+    animation-duration: var(--transition-duration-relaxed);
+    animation-timing-function: var(--ease-enter-snappy);
+  }
+  ._transition_esjpm_1::view-transition-group(immersive-map-results) {
+    animation-duration: var(--transition-duration-relaxed);
+    animation-timing-function: var(--ease-enter-snappy);
+  }
+  ._transition_esjpm_1::view-transition-group(immersive-map-composer) {
+    animation-duration: var(--transition-duration-relaxed);
+    animation-timing-function: var(--ease-enter-snappy);
+  }
+  ._transition_esjpm_1::view-transition-group(immersive-map-composer-input) {
+    animation-duration: var(--transition-duration-relaxed);
+    animation-timing-function: var(--ease-enter-snappy);
+  }
+  ._transition_esjpm_1::view-transition-group(immersive-map-composer-controls) {
+    animation-duration: var(--transition-duration-relaxed);
+    animation-timing-function: var(--ease-enter-snappy);
+  }
+  ._transition_esjpm_1::view-transition-old(immersive-map-results) {
+    object-fit: fill;
+    height: 100%;
+  }
+  ._transition_esjpm_1::view-transition-new(immersive-map-results) {
+    object-fit: fill;
+    height: 100%;
+  }
+  ._transition_esjpm_1::view-transition-old(immersive-map-composer) {
+    object-fit: fill;
+    mix-blend-mode: normal;
+    width: 100%;
+    height: 100%;
+  }
+  ._transition_esjpm_1::view-transition-new(immersive-map-composer) {
+    object-fit: fill;
+    mix-blend-mode: normal;
+    width: 100%;
+    height: 100%;
+  }
+  ._transition_esjpm_1::view-transition-old(immersive-map-composer-input) {
+    mix-blend-mode: normal;
+  }
+  ._transition_esjpm_1::view-transition-new(immersive-map-composer-input) {
+    mix-blend-mode: normal;
+  }
+  ._transition_esjpm_1::view-transition-old(immersive-map-composer-controls) {
+    mix-blend-mode: normal;
+  }
+  ._transition_esjpm_1::view-transition-new(immersive-map-composer-controls) {
+    mix-blend-mode: normal;
+  }
+  ._results_4ip5y_2 {
+    inset-inline: 0;
+    z-index: 10;
+    gap: calc(var(--spacing) * 3);
+    padding: 1px calc(var(--spacing) * 3) calc(var(--spacing) * 3);
+    scroll-padding-inline: calc(var(--spacing) * 3);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: auto;
+    display: flex;
+    position: relative;
+    bottom: 0;
+    overflow-x: auto;
+  }
+  ._results_4ip5y_2::-webkit-scrollbar {
+    display: none;
+  }
+  ._results_4ip5y_2:active {
+    cursor: grabbing;
+  }
+  ._card_4ip5y_28 {
+    outline: 1px solid var(--color-border);
+    border-radius: var(--radius-map-card);
+    background: var(--color-surface);
+    scroll-snap-align: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  ._results_4ip5y_2:not(._fullscreen_4ip5y_38) ._card_4ip5y_28:only-child {
+    width: 100%;
+    max-width: none;
+  }
+  ._fullscreen_4ip5y_38 {
+    position: relative;
+  }
+  @media (width>=640px) {
+    ._results_4ip5y_2:active {
+      scroll-snap-type: none;
+    }
+    ._card_4ip5y_28 {
+      scroll-snap-align: start;
+    }
+  }
+  @media (width>=768px) {
+    ._fullscreen_4ip5y_38 {
+      scroll-snap-type: none;
+      cursor: auto;
+      flex-direction: column;
+      gap: 0;
+      padding: 0;
+      position: static;
+      overflow-y: auto;
+    }
+    ._fullscreen_4ip5y_38 ._card_4ip5y_28 {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: 0 0;
+      border: 0;
+      border-radius: 0;
+      outline: none;
+      width: 100%;
+      max-width: none;
+    }
+    ._fullscreen_4ip5y_38 ._card_4ip5y_28 + ._card_4ip5y_28 {
+      border-top: 1px solid var(--color-border-subtle);
+    }
+    ._fullscreen_4ip5y_38 ._card_4ip5y_28:hover,
+    ._fullscreen_4ip5y_38 ._card_4ip5y_28:focus-within {
+      background: var(--color-background-primary-ghost-hover);
+    }
+  }
+}

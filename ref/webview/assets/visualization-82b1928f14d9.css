@@ -1,0 +1,18 @@
+@layer components {
+  ._root_1zwhx_1 {
+    width: 100%;
+    min-width: 0;
+  }
+  [data-math-block-thumbnail-preview] ._root_1zwhx_1 [data-thumbnail-label],
+  [data-math-block-thumbnail-preview]
+    ._root_1zwhx_1
+    [data-thumbnail-label]
+    text {
+    display: block !important;
+  }
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._root_1zwhx_1) {
+      width: 100%;
+    }
+  }
+}

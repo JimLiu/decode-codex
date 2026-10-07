@@ -1,0 +1,67 @@
+@layer components {
+  ._visualization_9t583_1 {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 16px;
+  }
+  ._orientation_9t583_8 {
+    align-items: center;
+    margin-bottom: 8px;
+    display: flex;
+  }
+  ._direction_9t583_14 {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    display: flex;
+  }
+  ._directionArrow_9t583_23 {
+    flex: 1;
+    min-width: 24px;
+    max-width: 240px;
+    height: 14px;
+  }
+  ._tree_9t583_30 {
+    width: 100%;
+    height: auto;
+    max-height: 268px;
+    display: block;
+    overflow: visible;
+  }
+  ._tipLabel_9t583_38 {
+    width: 100%;
+    height: 100%;
+    color: var(--text-primary);
+    border-radius: 999px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+  ._tipFirst_9t583_48 {
+    background: var(--learning-block-accent-surface);
+    box-shadow: inset 0 0 0 1px var(--learning-block-color-primary);
+    color: var(--text-primary);
+  }
+  ._tipSecond_9t583_54 {
+    background: var(--learning-block-accent-surface);
+    box-shadow: inset 0 0 0 1px var(--learning-block-color-companion);
+    color: var(--text-primary);
+  }
+  ._note_9t583_60 {
+    color: var(--text-secondary);
+    text-align: right;
+    margin: 8px 0 0;
+  }
+  ._thumbnail_9t583_66 {
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+  }
+  ._thumbnail_9t583_66 ._tree_9t583_30 {
+    height: 100%;
+    max-height: none;
+  }
+}

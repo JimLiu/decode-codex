@@ -1,0 +1,21 @@
+@layer components {
+  ._enterpriseContent_1qzfw_1 {
+    height: 100%;
+    min-height: 0;
+    color: var(--color-text);
+    overflow: hidden;
+  }
+  ._modeToggle_1qzfw_8 {
+    z-index: 10;
+    box-shadow: 0 20px 25px -5px #0000001a;
+  }
+  ._closeButton_1qzfw_13 {
+    color: var(--lightningcss-light, var(--gray-400))
+      var(--lightningcss-dark, var(--gray-800));
+  }
+  ._closeButton_1qzfw_13:hover,
+  ._closeButton_1qzfw_13:focus-visible {
+    background: var(--lightningcss-light, #00000012)
+      var(--lightningcss-dark, #424242);
+  }
+}

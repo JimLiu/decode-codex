@@ -1,0 +1,8 @@
+@layer components {
+  ._root_13ftv_1 {
+    min-width: 0;
+  }
+  [class*="wideVisualization"]:has(._root_13ftv_1) {
+    width: 100%;
+  }
+}

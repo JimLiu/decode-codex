@@ -1,0 +1,20 @@
+@layer components {
+  ._wideArcs_1shoz_1 {
+    display: none;
+  }
+  @container (width>=28rem) {
+    ._phosphate_1shoz_6 {
+      width: 2rem;
+      height: 2rem;
+    }
+    ._connector_1shoz_11 {
+      width: 0.625rem;
+    }
+    ._compactArcs_1shoz_15 {
+      display: none;
+    }
+    ._wideArcs_1shoz_1 {
+      display: block;
+    }
+  }
+}

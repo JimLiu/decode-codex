@@ -1,9 +1,7 @@
-let e = require(`electron`);
+let e = require("electron");
 var t = `initId`,
   n = `web-sandbox.oaiusercontent.com`,
-  r = `.${n}`;
-`${n}`;
-var i = [
+  r = [
     `navigate`,
     `notifyMcpAppsHostContext`,
     `notifyMcpAppsToolCancelled`,
@@ -17,25 +15,36 @@ var i = [
     `setWidgetData`,
     `setWidgetView`,
   ],
-  a = [`notifyMcpAppsMcpNotification`],
-  o = [...i, ...a];
-function s(e) {
-  return e === n || e.endsWith(r);
+  i = [
+    `applyAutofillCandidate`,
+    `getCurrentPath`,
+    `notifyMcpAppsMcpNotification`,
+    `prepareEnvironment`,
+    `runUserCode`,
+    `screenshot`,
+    `stop`,
+  ],
+  a = [...r, ...i];
+function o(e) {
+  return [n].some((t) => e === t || e.endsWith(`.${t}`));
 }
-function c(e) {
+function s(e) {
   return /^[A-Za-z0-9_-]{1,128}$/.test(e);
 }
-function l(e, { requireSkybridge: t = !1 } = {}) {
-  let n = f(e);
-  return n == null || (t && !p(n)) ? null : n.origin;
-}
-function u(e) {
+function c(e, { requireSkybridge: t = !1 } = {}) {
   let n = d(e);
+  return n == null ||
+    (t && (n.pathname !== `/` || n.searchParams.get(`app`) !== `skybridge`))
+    ? null
+    : `${n.protocol}//${n.host}`;
+}
+function l(e) {
+  let n = u(e);
   if (n == null || n.hash.length === 0) return null;
   let r = new URLSearchParams(n.hash.slice(1)).get(t);
-  return r != null && c(r) ? r : null;
+  return r != null && s(r) ? r : null;
 }
-function d(e) {
+function u(e) {
   if (e == null) return null;
   try {
     return new URL(e);
@@ -43,69 +52,56 @@ function d(e) {
     return null;
   }
 }
-function f(e) {
-  let t = d(e);
+function d(e) {
+  let t = u(e);
   return t == null ||
-    t.protocol !== `https:` ||
+    (t.protocol !== `https:` && t.protocol !== `codex-sandbox:`) ||
     t.port !== `` ||
     t.username !== `` ||
     t.password !== `` ||
-    !s(t.hostname)
+    !o(t.hostname)
     ? null
     : t;
 }
-function p(e) {
-  let t = [`app`, `locale`, `deviceType`, `unsafeSkipTargetOriginCheck`],
-    n = Array.from(e.searchParams.keys());
+var f = `codex_desktop:mcp-app-sandbox-guest-message`,
+  p = !1;
+function m() {
   return (
-    e.pathname === `/` &&
-    n.length === t.length &&
-    t.every((t) => e.searchParams.has(t)) &&
-    e.searchParams.get(`app`) === `skybridge` &&
-    e.searchParams.get(`locale`) !== `` &&
-    e.searchParams.get(`deviceType`) === `desktop` &&
-    e.searchParams.get(`unsafeSkipTargetOriginCheck`) === `true`
-  );
-}
-var m = `codex_desktop:mcp-app-sandbox-guest-message`,
-  h = !1;
-function g() {
-  return (
-    l(window.location.href, { requireSkybridge: !0 }) === window.location.origin
+    c(window.location.href, { requireSkybridge: !0 }) === window.location.origin
   );
 }
 window.addEventListener(`message`, (t) => {
   let n = t.data != null && typeof t.data == `object` ? t.data.type : void 0;
   if (
     t.source !== window ||
-    !g() ||
+    !m() ||
     t.data == null ||
     typeof t.data != `object` ||
     n !== `init`
   )
     return;
-  let r = t.data.ports,
-    a = t.data.replyPort;
-  if (typeof r != `object` || !r || !v(a) || h) return;
-  let s = u(window.location.href);
+  let i = t.data.ports,
+    o = t.data.replyPort;
+  if (typeof i != `object` || !i || !g(o) || p) return;
+  let s = l(window.location.href);
   if (s == null) return;
-  let c = o.filter((e) => v(Reflect.get(r, e)));
-  if (i.filter((e) => !v(Reflect.get(r, e))).length > 0) return;
-  let l = [...c],
-    d = l.map((e) => _(r, e));
-  ((h = !0),
+  let c = a.filter((e) => g(Reflect.get(i, e)));
+  if (r.filter((e) => !g(Reflect.get(i, e))).length > 0) return;
+  let u = [...c],
+    d = u.map((e) => h(i, e));
+  ((p = !0),
     e.ipcRenderer.postMessage(
-      m,
-      { origin: window.location.origin, initId: s, portNames: l, type: `init` },
-      [...d, a],
+      f,
+      { origin: window.location.origin, initId: s, portNames: u, type: `init` },
+      [...d, o],
     ));
 });
-function _(e, t) {
+function h(e, t) {
   let n = Reflect.get(e, t);
-  if (!v(n)) throw Error(`Missing required MCP sandbox frame port: ${t}`);
+  if (!g(n)) throw Error(`Missing required MCP sandbox frame port: ${t}`);
   return n;
 }
-function v(e) {
+function g(e) {
   return (
     typeof e == `object` &&
     !!e &&

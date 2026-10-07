@@ -1,0 +1,25 @@
+@layer components {
+  ._token_dhzu3_1,
+  ._hint_dhzu3_2 {
+    background: var(--color-background-secondary-soft-alpha);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    border-radius: var(--radius-md);
+  }
+  ._token_dhzu3_1 {
+    color: inherit;
+  }
+  ._token_dhzu3_1[data-has-hint="true"] {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  ._hint_dhzu3_2 {
+    color: var(--color-text-secondary-solid);
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    padding-inline-end: var(--spacing);
+  }
+}

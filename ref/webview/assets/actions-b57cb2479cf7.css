@@ -1,0 +1,88 @@
+@layer components {
+  ._surface_10k57_1 {
+    --bg-primary: var(--lightningcss-light, #fff)
+      var(--lightningcss-dark, #212121);
+    --bg-secondary: var(--lightningcss-light, #e8e8e8)
+      var(--lightningcss-dark, #303030);
+    --bg-tertiary: var(--lightningcss-light, #f3f3f3)
+      var(--lightningcss-dark, #414141);
+    --bg-elevated-primary: var(--lightningcss-light, #fff)
+      var(--lightningcss-dark, #303030);
+    --bg-elevated-secondary: var(--lightningcss-light, #f3f3f3)
+      var(--lightningcss-dark, #212121);
+    --main-surface-primary: var(--lightningcss-light, #fcfcfc)
+      var(--lightningcss-dark, #000);
+    --main-surface-tertiary: var(--lightningcss-light, #ececec)
+      var(--lightningcss-dark, #424242);
+    --text-primary: var(--lightningcss-light, #0d0d0d)
+      var(--lightningcss-dark, #fff);
+    --text-secondary: var(--lightningcss-light, #5d5d5d)
+      var(--lightningcss-dark, #cdcdcd);
+    --text-tertiary: var(--lightningcss-light, #8f8f8f)
+      var(--lightningcss-dark, #afafaf);
+    --border-default: var(--lightningcss-light, #0000001a)
+      var(--lightningcss-dark, #ffffff26);
+    --border-heavy: var(--lightningcss-light, #00000026)
+      var(--lightningcss-dark, #fff3);
+    --border-light: var(--lightningcss-light, #0000000d)
+      var(--lightningcss-dark, #ffffff0d);
+    --blue-100: #a4cdfb;
+    --blue-200: #63a8f8;
+    --blue-400: #3a83f7;
+    --blue-500: #2c67c5;
+    --accent-blue: var(--blue-400);
+    --icon-accent: var(--lightningcss-light, var(--blue-400))
+      var(--lightningcss-dark, var(--blue-200));
+    --interactive-label-accent-accessible: var(
+        --lightningcss-light,
+        var(--blue-500)
+      )
+      var(--lightningcss-dark, var(--blue-100));
+    --color-text: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-text-tertiary: var(--text-tertiary);
+    --color-border: var(--border-default);
+    --color-background-primary-solid: var(--text-primary);
+    --color-text-primary-solid: var(--lightningcss-light, #fff)
+      var(--lightningcss-dark, #0d0d0d);
+    --color-background-info-solid: var(--accent-blue);
+    --color-text-info-solid: #fff;
+    background: var(--bg-elevated-secondary);
+    color: var(--text-primary);
+  }
+  html[data-contrast="high"] ._surface_10k57_1 {
+    --text-tertiary: var(--lightningcss-light, #5d5d5d)
+      var(--lightningcss-dark, #afafaf);
+  }
+  @media (prefers-contrast: more) {
+    ._surface_10k57_1 {
+      --text-tertiary: var(--lightningcss-light, #5d5d5d)
+        var(--lightningcss-dark, #afafaf);
+    }
+  }
+  ._page_1f9lg_1 {
+    height: 100%;
+    min-height: 0;
+    position: relative;
+    overflow-y: auto;
+    container-type: inline-size;
+  }
+  ._dismiss_1f9lg_9 {
+    justify-content: end;
+    align-items: start;
+    display: flex;
+  }
+  @media (width>=768px) {
+    ._dismiss_1f9lg_9 {
+      top: 24px;
+      position: absolute;
+      inset-inline-end: 24px;
+    }
+  }
+  ._planName_1f9lg_23 {
+    letter-spacing: -0.18px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 32px;
+  }
+}

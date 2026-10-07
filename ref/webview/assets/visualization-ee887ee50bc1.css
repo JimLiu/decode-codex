@@ -1,0 +1,19 @@
+@layer components {
+  ._fretboard_ubpgm_1 {
+    width: 100%;
+    container-type: inline-size;
+  }
+  ._compactBoards_ubpgm_6 {
+    display: none;
+  }
+  @container (width<=38rem) {
+    ._wideBoard_ubpgm_11 {
+      display: none;
+    }
+    ._compactBoards_ubpgm_6 {
+      flex-direction: column;
+      gap: 4px;
+      display: flex;
+    }
+  }
+}

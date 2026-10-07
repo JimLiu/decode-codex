@@ -1,0 +1,7 @@
+@layer components {
+  @media (width>=40rem) {
+    [class*="wideVisualization"]:has(._visualization_1kw7x_2) {
+      width: min(100%, 44rem);
+    }
+  }
+}

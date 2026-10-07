@@ -1,0 +1,21 @@
+@layer components {
+  ._controlsStack_x2cgx_1 {
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    display: flex;
+  }
+  ._presetButton_x2cgx_8 {
+    overflow-wrap: anywhere;
+    text-align: center;
+    border-radius: 9999px;
+    min-width: 0;
+    min-height: 1.75rem;
+    padding: 0.25rem 0;
+  }
+  @media (width<=639px) {
+    ._controlsStack_x2cgx_1 {
+      gap: 0.25rem;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+@layer components {
+  ._icon_1taxa_1 {
+    opacity: var(--profile-menu-icon-opacity);
+  }
+  .group:is(:hover, :focus) ._icon_1taxa_1 {
+    opacity: 1;
+  }
+}

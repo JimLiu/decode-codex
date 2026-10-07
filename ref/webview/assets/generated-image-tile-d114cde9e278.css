@@ -1,0 +1,19 @@
+@layer components {
+  ._ImageTransparencyBackdrop_edhnb_1 {
+    background-size: calc(var(--spacing, 0.25rem) * 9)
+      calc(var(--spacing, 0.25rem) * 9);
+  }
+  ._ImageTransparencyBackdrop_edhnb_1:hover,
+  :focus-within > ._ImageTransparencyBackdrop_edhnb_1,
+  [data-image-transparency-backdrop-scope]:is(:hover, :focus-within)
+    ._ImageTransparencyBackdrop_edhnb_1 {
+    background-image: repeating-conic-gradient(
+      var(
+          --image-transparency-backdrop-secondary,
+          var(--color-surface-secondary)
+        )
+        0 25%,
+      var(--image-transparency-backdrop-primary, var(--color-surface)) 0 50%
+    );
+  }
+}

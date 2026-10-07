@@ -1,0 +1,11 @@
+@layer components {
+  ._scene_xp92c_1:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--learning-block-accent) !important;
+  }
+  ._focusRing_xp92c_5 {
+    display: none;
+  }
+  ._scene_xp92c_1:focus-visible ._focusRing_xp92c_5 {
+    display: block;
+  }
+}

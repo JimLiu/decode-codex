@@ -1,0 +1,13 @@
+@layer components {
+  ._header_1q7sq_1 {
+    top: var(--app-shell-application-menu-height, 0px);
+    position: absolute;
+  }
+  [data-app-shell-unified-tab-strip]:has([data-image-preview-open="true"])
+    ._header_1q7sq_1 {
+    visibility: hidden;
+  }
+  [data-app-shell-page-surface="true"] ._header_1q7sq_1 {
+    top: anchor(top);
+  }
+}

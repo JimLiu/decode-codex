@@ -1,0 +1,7 @@
+@layer components {
+  @container (width>=28rem) {
+    ._visualization_kwcvz_2 {
+      padding-bottom: 4px;
+    }
+  }
+}

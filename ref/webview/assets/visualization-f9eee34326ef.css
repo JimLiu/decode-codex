@@ -1,0 +1,20 @@
+@layer components {
+  ._diagram_2sunp_1 {
+    height: 160px;
+  }
+  ._anodeLabel_2sunp_5 {
+    bottom: 8px;
+  }
+  ._tankLabel_2sunp_9 {
+    bottom: 12px;
+  }
+  @container (width>=28rem) {
+    ._diagram_2sunp_1 {
+      height: 220px;
+    }
+    ._anodeLabel_2sunp_5,
+    ._tankLabel_2sunp_9 {
+      bottom: 20px;
+    }
+  }
+}

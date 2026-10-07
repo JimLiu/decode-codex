@@ -1,0 +1,16 @@
+@layer components {
+  ._diagram_iumpd_1 {
+    height: 120px;
+  }
+  ._prokaryote_iumpd_5 {
+    max-width: 220px;
+  }
+  ._eukaryote_iumpd_9 {
+    max-width: 280px;
+  }
+  @container (width>=28rem) {
+    ._diagram_iumpd_1 {
+      height: 184px;
+    }
+  }
+}

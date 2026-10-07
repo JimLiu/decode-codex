@@ -1,0 +1,15 @@
+[data-cell-junctions-visualization] {
+  max-width: 560px;
+  height: 346px;
+}
+@container (width>=28rem) {
+  [data-cell-junctions-visualization] {
+    max-width: 680px;
+    height: 376px;
+    padding-block: 16px;
+    padding-inline: 32px;
+  }
+  [data-cell-junctions-visualization] [data-cell-junctions-label-row] {
+    height: 28px;
+  }
+}

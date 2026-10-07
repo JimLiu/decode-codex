@@ -1,0 +1,6 @@
+@layer components {
+  ._chartEntry_3191z_1:focus-visible {
+    outline: 2px solid var(--learning-block-accent);
+    outline-offset: 1px;
+  }
+}

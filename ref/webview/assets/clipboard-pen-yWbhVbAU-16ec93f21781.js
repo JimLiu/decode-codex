@@ -1,0 +1,28 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+import { n as t, t as n } from "./createLucideIcon-BrIFp4GW-f87c94babba2.js";
+var r;
+function i() {
+  return (i = e(() => {
+    (t(),
+      (r = n(`ClipboardPen`, [
+        [
+          `rect`,
+          { width: `8`, height: `4`, x: `8`, y: `2`, rx: `1`, key: `1oijnt` },
+        ],
+        [
+          `path`,
+          { d: `M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5.5`, key: `cereej` },
+        ],
+        [`path`, { d: `M4 13.5V6a2 2 0 0 1 2-2h2`, key: `5ua5vh` }],
+        [
+          `path`,
+          {
+            d: `M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z`,
+            key: `1y4qbx`,
+          },
+        ],
+      ])));
+  }))();
+}
+export { r as n, i as t };
+//# sourceMappingURL=clipboard-pen-yWbhVbAU-16ec93f21781.js.map

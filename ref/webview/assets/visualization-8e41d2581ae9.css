@@ -1,0 +1,32 @@
+@layer components {
+  ._diagram_wfpf1_1 {
+    aspect-ratio: 380/252;
+  }
+  ._wideDiagram_wfpf1_5 {
+    display: none;
+  }
+  ._anodeLabel_wfpf1_9 {
+    left: 33.4%;
+  }
+  ._cathodeLabel_wfpf1_13 {
+    left: 66.6%;
+  }
+  @container (width>=28rem) {
+    ._diagram_wfpf1_1 {
+      aspect-ratio: 640/252;
+      max-width: 680px;
+    }
+    ._compactDiagram_wfpf1_23 {
+      display: none;
+    }
+    ._wideDiagram_wfpf1_5 {
+      display: block;
+    }
+    ._anodeLabel_wfpf1_9 {
+      left: 36.7%;
+    }
+    ._cathodeLabel_wfpf1_13 {
+      left: 63.3%;
+    }
+  }
+}

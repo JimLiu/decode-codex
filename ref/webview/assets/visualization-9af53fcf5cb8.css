@@ -1,0 +1,32 @@
+@layer components {
+  ._visual_yhiuv_1 {
+    max-width: 960px;
+    height: 248px;
+  }
+  ._diagram_yhiuv_6 {
+    max-width: 840px;
+  }
+  ._node_yhiuv_10 {
+    width: 96px;
+  }
+  ._longNode_yhiuv_14 {
+    width: 112px;
+  }
+  ._nodeName_yhiuv_18 {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  ._thumbnail_yhiuv_23 {
+    width: 80px;
+    height: 80px;
+  }
+  @media (width>=640px) {
+    ._visual_yhiuv_1 {
+      height: 280px;
+    }
+    ._node_yhiuv_10,
+    ._longNode_yhiuv_14 {
+      width: 146px;
+    }
+  }
+}

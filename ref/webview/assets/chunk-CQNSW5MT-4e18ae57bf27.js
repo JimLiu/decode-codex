@@ -1,0 +1,58 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+import {
+  C as t,
+  S as n,
+  T as r,
+  n as i,
+  o as a,
+  t as o,
+  u as s,
+  v as c,
+  w as l,
+  x as u,
+} from "./chunk-KEIR6QF5-95b0e7b7ebae.js";
+function d(e = a) {
+  let i = r(t(e), s),
+    o = r(n({ shared: i }), c, m);
+  return (i.ServiceRegistry.register(o), { shared: i, TreeView: o });
+}
+var f, p, m;
+function h() {
+  return (h = e(() => {
+    (l(),
+      (f = class extends i {
+        static {
+          u(this, `TreeViewValueConverter`);
+        }
+        runCustomConverter(e, t, n) {
+          if (e.name === `INDENTATION`) return t?.length || 0;
+          if (e.name === `QUOTED_NAME`) return t.substring(1, t.length - 1);
+          if (e.name === `BARE_NAME`) return t.replace(/[\t ]+$/, ``);
+          if (e.name === `CLASS_ANNOTATION`)
+            return t.trim().substring(3).trim();
+          if (e.name === `ICON_ANNOTATION`) {
+            let e = t.trim();
+            return e.substring(5, e.length - 1);
+          }
+          if (e.name === `DESC_ANNOTATION`) return t.trim().substring(2).trim();
+        }
+      }),
+      (p = class extends o {
+        static {
+          u(this, `TreeViewTokenBuilder`);
+        }
+        constructor() {
+          super([`treeView-beta`]);
+        }
+      }),
+      (m = {
+        parser: {
+          TokenBuilder: u(() => new p(), `TokenBuilder`),
+          ValueConverter: u(() => new f(), `ValueConverter`),
+        },
+      }),
+      u(d, `createTreeViewServices`));
+  }))();
+}
+export { d as n, h as r, m as t };
+//# sourceMappingURL=chunk-CQNSW5MT-4e18ae57bf27.js.map

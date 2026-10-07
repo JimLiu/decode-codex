@@ -1,0 +1,26 @@
+@layer components {
+  ._zoomedViewport_kp34y_1 {
+    height: calc(100vh / var(--codex-window-zoom));
+    width: calc(100vw / var(--codex-window-zoom));
+    zoom: var(--codex-window-zoom);
+  }
+  ._minimizeButton_kp34y_7 {
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0s var(--transition-duration-relaxed),
+      pointer-events 0s var(--transition-duration-relaxed) allow-discrete;
+  }
+  @media (hover: hover) {
+    ._frame_kp34y_17:hover ._minimizeButton_kp34y_7 {
+      opacity: 1;
+      pointer-events: auto;
+      transition: none;
+    }
+  }
+  ._minimizeButton_kp34y_7:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+  }
+}

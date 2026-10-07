@@ -1,0 +1,109 @@
+@layer components {
+  @media print {
+    :is(
+      html:has(._printDocument_drdr7_4),
+      body:has(> ._printDocument_drdr7_4)
+    ) {
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+    body:has(> ._printDocument_drdr7_4) > :not(._printDocument_drdr7_4) {
+      display: none !important;
+    }
+    ._printDocument_drdr7_4
+      :is(
+        .turn-action-controls,
+        [data-block-actions],
+        [role="toolbar"],
+        [role="scrollbar"]
+      ) {
+      display: none !important;
+    }
+  }
+  ._highlight_186ro_13 {
+    animation: 4.5s ease-out both _searchResultHighlight_186ro_74;
+  }
+  ._highlight_186ro_13::highlight(chatgpt-search-result) {
+    background-color: color-mix(
+      in srgb,
+      var(--yellow-400) calc(var(--chatgpt-search-highlight-bg-alpha) * 100%),
+      transparent
+    );
+    color: inherit;
+    text-shadow: 0 0 0.3em
+      color-mix(
+        in srgb,
+        var(--yellow-400)
+          calc(var(--chatgpt-search-highlight-glow-alpha) * 100%),
+        transparent
+      );
+  }
+  ._highlight_186ro_13 ::highlight(chatgpt-search-result) {
+    background-color: color-mix(
+      in srgb,
+      var(--yellow-400) calc(var(--chatgpt-search-highlight-bg-alpha) * 100%),
+      transparent
+    );
+    color: inherit;
+    text-shadow: 0 0 0.3em
+      color-mix(
+        in srgb,
+        var(--yellow-400)
+          calc(var(--chatgpt-search-highlight-glow-alpha) * 100%),
+        transparent
+      );
+  }
+  @keyframes _searchResultHighlight_186ro_74 {
+    0% {
+      --chatgpt-search-highlight-bg-alpha: 0.52;
+      --chatgpt-search-highlight-glow-alpha: 0.42;
+    }
+    55% {
+      --chatgpt-search-highlight-bg-alpha: 0.24;
+      --chatgpt-search-highlight-glow-alpha: 0.22;
+    }
+    to {
+      --chatgpt-search-highlight-bg-alpha: 0;
+      --chatgpt-search-highlight-glow-alpha: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ._highlight_186ro_13 {
+      --chatgpt-search-highlight-bg-alpha: 0.52;
+      --chatgpt-search-highlight-glow-alpha: 0.42;
+      animation: none;
+    }
+  }
+  ._safari_186ro_57._highlight_186ro_13:not(._block_186ro_57) {
+    animation: none;
+  }
+  ._safari_186ro_57._highlight_186ro_13::highlight(chatgpt-search-result) {
+    background-color: color-mix(in srgb, var(--yellow-400) 52%, transparent);
+    text-shadow: 0 0 0.3em
+      color-mix(in srgb, var(--yellow-400) 42%, transparent);
+  }
+  ._safari_186ro_57._highlight_186ro_13 ::highlight(chatgpt-search-result) {
+    background-color: color-mix(in srgb, var(--yellow-400) 52%, transparent);
+    text-shadow: 0 0 0.3em
+      color-mix(in srgb, var(--yellow-400) 42%, transparent);
+  }
+  ._block_186ro_57 {
+    background-color: color-mix(
+      in srgb,
+      var(--color-token-editor-find-match-background)
+        calc(var(--chatgpt-search-highlight-bg-alpha) * 100%),
+      transparent
+    );
+  }
+}
+@property --chatgpt-search-highlight-bg-alpha {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --chatgpt-search-highlight-glow-alpha {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}

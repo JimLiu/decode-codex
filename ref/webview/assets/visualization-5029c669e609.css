@@ -1,0 +1,28 @@
+@layer components {
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._visualization_ikf2p_2) {
+      width: 100%;
+    }
+    ._diagram_ikf2p_6 {
+      max-width: 184px;
+      height: 212px;
+    }
+    ._stageLabel_ikf2p_11 {
+      min-height: 24px;
+    }
+  }
+  .dark ._stressedOutline_ikf2p_16 {
+    stroke: color-mix(
+      in srgb,
+      var(--learning-block-color-companion) 54%,
+      var(--text-tertiary)
+    );
+  }
+  .dark ._stressedFill_ikf2p_24 {
+    stroke: color-mix(
+      in srgb,
+      var(--learning-block-color-companion) 34%,
+      var(--text-tertiary)
+    );
+  }
+}

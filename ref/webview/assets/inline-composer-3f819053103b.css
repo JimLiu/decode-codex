@@ -1,0 +1,37 @@
+@layer components {
+  ._input_14g4t_2 {
+    min-inline-size: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--color-text);
+    flex: 1;
+  }
+  ._input_14g4t_2 :is(input, textarea, [role="textbox"]),
+  ._input_14g4t_2 [role="textbox"] > p {
+    min-block-size: 1lh;
+    inline-size: 100%;
+    min-inline-size: 0;
+    font: inherit;
+    color: inherit;
+    -webkit-user-select: text;
+    user-select: text;
+    background: 0 0;
+    border: 0;
+    outline: none;
+    margin: 0;
+    padding: 0;
+    display: block;
+    position: relative;
+  }
+  ._input_14g4t_2 :is(input, textarea)::placeholder {
+    color: var(--color-text-tertiary);
+  }
+  ._input_14g4t_2
+    :is(input:read-only, textarea:read-only, [aria-readonly="true"]) {
+    color: var(--color-text-disabled);
+  }
+  ._input_14g4t_2 [role="textbox"] {
+    white-space: pre-wrap;
+  }
+}

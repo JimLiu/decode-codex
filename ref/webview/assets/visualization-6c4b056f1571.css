@@ -1,0 +1,8 @@
+@container (width>=28rem) {
+  [data-testid="math-block-layout-content"]:has(
+      [data-kinase-cascade-visualization]
+    )
+    [class*="wideVisualization"] {
+    width: 100%;
+  }
+}

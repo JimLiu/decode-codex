@@ -1,0 +1,10 @@
+@layer components {
+  ._classRow_1bzqx_1 {
+    grid-template-columns: minmax(92px, 1fr) auto auto;
+  }
+  @container (width>=28rem) {
+    ._classRow_1bzqx_1 {
+      grid-template-columns: minmax(112px, 1fr) minmax(112px, 1fr) auto;
+    }
+  }
+}

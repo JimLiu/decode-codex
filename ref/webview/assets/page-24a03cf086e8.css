@@ -1,0 +1,58 @@
+@layer components {
+  ._root_muun0_1 {
+    border-start-start-radius: var(--composer-border-radius, var(--radius-3xl));
+    border-start-end-radius: var(--composer-border-radius, var(--radius-3xl));
+  }
+  ._subtitle_11qji_3 {
+    width: 271px;
+    max-width: 100%;
+  }
+  ._artwork_11qji_8 {
+    margin-inline: auto;
+    flex-shrink: 0;
+    width: 536px;
+    max-width: 100%;
+    margin-bottom: -26px;
+    position: relative;
+  }
+  @media (width>=40rem) {
+    ._artworkFade_11qji_18 {
+      inset-inline-start: calc(50% - 26.5px);
+      pointer-events: none;
+      width: 781px;
+      max-width: calc(100vw - 32px);
+      height: min(338px, 100%);
+      position: absolute;
+      bottom: 26px;
+      transform: translate(-50%);
+    }
+    ._artworkFade_11qji_18:is(
+      :lang(ae),
+      :lang(ar),
+      :lang(arc),
+      :lang(bcc),
+      :lang(bqi),
+      :lang(ckb),
+      :lang(dv),
+      :lang(fa),
+      :lang(glk),
+      :lang(he),
+      :lang(ku),
+      :lang(mzn),
+      :lang(nqo),
+      :lang(pnb),
+      :lang(ps),
+      :lang(sd),
+      :lang(ug),
+      :lang(ur),
+      :lang(yi)
+    ) {
+      transform: translate(50%);
+    }
+  }
+  @media (height<=640px) {
+    ._artwork_11qji_8 {
+      display: none;
+    }
+  }
+}

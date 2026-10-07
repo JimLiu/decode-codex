@@ -1,0 +1,13 @@
+@layer components {
+  ._wideScene_ktzus_1 {
+    display: none;
+  }
+  @container (width>=28rem) {
+    ._compactScene_ktzus_6 {
+      display: none;
+    }
+    ._wideScene_ktzus_1 {
+      display: block;
+    }
+  }
+}

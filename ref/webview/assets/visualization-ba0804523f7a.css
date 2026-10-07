@@ -1,0 +1,13 @@
+@layer components {
+  ._root_zajj4_1 {
+    width: 100%;
+    min-width: 0;
+  }
+  [data-math-block-thumbnail-preview] ._root_zajj4_1 [data-thumbnail-label],
+  [data-math-block-thumbnail-preview]
+    ._root_zajj4_1
+    [data-thumbnail-label]
+    text {
+    display: block !important;
+  }
+}

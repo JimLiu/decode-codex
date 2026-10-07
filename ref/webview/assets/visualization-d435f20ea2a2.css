@@ -1,0 +1,7 @@
+@container (width>=28rem) {
+  [data-thermohaline-circulation-visualization] {
+    height: 296px;
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+}

@@ -1,0 +1,74 @@
+@layer components {
+  ._field_1bjkt_1 {
+    --caret-color: var(--learning-block-accent, var(--icon-accent));
+    --selection-background-color: var(--theme-user-selection-bg);
+    --contains-highlight-background-color: var(--selection-background-color);
+    --contains-highlight-color: currentColor;
+    --selection-color: currentColor;
+    --smart-fence-color: currentColor;
+    -webkit-user-select: text;
+    user-select: text;
+    color: inherit;
+    width: fit-content;
+    font-weight: 500;
+  }
+  ._field_1bjkt_1::part(menu-toggle),
+  ._field_1bjkt_1::part(virtual-keyboard-toggle) {
+    display: none;
+  }
+  ._rows_1bjkt_21 {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    min-height: 0;
+    overflow: hidden auto;
+  }
+  ._rows_1bjkt_21::-webkit-scrollbar {
+    display: none;
+  }
+  ._rowsScrolled_1bjkt_33 {
+    -webkit-mask-image: linear-gradient(#0000, #000 0.75rem);
+    mask-image: linear-gradient(#0000, #000 0.75rem);
+  }
+  @container (width<=27.999rem) {
+    ._controls_1bjkt_38 {
+      --graphable-controls-max-height: 75cqw;
+      --graphable-sliders-max-height: 33.75cqw;
+      max-height: var(--graphable-controls-max-height);
+      flex-direction: column;
+      min-height: 0;
+      display: flex;
+    }
+    ._controls_1bjkt_38[data-graph-mode="3d"] {
+      --graphable-controls-max-height: 100cqw;
+      --graphable-sliders-max-height: 45cqw;
+    }
+    ._rows_1bjkt_21 {
+      flex: auto;
+    }
+    ._controls_1bjkt_38 > ._rows_1bjkt_21 + div {
+      flex-shrink: 0;
+    }
+    ._controls_1bjkt_38 > div:has(> [data-input-selector-group]) {
+      max-height: var(--graphable-sliders-max-height);
+      flex: 0 auto;
+      min-height: 0;
+      overflow: hidden auto;
+    }
+  }
+  @container (width>=28rem) {
+    ._rows_1bjkt_21 {
+      max-height: calc(min(17rem, 60vh) - 2rem);
+    }
+  }
+  [data-learning-block-controls-layout="fill-height"] ._controls_1bjkt_38 {
+    flex-direction: column;
+    flex: auto;
+    min-height: 0;
+    max-height: none;
+    display: flex;
+  }
+  [data-learning-block-controls-layout="fill-height"] ._rows_1bjkt_21 {
+    flex: auto;
+    max-height: none;
+  }
+}

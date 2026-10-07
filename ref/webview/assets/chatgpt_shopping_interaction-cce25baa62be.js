@@ -1,0 +1,23 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+var t, n;
+function r() {
+  return (r = e(() => {
+    ((t = (function (e) {
+      return (
+        (e.CHATGPT_SHOPPING_INTERACTION_ACTION_UNSPECIFIED = `CHATGPT_SHOPPING_INTERACTION_ACTION_UNSPECIFIED`),
+        (e.CHATGPT_SHOPPING_INTERACTION_ACTION_DETAIL_SHOWN = `CHATGPT_SHOPPING_INTERACTION_ACTION_DETAIL_SHOWN`),
+        (e.CHATGPT_SHOPPING_INTERACTION_ACTION_OFFER_CLICKED = `CHATGPT_SHOPPING_INTERACTION_ACTION_OFFER_CLICKED`),
+        (e.CHATGPT_SHOPPING_INTERACTION_ACTION_OFFERS_SHOWN = `CHATGPT_SHOPPING_INTERACTION_ACTION_OFFERS_SHOWN`),
+        (e.CHATGPT_SHOPPING_INTERACTION_ACTION_BROWSE_ALL_CLICKED = `CHATGPT_SHOPPING_INTERACTION_ACTION_BROWSE_ALL_CLICKED`),
+        (e.CHATGPT_SHOPPING_INTERACTION_ACTION_SIDEBAR_SHOWN = `CHATGPT_SHOPPING_INTERACTION_ACTION_SIDEBAR_SHOWN`),
+        (e.UNRECOGNIZED = `UNRECOGNIZED`),
+        e
+      );
+    })({})),
+      (n = {
+        $type: `protobuf_analytics_events.v1.ChatgptShoppingInteraction`,
+      }));
+  }))();
+}
+export { t as n, r, n as t };
+//# sourceMappingURL=chatgpt_shopping_interaction-cce25baa62be.js.map

@@ -1,0 +1,70 @@
+@layer components {
+  ._reactionRow_1hxsc_1 {
+    row-gap: 0.125rem;
+    display: grid;
+  }
+  ._reactionScheme_1hxsc_6 {
+    grid-template-columns: minmax(0, 1fr) 1.75rem minmax(0, 1fr) 1.75rem minmax(
+        0,
+        1fr
+      );
+    align-items: start;
+    column-gap: 0.25rem;
+    min-width: 0;
+    display: grid;
+  }
+  ._shortReactionScheme_1hxsc_17 {
+    grid-template-columns: minmax(0, 1fr) 1.75rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 0.5rem;
+    min-width: 0;
+    display: grid;
+  }
+  ._compactStage_1hxsc_25 {
+    grid-template-columns: minmax(0, 0.9fr) 1.75rem minmax(0, 1.1fr);
+    align-items: start;
+    column-gap: 0.5rem;
+    min-width: 0;
+    display: grid;
+  }
+  ._primaryWide_1hxsc_33 {
+    display: none;
+  }
+  ._primaryCompact_1hxsc_37 {
+    row-gap: 0.25rem;
+    min-width: 0;
+    display: grid;
+  }
+  ._compactFormula_1hxsc_43 {
+    display: inline-flex;
+  }
+  ._wideFormula_1hxsc_47 {
+    display: none;
+  }
+  @container (width>=28rem) {
+    ._reactionRow_1hxsc_1 {
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      align-items: center;
+      column-gap: 0.75rem;
+    }
+    ._reactionScheme_1hxsc_6 {
+      column-gap: 0.5rem;
+    }
+    ._shortReactionScheme_1hxsc_17 {
+      grid-template-columns: minmax(0, 1fr) 1.75rem minmax(
+          0,
+          1fr
+        ) 1.75rem minmax(0, 1fr);
+    }
+    ._primaryWide_1hxsc_33 {
+      display: grid;
+    }
+    ._primaryCompact_1hxsc_37,
+    ._compactFormula_1hxsc_43 {
+      display: none;
+    }
+    ._wideFormula_1hxsc_47 {
+      display: inline-flex;
+    }
+  }
+}

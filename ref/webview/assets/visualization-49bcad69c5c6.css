@@ -1,0 +1,7 @@
+@layer components {
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._visualization_u9ls4_2) {
+      width: 100%;
+    }
+  }
+}

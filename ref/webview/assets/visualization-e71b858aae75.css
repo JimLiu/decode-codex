@@ -1,0 +1,169 @@
+@layer components {
+  ._root_hl67d_1 {
+    width: 100%;
+    color: var(--text-primary);
+  }
+  [data-testid="math-block-layout-content"]:has(._root_hl67d_1)
+    [class*="wideVisualization"] {
+    width: 100%;
+  }
+  ._maps_hl67d_11 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 24px;
+    display: grid;
+  }
+  ._panel_hl67d_21 {
+    opacity: 0.9;
+    min-width: 0;
+    transition: opacity 0.15s;
+  }
+  ._active_hl67d_27 {
+    opacity: 1;
+  }
+  ._heading_hl67d_31 {
+    min-height: 28px;
+    color: var(--text-primary);
+    text-align: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 2px 7px;
+    margin-bottom: 5px;
+    display: flex;
+  }
+  ._season_hl67d_43 {
+    font-weight: 600;
+  }
+  ._condition_hl67d_47 {
+    color: var(--text-secondary);
+  }
+  ._map_hl67d_11 {
+    aspect-ratio: 300/216;
+    width: 100%;
+    position: relative;
+  }
+  ._map_hl67d_11 svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  ._label_hl67d_63 {
+    z-index: 1;
+    max-width: 32%;
+    color: var(--text-secondary);
+    text-align: center;
+    pointer-events: none;
+    line-height: 1.15;
+    position: absolute;
+  }
+  ._india_hl67d_73 {
+    max-width: 25%;
+    color: var(--text-primary);
+    text-shadow:
+      0 1px 0 var(--learning-block-visualization-surface, var(--bg-primary)),
+      0 0 6px var(--learning-block-visualization-surface, var(--bg-primary));
+    font-weight: 600;
+    top: 28%;
+    left: 42%;
+  }
+  ._pressure_hl67d_84 {
+    z-index: 2;
+    border: 2px solid
+      var(--learning-block-visualization-surface, var(--bg-primary));
+    pointer-events: none;
+    border-radius: 999px;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    font-weight: 600;
+    display: grid;
+    position: absolute;
+  }
+  ._landPressure_hl67d_98 {
+    top: 7%;
+    left: 46%;
+  }
+  ._oceanPressure_hl67d_103 {
+    bottom: 4%;
+    right: 8%;
+  }
+  ._thumbnail_hl67d_108 {
+    width: 100%;
+    padding: 2px;
+    display: block;
+  }
+  ._thumbnail_hl67d_108 ._panel_hl67d_21 {
+    opacity: 1;
+  }
+  ._thumbnail_hl67d_108 ._pressure_hl67d_84 {
+    border-width: 1px;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+  ._low_hl67d_125 {
+    background: var(--learning-block-accent-surface, var(--bg-primary));
+    color: var(--learning-block-accent);
+  }
+  ._high_hl67d_130 {
+    background: color-mix(
+      in srgb,
+      var(--learning-block-color-secondary) 16%,
+      var(--bg-primary)
+    );
+    color: var(--learning-block-color-secondary);
+  }
+  ._geography_hl67d_139 {
+    min-height: 18px;
+    color: var(--text-secondary);
+    text-align: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 4px;
+    margin-top: 2px;
+    line-height: 1.15;
+    display: grid;
+  }
+  ._wind_hl67d_151 {
+    min-height: 18px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 3px;
+  }
+  ._active_hl67d_27 ._wind_hl67d_151 {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  @media (width<=480px) {
+    ._maps_hl67d_11 {
+      gap: 8px;
+      padding: 0 24px 24px;
+    }
+    ._thumbnail_hl67d_108 {
+      padding: 2px;
+    }
+    ._heading_hl67d_31 {
+      gap: 0 4px;
+      min-height: 42px;
+    }
+    ._condition_hl67d_47 {
+      flex-basis: 100%;
+    }
+    ._pressure_hl67d_84 {
+      width: 25px;
+      height: 25px;
+    }
+    ._geography_hl67d_139 {
+      min-height: 32px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ._panel_hl67d_21 {
+      transition: none;
+    }
+  }
+}

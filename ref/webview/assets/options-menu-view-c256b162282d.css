@@ -1,0 +1,127 @@
+@layer components {
+  ._Rotate_rw7ci_1 {
+    justify-content: center;
+    align-items: center;
+    display: inline-flex;
+  }
+  ._Rotate_rw7ci_1[data-animating="true"] {
+    transform-origin: 50%;
+    will-change: transform;
+    animation: 0.36s ease-out both _rotateDevice_rw7ci_41;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ._Rotate_rw7ci_1[data-animating="true"] {
+      animation: none;
+    }
+  }
+  @keyframes _rotateDevice_rw7ci_41 {
+    0% {
+      transform: rotate(0) scale(1);
+    }
+    22% {
+      transform: rotate(44deg) scale(0.96);
+    }
+    42% {
+      transform: rotate(108deg) scale(0.98);
+    }
+    64% {
+      transform: rotate(158deg) scale(1.06);
+    }
+    84% {
+      transform: rotate(176deg) scale(1.02);
+    }
+    to {
+      transform: rotate(180deg) scale(1);
+    }
+  }
+  ._ArrivalPulse_16dt5_1 {
+    animation: _webMcpToolArrival_16dt5_101
+      calc(
+        var(--transition-duration-relaxed) + var(--transition-duration-relaxed)
+      )
+      var(--ease-enter)
+      calc(
+        var(--transition-duration-relaxed) + var(--transition-duration-basic)
+      );
+    display: inline-flex;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ._ArrivalPulse_16dt5_1 {
+      animation: none;
+    }
+  }
+  @supports selector(details::details-content) {
+    ._AnimatedDisclosure_16dt5_16 {
+      interpolate-size: allow-keywords;
+    }
+    ._AnimatedDisclosure_16dt5_16::details-content {
+      block-size: 0;
+      min-block-size: 0;
+      transition:
+        block-size var(--transition-duration-relaxed) var(--ease-basic),
+        content-visibility var(--transition-duration-relaxed) allow-discrete;
+      overflow: clip;
+    }
+    ._AnimatedDisclosure_16dt5_16[open]::details-content {
+      block-size: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ._AnimatedDisclosure_16dt5_16::details-content {
+        transition: none;
+      }
+    }
+  }
+  @supports (animation-timeline: view(block)) {
+    ._StickyContent_16dt5_41 {
+      view-timeline-name: --webmcp-tool-section;
+      view-timeline-axis: block;
+      view-timeline-inset: calc(var(--height-token-row) + var(--spacing)) 0px;
+      overflow: hidden;
+    }
+    ._StickyClipWindow_16dt5_48,
+    ._StickyClipContent_16dt5_49 {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --webmcp-tool-section;
+      animation-range: exit-crossing;
+    }
+    ._StickyClipWindow_16dt5_48 {
+      animation-name: _webMcpStickyClipWindow_16dt5_101;
+      overflow: hidden;
+    }
+    ._StickyClipContent_16dt5_49 {
+      animation-name: _webMcpStickyClipContent_16dt5_101;
+    }
+  }
+  @keyframes _webMcpStickyClipWindow_16dt5_101 {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes _webMcpStickyClipContent_16dt5_101 {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes _webMcpToolArrival_16dt5_101 {
+    0% {
+      color: var(--color-text-info);
+      transform: scale(1);
+    }
+    12% {
+      color: var(--color-text-info);
+      transform: scale(1.18);
+    }
+    33%,
+    60% {
+      animation-timing-function: var(--ease-basic);
+      color: var(--color-text-info);
+      transform: scale(1);
+    }
+    to {
+      color: inherit;
+      transform: scale(1);
+    }
+  }
+}

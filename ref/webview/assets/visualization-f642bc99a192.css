@@ -1,0 +1,7 @@
+@container (width>=28rem) {
+  [data-chord-inversions-visualization] [data-chord-inversions-column] {
+    justify-self: center;
+    width: 100%;
+    max-width: 164px;
+  }
+}

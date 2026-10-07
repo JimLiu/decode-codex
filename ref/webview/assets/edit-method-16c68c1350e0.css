@@ -1,0 +1,87 @@
+@layer components {
+  ._form_1cszl_1 {
+    flex-direction: column;
+    gap: 20px;
+    display: flex;
+  }
+  ._field_1cszl_7 {
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    display: flex;
+  }
+  ._title_1cszl_14,
+  ._label_1cszl_15,
+  ._error_1cszl_16 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  ._title_1cszl_14 {
+    color: var(--text-primary);
+    -webkit-user-select: none;
+    user-select: none;
+    font-weight: 500;
+  }
+  ._label_1cszl_15 {
+    color: var(--text-secondary);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  ._expiration_1cszl_33 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    display: grid;
+  }
+  ._input_1cszl_39 {
+    box-sizing: border-box;
+    border: 1px solid var(--border-default);
+    background: var(--bg-primary);
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    color: var(--text-primary);
+    font: inherit;
+    border-radius: 8px;
+    outline: none;
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  ._input_1cszl_39::placeholder {
+    color: var(--text-tertiary);
+  }
+  ._input_1cszl_39:focus {
+    border-color: var(--border-heavy);
+  }
+  ._input_1cszl_39[aria-invalid="true"] {
+    border-color: var(--text-status-error, var(--color-text-danger));
+    box-shadow: 0 0 0 2px
+      color-mix(
+        in srgb,
+        var(--text-status-error, var(--color-text-danger)) 20%,
+        transparent
+      );
+  }
+  ._input_1cszl_39:disabled {
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    ._input_1cszl_39:focus {
+      color: highlighttext;
+      forced-color-adjust: none;
+      background: highlight;
+    }
+    ._input_1cszl_39:focus::placeholder {
+      color: highlighttext;
+    }
+  }
+  ._error_1cszl_16 {
+    color: var(--text-status-warning, var(--color-text-danger));
+  }
+  ._action_1cszl_94 {
+    width: 100%;
+    padding-top: 4px;
+  }
+}

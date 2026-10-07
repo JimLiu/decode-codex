@@ -1,0 +1,8 @@
+@layer components {
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._root_1w7dp_2)
+      [data-learning-block-time-loop-content] {
+      width: 100%;
+    }
+  }
+}

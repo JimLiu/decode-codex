@@ -1,0 +1,7 @@
+@layer components {
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._visualization_1uc1h_2) {
+      height: 250px;
+    }
+  }
+}

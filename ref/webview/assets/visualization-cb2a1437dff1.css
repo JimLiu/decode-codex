@@ -1,0 +1,26 @@
+@layer components {
+  ._vessel_h3vj7_1 {
+    height: 9rem;
+  }
+  ._particle_h3vj7_5 {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  ._intact_h3vj7_10 {
+    width: 1.5rem;
+    height: 0.875rem;
+  }
+  @container (width>=28rem) {
+    ._vessel_h3vj7_1 {
+      height: 10rem;
+    }
+    ._particle_h3vj7_5 {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+    ._intact_h3vj7_10 {
+      width: 2rem;
+      height: 1.125rem;
+    }
+  }
+}

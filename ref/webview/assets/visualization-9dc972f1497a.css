@@ -1,0 +1,274 @@
+@layer components {
+  ._root_70lvc_1 {
+    width: 100%;
+    min-width: 0;
+    color: var(--text-primary);
+    padding: 24px;
+  }
+  ._summary_70lvc_8 {
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    margin-bottom: 8px;
+    display: flex;
+  }
+  ._selectedSymbol_70lvc_16 {
+    border: 2px solid var(--learning-block-accent);
+    background: var(--learning-block-accent-surface);
+    min-width: 38px;
+    height: 36px;
+    color: var(--text-primary);
+    border-radius: 7px;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 650;
+    display: inline-flex;
+  }
+  ._summaryText_70lvc_30 {
+    flex-direction: column;
+    min-width: 0;
+    line-height: 16px;
+    display: flex;
+  }
+  ._table_70lvc_37 {
+    grid-template-rows: 14px repeat(7, 22px) 6px repeat(2, 22px);
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    gap: 1px;
+    width: 100%;
+    display: grid;
+    position: relative;
+  }
+  ._axis_70lvc_46,
+  ._period_70lvc_47,
+  ._fLabel_70lvc_48 {
+    color: var(--text-secondary);
+    place-self: center;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  ._period_70lvc_47 {
+    justify-self: start;
+    transform: translate(-18px);
+  }
+  ._axisActive_70lvc_62 {
+    color: var(--learning-block-accent);
+    font-weight: 750;
+  }
+  ._cell_70lvc_67,
+  ._placeholder_70lvc_68 {
+    min-width: 0;
+    box-shadow: inset 0 0 0 1px
+      var(--learning-block-visualization-surface, var(--bg-primary));
+    border-radius: 2px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    position: relative;
+  }
+  ._cell_70lvc_67 {
+    color: var(--text-primary);
+    flex-direction: column;
+  }
+  ._metal_70lvc_84 {
+    background: color-mix(
+      in srgb,
+      var(--learning-block-color-secondary) 25%,
+      var(--bg-primary)
+    );
+  }
+  ._metalloid_70lvc_92 {
+    background: color-mix(
+      in srgb,
+      var(--learning-block-color-companion) 33%,
+      var(--bg-primary)
+    );
+  }
+  ._nonmetal_70lvc_100 {
+    background: color-mix(
+      in srgb,
+      var(--learning-block-color-third) 28%,
+      var(--bg-primary)
+    );
+  }
+  ._fblock_70lvc_108 {
+    background: color-mix(
+      in srgb,
+      var(--learning-block-color-fourth) 29%,
+      var(--bg-primary)
+    );
+  }
+  ._trendCell_70lvc_116 {
+    filter: saturate(0.64);
+  }
+  ._samePeriod_70lvc_120 {
+    box-shadow: inset 0 -2px 0 var(--learning-block-color-companion);
+  }
+  ._sameGroup_70lvc_124 {
+    box-shadow: inset 2px 0 0 var(--learning-block-color-secondary);
+  }
+  ._samePeriod_70lvc_120._sameGroup_70lvc_124 {
+    box-shadow:
+      inset 2px 0 0 var(--learning-block-color-secondary),
+      inset 0 -2px 0 var(--learning-block-color-companion);
+  }
+  ._sameFamily_70lvc_134:after {
+    background: var(--learning-block-accent);
+    content: "";
+    height: 2px;
+    position: absolute;
+    top: 0;
+    left: 1px;
+    right: 1px;
+  }
+  ._active_70lvc_144 {
+    z-index: 2;
+    background: var(--learning-block-accent-surface);
+    box-shadow: inset 0 0 0 2px var(--learning-block-accent);
+  }
+  ._number_70lvc_150 {
+    color: var(--text-secondary);
+    font-size: 7px;
+    font-weight: 600;
+    line-height: 1;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+  }
+  ._symbol_70lvc_160 {
+    color: var(--text-primary);
+    margin-top: 5px;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1;
+  }
+  ._placeholder_70lvc_68 {
+    color: var(--text-secondary);
+    background: color-mix(
+      in srgb,
+      var(--learning-block-color-fourth) 18%,
+      var(--bg-primary)
+    );
+    font-size: 7px;
+    font-weight: 650;
+    line-height: 1;
+  }
+  ._fLabel_70lvc_48 {
+    justify-self: start;
+  }
+  ._trend_70lvc_116 {
+    z-index: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    overflow: hidden;
+  }
+  ._trendArrow_70lvc_197 {
+    flex: none;
+    width: 82px;
+    height: 26px;
+    display: block;
+  }
+  ._trendLabel_70lvc_204 {
+    max-width: 100%;
+    color: var(--text-primary);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 14px;
+  }
+  ._legend_70lvc_213 {
+    min-height: 18px;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 12px;
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 14px;
+    display: flex;
+  }
+  ._legend_70lvc_213 > span {
+    align-items: center;
+    gap: 4px;
+    display: inline-flex;
+  }
+  ._legend_70lvc_213 i {
+    border-radius: 2px;
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+  }
+  @media (width<=480px) {
+    ._axis_70lvc_46,
+    ._period_70lvc_47,
+    ._fLabel_70lvc_48 {
+      font-size: 9px;
+    }
+    ._table_70lvc_37 {
+      grid-template-rows: 13px repeat(7, 21px) 5px repeat(2, 21px);
+      gap: 0;
+    }
+    ._number_70lvc_150 {
+      font-size: 6px;
+      top: 1px;
+      left: 1px;
+    }
+    ._symbol_70lvc_160 {
+      margin-top: 5px;
+      font-size: 9px;
+    }
+    ._placeholder_70lvc_68 {
+      font-size: 6px;
+    }
+    ._trendArrow_70lvc_197 {
+      width: 68px;
+      height: 22px;
+    }
+    ._trendLabel_70lvc_204 {
+      font-size: 11px;
+      line-height: 12px;
+    }
+    ._legend_70lvc_213 {
+      gap: 2px 8px;
+    }
+  }
+  ._thumbnailRoot_70lvc_280 {
+    height: 76px;
+    padding: 6px 4px 4px;
+    overflow: hidden;
+  }
+  ._thumbnail_70lvc_280 {
+    grid-template-rows: 2px repeat(7, 6px) 2px repeat(2, 6px);
+    gap: 0;
+  }
+  ._thumbnail_70lvc_280 ._number_70lvc_150,
+  ._thumbnail_70lvc_280 ._symbol_70lvc_160,
+  ._thumbnail_70lvc_280 ._axis_70lvc_46,
+  ._thumbnail_70lvc_280 ._placeholder_70lvc_68,
+  ._thumbnail_70lvc_280 ._period_70lvc_47,
+  ._thumbnail_70lvc_280 ._fLabel_70lvc_48,
+  ._thumbnail_70lvc_280 ._trendLabel_70lvc_204 {
+    display: none;
+  }
+  ._thumbnail_70lvc_280 ._cell_70lvc_67 {
+    border-radius: 0;
+    min-height: 0;
+  }
+  ._thumbnail_70lvc_280 ._sameFamily_70lvc_134:after {
+    height: 1px;
+  }
+  ._thumbnail_70lvc_280 ._trend_70lvc_116 {
+    overflow: visible;
+  }
+  ._thumbnail_70lvc_280 ._trendArrow_70lvc_197 {
+    width: 48px;
+    height: 16px;
+  }
+}

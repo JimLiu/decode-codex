@@ -1,0 +1,14 @@
+.oil-spill-fate-axis-full,
+.oil-spill-fate-process-full {
+  display: none;
+}
+@container (width>=36rem) {
+  .oil-spill-fate-axis-full,
+  .oil-spill-fate-process-full {
+    display: inline;
+  }
+  .oil-spill-fate-axis-compact,
+  .oil-spill-fate-process-compact {
+    display: none;
+  }
+}

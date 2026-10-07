@@ -1,0 +1,10 @@
+@container (width>=28rem) {
+  [data-born-haber-cycle] [data-born-haber-terms] {
+    justify-content: center;
+    width: 48%;
+    margin-inline-start: 52%;
+  }
+  [data-born-haber-cycle] [data-born-haber-terms][data-term-count="1"] {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,10 @@
+@layer components {
+  ._scene_5mk3c_1 {
+    height: 186px;
+  }
+  @media (width>=40rem) {
+    ._scene_5mk3c_1 {
+      height: 300px;
+    }
+  }
+}

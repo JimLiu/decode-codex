@@ -1,0 +1,10 @@
+@layer components {
+  ._player_1gbs3_1:fullscreen {
+    border-radius: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+  }
+}

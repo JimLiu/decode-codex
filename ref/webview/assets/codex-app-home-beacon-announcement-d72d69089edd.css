@@ -1,0 +1,10 @@
+@layer components {
+  ._heroSubtitle_1vk6h_2 {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  ._banner_12sq8_2 {
+    width: min(100%, clamp(434px, 100% - 64px, 664px));
+    margin-inline: auto;
+  }
+}

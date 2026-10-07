@@ -1,0 +1,219 @@
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer components {
+  @layer properties {
+    @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or
+      ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+      *,
+      :before,
+      :after,
+      ::backdrop {
+        --tw-duration: initial;
+        --tw-ease: initial;
+      }
+    }
+  }
+  ._scene_1lydq_2 {
+    --cursor-interaction: pointer;
+  }
+  ._panel_1lydq_2 {
+    z-index: 10;
+    inset-inline: 0;
+    position: absolute;
+    bottom: 0;
+  }
+  ._details_1lydq_2:where(
+    :root[data-reduced-motion="false"] ._details_1lydq_2
+  ) {
+    transition-property: height;
+    transition-timing-function: var(
+      --tw-ease,
+      var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1))
+    );
+    transition-duration: var(
+      --tw-duration,
+      var(--default-transition-duration, 0.15s)
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ._details_1lydq_2:where(
+      :root:not([data-reduced-motion]) ._details_1lydq_2
+    ) {
+      transition-property: height;
+      transition-timing-function: var(
+        --tw-ease,
+        var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1))
+      );
+      transition-duration: var(
+        --tw-duration,
+        var(--default-transition-duration, 0.15s)
+      );
+    }
+  }
+  ._details_1lydq_2:where(
+    :root[data-reduced-motion="false"] ._details_1lydq_2
+  ) {
+    --tw-duration: var(--transition-duration-relaxed, 0.3s);
+    transition-duration: var(--transition-duration-relaxed, 0.3s);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ._details_1lydq_2:where(
+      :root:not([data-reduced-motion]) ._details_1lydq_2
+    ) {
+      --tw-duration: var(--transition-duration-relaxed, 0.3s);
+      transition-duration: var(--transition-duration-relaxed, 0.3s);
+    }
+  }
+  ._details_1lydq_2:where(
+    :root[data-reduced-motion="false"] ._details_1lydq_2
+  ) {
+    --tw-ease: var(--ease-enter-snappy, cubic-bezier(0.23, 1, 0.32, 1));
+    transition-timing-function: var(
+      --ease-enter-snappy,
+      cubic-bezier(0.23, 1, 0.32, 1)
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ._details_1lydq_2:where(
+      :root:not([data-reduced-motion]) ._details_1lydq_2
+    ) {
+      --tw-ease: var(--ease-enter-snappy, cubic-bezier(0.23, 1, 0.32, 1));
+      transition-timing-function: var(
+        --ease-enter-snappy,
+        cubic-bezier(0.23, 1, 0.32, 1)
+      );
+    }
+  }
+  ._details_1lydq_2 {
+    z-index: 20;
+    outline: 1px solid var(--color-border);
+    border-radius: var(--radius-3xl) var(--radius-3xl) 0 0;
+    height: 70%;
+    overflow: hidden;
+  }
+  ._expanded_1lydq_2 {
+    height: 100%;
+  }
+  ._withComposer_1lydq_2:not(._details_1lydq_2) {
+    bottom: calc(var(--spacing) * 34);
+  }
+  ._results_1lydq_2:where(
+    :root[data-reduced-motion="false"] ._results_1lydq_2
+  ) {
+    transition-property: opacity, transform;
+    transition-timing-function: var(
+      --tw-ease,
+      var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1))
+    );
+    transition-duration: var(
+      --tw-duration,
+      var(--default-transition-duration, 0.15s)
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ._results_1lydq_2:where(
+      :root:not([data-reduced-motion]) ._results_1lydq_2
+    ) {
+      transition-property: opacity, transform;
+      transition-timing-function: var(
+        --tw-ease,
+        var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1))
+      );
+      transition-duration: var(
+        --tw-duration,
+        var(--default-transition-duration, 0.15s)
+      );
+    }
+  }
+  ._results_1lydq_2:where(
+    :root[data-reduced-motion="false"] ._results_1lydq_2
+  ) {
+    --tw-duration: var(--transition-duration-relaxed, 0.3s);
+    transition-duration: var(--transition-duration-relaxed, 0.3s);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ._results_1lydq_2:where(
+      :root:not([data-reduced-motion]) ._results_1lydq_2
+    ) {
+      --tw-duration: var(--transition-duration-relaxed, 0.3s);
+      transition-duration: var(--transition-duration-relaxed, 0.3s);
+    }
+  }
+  ._results_1lydq_2:where(
+    :root[data-reduced-motion="false"] ._results_1lydq_2
+  ) {
+    --tw-ease: var(--ease-enter-snappy, cubic-bezier(0.23, 1, 0.32, 1));
+    transition-timing-function: var(
+      --ease-enter-snappy,
+      cubic-bezier(0.23, 1, 0.32, 1)
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ._results_1lydq_2:where(
+      :root:not([data-reduced-motion]) ._results_1lydq_2
+    ) {
+      --tw-ease: var(--ease-enter-snappy, cubic-bezier(0.23, 1, 0.32, 1));
+      transition-timing-function: var(
+        --ease-enter-snappy,
+        cubic-bezier(0.23, 1, 0.32, 1)
+      );
+    }
+  }
+  ._results_1lydq_2 {
+    height: 100%;
+    overflow-y: auto;
+  }
+  ._awaitingResults_1lydq_2:not(._details_1lydq_2) ._results_1lydq_2 {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * 10));
+    pointer-events: none;
+  }
+  ._composer_1lydq_2 {
+    inset-inline: calc(var(--spacing) * 4);
+    bottom: calc(var(--spacing) * 4);
+    z-index: 10;
+    position: absolute;
+  }
+  @media (width>=768px) {
+    ._scene_1lydq_2 {
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+      display: grid;
+    }
+    ._panel_1lydq_2 {
+      margin: calc(var(--spacing) * 2);
+      outline: 1px solid var(--color-border);
+      border-radius: var(--radius-3xl);
+      background: var(--color-surface);
+      grid-area: 1/2/3;
+      height: auto;
+      position: relative;
+      inset: auto;
+      overflow: hidden;
+    }
+    ._withComposer_1lydq_2:not(._details_1lydq_2) {
+      bottom: auto;
+    }
+    ._awaitingResults_1lydq_2:not(._details_1lydq_2) ._results_1lydq_2 {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    ._composer_1lydq_2 {
+      margin: 0 calc(var(--spacing) * 6) calc(var(--spacing) * 4);
+      flex-direction: column;
+      grid-area: 2/1;
+      justify-content: center;
+      align-items: center;
+      display: flex;
+      position: relative;
+      inset: auto;
+    }
+  }
+}

@@ -1,0 +1,273 @@
+@layer components {
+  ._ImageViewer_yzw9q_2 {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    position: relative;
+  }
+  ._Toolbar_yzw9q_2 {
+    z-index: 1;
+    width: max-content;
+    max-width: calc(100% - calc(var(--spacing, 0.25rem) * 4));
+    height: calc(var(--spacing) * 11);
+    padding: calc(var(--spacing, 0.25rem) * 0.5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-elevated);
+    box-shadow: var(--shadow-sm);
+    left: 50%;
+    align-items: center;
+    gap: 0;
+    display: flex;
+    position: absolute;
+    inset-block-start: calc(var(--spacing, 0.25rem) * 2);
+    transform: translate(-50%);
+  }
+  ._Toolbar_yzw9q_2 :where(button) {
+    box-shadow: none;
+    padding-inline: calc(var(--spacing, 0.25rem) * 2);
+    background-color: #0000;
+    border: 0;
+  }
+  @media (hover: hover) {
+    ._Toolbar_yzw9q_2
+      :where(button):where(:not(:disabled, [data-disabled])):hover {
+      background-color: var(--color-background-secondary-ghost-hover);
+    }
+  }
+  ._Toolbar_yzw9q_2 :where(button[data-variant="solid"]) {
+    background-color: var(--color-background-primary-solid);
+    color: var(--color-text-primary-solid);
+  }
+  @media (hover: hover) {
+    ._Toolbar_yzw9q_2
+      :where(button[data-variant="solid"]):where(
+        :not(:disabled, [data-disabled], [data-visually-disabled])
+      ):hover {
+      background-color: var(--color-background-primary-solid-hover);
+    }
+  }
+  ._Toolbar_yzw9q_2
+    :where(button[data-variant="solid"]):where([data-visually-disabled]) {
+    background-color: var(--color-background-primary-solid);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    ._Toolbar_yzw9q_2
+      :where(button[data-variant="solid"]):where([data-visually-disabled]) {
+      background-color: color-mix(
+        in oklab,
+        var(--color-background-primary-solid) 50%,
+        transparent
+      );
+    }
+  }
+  ._Stage_yzw9q_2 {
+    width: 100%;
+    height: 100%;
+    padding: calc(var(--spacing, 0.25rem) * 10)
+      calc(var(--spacing, 0.25rem) * 20) 0;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+  ._Image_yzw9q_2 {
+    border: 1px solid var(--color-border-subtle);
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: var(--shadow-300);
+    object-fit: contain;
+    display: block;
+  }
+  ._Image_yzw9q_2:where([data-transparent="true"]) {
+    box-shadow: none;
+    border: 0;
+  }
+  ._ZoomableStage_yzw9q_2 {
+    position: relative;
+    overflow: hidden;
+  }
+  ._ZoomableStage_yzw9q_2:where([data-overflow-viewport="true"]) {
+    overflow: visible;
+  }
+  ._ZoomableStage_yzw9q_2:where([data-zoomed="true"], [data-pan-ready="true"]) {
+    cursor: grab;
+  }
+  ._ZoomableStage_yzw9q_2:where([data-dragging="true"]) {
+    cursor: grabbing;
+  }
+  ._UnpaddedStage_yzw9q_2 {
+    padding: 0;
+  }
+  ._StageOverlay_yzw9q_2 {
+    touch-action: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  ._StageOverlay_yzw9q_2:empty {
+    pointer-events: none;
+  }
+  ._ZoomableImage_yzw9q_2 {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  ._ZoomableImage_yzw9q_2:focus-visible {
+    outline: 2px solid
+      var(
+        --color-ring,
+        var(--lightningcss-light, var(--blue-500))
+          var(--lightningcss-dark, var(--blue-400))
+      );
+    outline-offset: 2px;
+  }
+  ._ZoomControlsRenderer_yzw9q_2 {
+    display: contents;
+  }
+  ._ZoomControls_yzw9q_2 {
+    z-index: 1;
+    padding: calc(var(--spacing, 0.25rem) * 0.5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-elevated);
+    box-shadow: var(--shadow-sm);
+    align-items: center;
+    display: flex;
+    position: absolute;
+    inset-block-start: calc(var(--spacing, 0.25rem) * 2);
+    inset-inline-end: calc(var(--spacing, 0.25rem) * 2);
+  }
+  ._ZoomControlButton_yzw9q_2 {
+    border-radius: var(--radius-full);
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--color-text);
+    cursor: pointer;
+    background-color: #0000;
+    border: 0;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+    display: flex;
+  }
+  @media (hover: hover) {
+    ._ZoomControlButton_yzw9q_2:where(:not(:disabled)):hover {
+      background-color: var(--color-background-secondary-ghost-hover);
+    }
+  }
+  ._ZoomControlButton_yzw9q_2:focus-visible {
+    outline: 2px solid
+      var(
+        --color-ring,
+        var(--lightningcss-light, var(--blue-500))
+          var(--lightningcss-dark, var(--blue-400))
+      );
+    outline-offset: 2px;
+  }
+  ._ZoomControlButton_yzw9q_2:disabled {
+    color: var(--color-text-tertiary);
+    cursor: not-allowed;
+  }
+  ._ZoomControlDivider_yzw9q_2 {
+    background-color: var(--color-border);
+    width: 1px;
+    height: 1.25rem;
+  }
+  ._Canvas_yzw9q_2 {
+    gap: calc(var(--spacing, 0.25rem) * 8);
+    width: 100%;
+    height: 100%;
+    padding: calc(var(--spacing, 0.25rem) * 12)
+      calc(var(--spacing, 0.25rem) * 8);
+    flex-direction: column;
+    display: flex;
+    overflow: auto;
+  }
+  ._CanvasGroup_yzw9q_2 {
+    gap: calc(var(--spacing, 0.25rem) * 2);
+    flex-direction: column;
+    display: flex;
+  }
+  ._CanvasGroupLabel_yzw9q_2 {
+    color: var(--color-text-secondary, var(--text-secondary));
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  ._CanvasGroupImages_yzw9q_2 {
+    align-items: flex-start;
+    gap: calc(var(--spacing, 0.25rem) * 3);
+    flex-wrap: wrap;
+    display: flex;
+  }
+  ._CanvasImageButton_yzw9q_2 {
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    background-color: #0000;
+    border: 0;
+    flex: none;
+    width: auto;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+  }
+  ._CanvasImageButton_yzw9q_2:focus-visible {
+    outline: 2px solid
+      var(
+        --color-ring,
+        var(--lightningcss-light, var(--blue-500))
+          var(--lightningcss-dark, var(--blue-400))
+      );
+    outline-offset: 2px;
+  }
+  ._CanvasImageButton_yzw9q_2:where(
+    [aria-pressed="true"],
+    [data-selected="true"]
+  ) {
+    box-shadow: var(
+      --image-viewer-canvas-selection-shadow,
+      0 0 0 2px
+        var(
+          --image-viewer-canvas-selection-color,
+          var(
+            --color-ring,
+            var(--lightningcss-light, var(--blue-500))
+              var(--lightningcss-dark, var(--blue-400))
+          )
+        )
+    );
+  }
+  ._CanvasCustomImage_yzw9q_2 {
+    z-index: 0;
+    cursor: auto;
+    position: relative;
+    overflow: visible;
+  }
+  ._CanvasCustomImage_yzw9q_2:hover,
+  ._CanvasCustomImage_yzw9q_2:focus-within {
+    z-index: 1;
+  }
+  ._CanvasCustomImageOverlay_yzw9q_2 {
+    position: absolute;
+    inset: 0;
+  }
+  ._CanvasImage_yzw9q_2 {
+    border-radius: inherit;
+    object-fit: contain;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 292px;
+    display: block;
+  }
+  ._fallbackControls_8badz_1 {
+    display: contents;
+  }
+  ._toolbarContents_8badz_6:has(._editorControls_8badz_6:not(:empty))
+    > ._fallbackControls_8badz_1 {
+    display: none;
+  }
+}

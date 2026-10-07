@@ -1,0 +1,185 @@
+@layer components {
+  ._container_1ct9j_1 {
+    max-width: 100%;
+    color: var(--oai-wb-text-secondary);
+    display: block;
+    position: relative;
+  }
+  ._frame_1ct9j_8 {
+    vertical-align: bottom;
+    max-width: min(100%, 1024px);
+    display: inline-block;
+    position: relative;
+  }
+  ._frame_1ct9j_8[data-placeholder] {
+    border-radius: var(--oai-wb-radius-sm);
+    background: var(--oai-wb-surface-secondary);
+    justify-content: center;
+    align-items: center;
+    width: 256px;
+    height: 64px;
+    display: inline-flex;
+  }
+  ._frame_1ct9j_8[data-placeholder] ._progress_1ct9j_25 {
+    position: static;
+  }
+  ._frame_1ct9j_8 img {
+    border-radius: var(--oai-wb-radius-sm);
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    display: block;
+  }
+  ._container_1ct9j_1.ProseMirror-selectednode:has(
+      ._frame_1ct9j_8:not([hidden])
+    ) {
+    outline: none;
+  }
+  ._container_1ct9j_1.ProseMirror-selectednode ._frame_1ct9j_8 {
+    outline: 2px solid var(--oai-wb-focus);
+    outline-offset: 1px;
+  }
+  ._preview_1ct9j_47,
+  ._progress_1ct9j_25 {
+    inset-inline-end: 8px;
+    border: 0;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    display: flex;
+    position: absolute;
+    top: 8px;
+  }
+  ._preview_1ct9j_47 {
+    color: #fff;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    visibility: hidden;
+    background: #00000026;
+  }
+  ._preview_1ct9j_47:hover,
+  ._preview_1ct9j_47:focus-visible {
+    background: #0000004d;
+  }
+  ._preview_1ct9j_47:focus-visible {
+    outline: 2px solid var(--oai-wb-focus);
+    outline-offset: 2px;
+  }
+  ._container_1ct9j_1:hover ._preview_1ct9j_47,
+  ._container_1ct9j_1:focus-within ._preview_1ct9j_47,
+  ._container_1ct9j_1.ProseMirror-selectednode ._preview_1ct9j_47 {
+    visibility: visible;
+  }
+  ._status_1ct9j_86 {
+    display: block;
+  }
+  ._screenReaderStatus_1ct9j_90 {
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    position: absolute;
+    overflow: hidden;
+  }
+  ._progress_1ct9j_25 {
+    background: #fff;
+  }
+  ._progress_1ct9j_25:before {
+    box-sizing: border-box;
+    content: "";
+    border: 2px solid #0d0d0d;
+    border-right-color: #00000026;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: 1s linear infinite _image-spin_1ct9j_136;
+  }
+  @keyframes _image-spin_1ct9j_136 {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ._progress_1ct9j_25:before {
+      animation: none;
+    }
+  }
+  @media (hover: none) {
+    ._preview_1ct9j_47 {
+      visibility: visible;
+    }
+  }
+  ._container_1ct9j_1 [hidden] {
+    display: none;
+  }
+  ._editor_3xxga_1.writing-block-editor {
+    --wb-text-primary: var(--note-text);
+    --wb-text-secondary: color-mix(
+      in srgb,
+      var(--note-text) 75%,
+      var(--note-bg)
+    );
+    --wb-text-tertiary: color-mix(
+      in srgb,
+      var(--note-text) 55%,
+      var(--note-bg)
+    );
+    --wb-surface-primary: var(--note-bg);
+    --wb-surface-secondary: var(--note-code-bg);
+    --wb-accent: var(--note-diff);
+    --wb-entity-accent: var(--note-link);
+    --wb-font-sans: var(--note-body-font);
+    color: var(--note-text);
+    background-color: var(--note-bg);
+  }
+  ._editor_3xxga_1.writing-block-editor .ProseMirror {
+    color: var(--note-text);
+    font-family: var(--note-body-font);
+    font-weight: var(--note-body-weight);
+  }
+  ._editor_3xxga_1.writing-block-editor .ProseMirror h1 {
+    color: var(--note-text);
+    font-family: var(--note-heading1-font);
+    font-weight: var(--note-heading1-weight);
+  }
+  ._editor_3xxga_1.writing-block-editor .ProseMirror h2 {
+    color: var(--note-text);
+    font-family: var(--note-heading2-font);
+    font-weight: var(--note-heading2-weight);
+  }
+  ._editor_3xxga_1.writing-block-editor .ProseMirror h3 {
+    color: var(--note-text);
+    font-family: var(--note-heading3-font);
+    font-weight: var(--note-heading3-weight);
+  }
+  ._editor_3xxga_1.writing-block-editor .ProseMirror h4 {
+    color: var(--note-text);
+    font-family: var(--note-heading4-font);
+    font-weight: var(--note-heading4-weight);
+  }
+  ._editor_3xxga_1.writing-block-editor .ProseMirror h5 {
+    color: var(--note-text);
+    font-family: var(--note-heading5-font);
+    font-weight: var(--note-heading5-weight);
+  }
+  ._editor_3xxga_1.writing-block-editor .ProseMirror h6 {
+    color: var(--note-text);
+    font-family: var(--note-heading6-font);
+    font-weight: var(--note-heading6-weight);
+  }
+  ._editor_3xxga_1.writing-block-editor .ProseMirror :is(a, a:hover, a:active) {
+    color: var(--note-link);
+    text-decoration-color: currentColor;
+  }
+  ._editor_3xxga_1.writing-block-editor .ProseMirror :is(pre, code) {
+    color: var(--note-code-text);
+    background-color: var(--note-code-bg);
+  }
+}

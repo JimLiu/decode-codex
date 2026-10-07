@@ -1,0 +1,12 @@
+@layer components {
+  ._scene_rbtoz_1 {
+    isolation: isolate;
+  }
+  ._standardScene_rbtoz_5 {
+    grid-template-rows: 3rem minmax(6rem, 1fr) 4rem;
+  }
+  ._scene_rbtoz_1:focus-visible {
+    outline: 2px solid var(--learning-block-color-primary);
+    outline-offset: 2px;
+  }
+}

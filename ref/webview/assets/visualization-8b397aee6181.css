@@ -1,0 +1,20 @@
+@layer components {
+  ._denseRestMarks_g9wst_1 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    height: 4rem;
+  }
+  ._denseSecondStaff_g9wst_6 {
+    inset-inline: 0;
+    position: absolute;
+    top: 2rem;
+  }
+  @media (width>=40rem) {
+    ._denseRestMarks_g9wst_1 {
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      height: 2rem;
+    }
+    ._denseSecondStaff_g9wst_6 {
+      display: none;
+    }
+  }
+}

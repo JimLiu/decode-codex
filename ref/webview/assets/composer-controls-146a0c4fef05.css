@@ -1,0 +1,18 @@
+@layer components {
+  ._composer_hs61p_1 {
+    --color-background-composer-primary: var(
+      --messaging-send-background,
+      var(--color-background-primary-solid)
+    );
+    --color-text-composer-primary: var(
+      --messaging-send-foreground,
+      var(--color-text-primary-solid)
+    );
+  }
+  .composer-wrap:has(._paused_hs61p_13) .composer-disclaimer {
+    visibility: hidden;
+  }
+  ._uploads_hs61p_18 > .composer-uploads {
+    display: contents;
+  }
+}

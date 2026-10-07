@@ -1,0 +1,1809 @@
+import { n as e, o as t } from "./rolldown-runtime-2d059c5e81f4.js";
+import {
+  $k as n,
+  Din as r,
+  Ein as i,
+  Ey as a,
+  Fh as o,
+  Fy as s,
+  GJt as c,
+  Hcn as l,
+  Imt as u,
+  KJt as d,
+  KNt as f,
+  Lmt as p,
+  Lun as m,
+  ME as h,
+  Nin as g,
+  Ny as _,
+  Oin as v,
+  PE as y,
+  Pmt as b,
+  QG as x,
+  QJt as S,
+  QT as C,
+  RK as w,
+  Rin as ee,
+  Ty as te,
+  UPt as T,
+  Ucn as ne,
+  XC as E,
+  XT as re,
+  YPt as ie,
+  ZC as ae,
+  ZJt as oe,
+  _1t as se,
+  aS as D,
+  cC as O,
+  cfn as k,
+  dQt as ce,
+  eA as A,
+  eK as le,
+  eln as j,
+  f7t as ue,
+  g1t as de,
+  iS as M,
+  kmt as fe,
+  m1t as pe,
+  m7t as me,
+  oC as he,
+  oS as ge,
+  pC as _e,
+  qNt as ve,
+  rS as ye,
+  sfn as N,
+  tS as P,
+  v1t as be,
+  vYt as F,
+  y7t as xe,
+  zK as Se,
+} from "./app-shared-122c56612a72.js";
+import {
+  $d as Ce,
+  C$t as I,
+  Ei as we,
+  Jln as L,
+  Ju as R,
+  Ti as Te,
+  Tit as z,
+  XS as B,
+  Yln as V,
+  ZS as H,
+  _it as Ee,
+  ef as U,
+  nW as De,
+  pit as W,
+  qln as Oe,
+  qu as G,
+  vit as ke,
+  w$t as K,
+  wit as Ae,
+} from "./app-initial-69cd8dbddec5.js";
+import { Jm as je, qm as Me } from "./app-primary-1a9a7a89414a.js";
+import {
+  n as Ne,
+  t as Pe,
+} from "./local-environment-workflow-messages-9c5a8278d544.js";
+import {
+  i as Fe,
+  n as Ie,
+  r as Le,
+  t as Re,
+} from "./play-outline-80efb436f013.js";
+import { n as ze, t as Be } from "./useForm-d80c6fb11719.js";
+function Ve(e) {
+  let t = (0, He.c)(5),
+    { icon: n, className: r } = e,
+    i = We[n],
+    a;
+  t[0] === r ? (a = t[1]) : ((a = l(`icon-sm`, r)), (t[0] = r), (t[1] = a));
+  let o;
+  return (
+    t[2] !== i || t[3] !== a
+      ? ((o = (0, Ue.jsx)(i, { className: a })),
+        (t[2] = i),
+        (t[3] = a),
+        (t[4] = o))
+      : (o = t[4]),
+    o
+  );
+}
+var He, Ue, We;
+function Ge() {
+  return (Ge = e(() => {
+    ((He = N()),
+      ne(),
+      K(),
+      Fe(),
+      Ie(),
+      ae(),
+      (Ue = j()),
+      (We = { tool: E, run: Re, debug: I, test: Le }));
+  }))();
+}
+var Ke;
+function qe() {
+  return (qe = e(() => {
+    (v(),
+      (Ke = [
+        {
+          value: `tool`,
+          message: i({
+            id: `settings.localEnvironments.actions.icon.tool`,
+            defaultMessage: `Tool`,
+            description: `Tool icon label for local environment actions`,
+          }),
+        },
+        {
+          value: `run`,
+          message: i({
+            id: `settings.localEnvironments.actions.icon.run`,
+            defaultMessage: `Run`,
+            description: `Run icon label for local environment actions`,
+          }),
+        },
+        {
+          value: `debug`,
+          message: i({
+            id: `settings.localEnvironments.actions.icon.debug`,
+            defaultMessage: `Debug`,
+            description: `Debug icon label for local environment actions`,
+          }),
+        },
+        {
+          value: `test`,
+          message: i({
+            id: `settings.localEnvironments.actions.icon.test`,
+            defaultMessage: `Test`,
+            description: `Test icon label for local environment actions`,
+          }),
+        },
+      ]));
+  }))();
+}
+function Je(e) {
+  return `defaultName` in e
+    ? {
+        actions: [],
+        cleanupPlatformScripts: Xe(null),
+        cleanupScript: ``,
+        name: e.defaultName,
+        setupPlatformScripts: Xe(null),
+        setupScript: ``,
+      }
+    : {
+        actions: (e.environment.actions ?? []).map((e) => ({
+          ...e,
+          id: crypto.randomUUID(),
+          platform: e.platform ?? null,
+        })),
+        cleanupPlatformScripts: Xe(e.environment.cleanup),
+        cleanupScript: e.environment.cleanup?.script ?? ``,
+        name: e.environment.name,
+        setupPlatformScripts: Xe(e.environment.setup),
+        setupScript: e.environment.setup.script,
+      };
+}
+function Ye() {
+  return {
+    id: crypto.randomUUID(),
+    name: ``,
+    icon: `tool`,
+    command: ``,
+    platform: null,
+  };
+}
+function Xe(e) {
+  return {
+    darwin: e?.darwin?.script ?? ``,
+    linux: e?.linux?.script ?? ``,
+    win32: e?.win32?.script ?? ``,
+  };
+}
+function Ze(e, t) {
+  return {
+    incompleteActionIds: t.flatMap((e) =>
+      e.name.trim().length > 0 == e.command.trim().length > 0 ? [] : [e.id],
+    ),
+    missingName: e.trim().length === 0,
+  };
+}
+function Qe(e, t = `default`) {
+  return e === `action`
+    ? at
+    : t === `win32`
+      ? e === `setup`
+        ? rt
+        : it
+      : e === `setup`
+        ? tt
+        : nt;
+}
+function $e({
+  version: e,
+  name: t,
+  setupScript: n,
+  setupPlatformScripts: r,
+  cleanupScript: i,
+  cleanupPlatformScripts: a,
+  actions: o,
+}) {
+  let s = o.flatMap((e) => {
+      let t = e.name.trim(),
+        n = e.command.trim();
+      return t.length === 0 || n.length === 0
+        ? []
+        : [{ ...e, command: n, name: t }];
+    }),
+    c = [];
+  (c.push(`# THIS IS AUTOGENERATED. DO NOT EDIT MANUALLY`),
+    c.push(`version = ${e}`),
+    c.push(`name = ${q(t.trim())}`),
+    et(c, `setup`, n, r),
+    et(c, `cleanup`, i, a),
+    s.length > 0 && c.push(``));
+  for (let e of s)
+    (c.push(`[[actions]]`),
+      c.push(`name = ${q(e.name)}`),
+      e.icon && c.push(`icon = ${q(e.icon)}`),
+      c.push(`command = ${q(e.command)}`),
+      e.platform && c.push(`platform = ${q(e.platform)}`),
+      c.push(``));
+  return `${c
+    .join(
+      `
+`,
+    )
+    .trimEnd()}\n`;
+}
+function et(e, t, n, r) {
+  let i = de.flatMap((e) => {
+    let t = r[e];
+    return t == null || t.length === 0 ? [] : [{ platform: e, script: t }];
+  });
+  if (
+    ((t === `setup` || n.length > 0 || i.length > 0) &&
+      (e.push(``), e.push(`[${t}]`), e.push(`script = ${q(n)}`)),
+    i.length !== 0)
+  ) {
+    e.push(``);
+    for (let [n, r] of i.entries())
+      (e.push(`[${t}.${r.platform}]`),
+        e.push(`script = ${q(r.script)}`),
+        n < i.length - 1 && e.push(``));
+  }
+}
+function q(e) {
+  let t = e.replace(
+    /\r\n?/g,
+    `
+`,
+  );
+  return t.includes(`
+`)
+    ? t.includes(`'''`)
+      ? `"""\n${t.replace(/\\/g, `\\\\`).replace(/"""/g, `\\"""`)}"""`
+      : `'''\n${t}'''`
+    : JSON.stringify(t);
+}
+var tt, nt, rt, it, at;
+function J() {
+  return (J = e(() => {
+    (F(),
+      (tt = `cd "$CODEX_WORKTREE_PATH"
+pip install -r requirements.txt
+npm install
+./run/setup.sh`),
+      (nt = `docker compose down --remove-orphans
+rm -rf .cache/tmp`),
+      (rt = `python -m pip install -r requirements.txt
+pnpm install`),
+      (it = `docker compose down --remove-orphans`),
+      (at = `npm run dev`));
+  }))();
+}
+var Y;
+function ot() {
+  return (ot = e(() => {
+    (v(),
+      (Y = r({
+        actionPlatforms: {
+          id: `settings.localEnvironments.actions.item.platforms`,
+          defaultMessage: `Platforms`,
+          description: `Label for local environment action platforms`,
+        },
+        actionScript: {
+          id: `settings.localEnvironments.actions.item.command`,
+          defaultMessage: `Action script`,
+          description: `Label for local environment action script`,
+        },
+        actionName: {
+          id: `settings.localEnvironments.actions.item.name`,
+          defaultMessage: `Name`,
+          description: `Label for local environment action name`,
+        },
+        addAction: {
+          id: `settings.localEnvironments.actions.add`,
+          defaultMessage: `Add action`,
+          description: `Button label to add a local environment action`,
+        },
+        actionsDescription: {
+          id: `settings.localEnvironments.environment.actions.description`,
+          defaultMessage: `These actions can run any command and will be displayed in the header`,
+          description: `Description for local environment actions summary`,
+        },
+        actionsEmpty: {
+          id: `settings.localEnvironments.actions.empty`,
+          defaultMessage: `Add an action to run commands from the local toolbar`,
+          description: `Empty state for local environment actions`,
+        },
+        actionsTitle: {
+          id: `settings.localEnvironments.actions.title`,
+          defaultMessage: `Actions`,
+          description: `Title for local environment actions section`,
+        },
+        cleanupPlatformSelector: {
+          id: `settings.localEnvironments.environment.cleanup.platformSelector`,
+          defaultMessage: `Cleanup script platform`,
+          description: `Accessible label for the cleanup script platform selector`,
+        },
+        cleanupDescription: {
+          id: `settings.localEnvironments.environment.cleanup.description`,
+          defaultMessage: `Runs at the project root before worktree cleanup`,
+          description: `Description for the cleanup script input`,
+        },
+        cleanupScript: {
+          id: `settings.localEnvironments.environment.cleanup.title`,
+          defaultMessage: `Cleanup script`,
+          description: `Title for the local environment cleanup script section`,
+        },
+        defaultEnvironmentName: {
+          id: `settings.localEnvironments.environment.defaultName`,
+          defaultMessage: `local`,
+          description: `Fallback name for a local environment`,
+        },
+        environmentName: {
+          id: `settings.localEnvironments.environment.name`,
+          defaultMessage: `Name`,
+          description: `Label for a local environment name`,
+        },
+        setupPlatformSelector: {
+          id: `settings.localEnvironments.environment.setup.platformSelector`,
+          defaultMessage: `Setup script platform`,
+          description: `Accessible label for the setup script platform selector`,
+        },
+        setupScript: {
+          id: `settings.localEnvironments.environment.setup`,
+          defaultMessage: `Setup script`,
+          description: `Label for a local environment setup script`,
+        },
+      })));
+  }))();
+}
+async function st({
+  configPath: e,
+  draft: t,
+  expectedRevision: r,
+  hostId: i,
+  queryClient: a,
+  selectEnvironment: o,
+  version: s,
+  workspaceRoot: c,
+}) {
+  let l = Ze(t.name, t.actions);
+  if (l.missingName || l.incompleteActionIds.length > 0)
+    return { type: `invalid` };
+  let u = $e({ version: s, ...t }),
+    d = n.localEnvironments;
+  if (d == null)
+    throw Error(`Local environments are not supported by this host.`);
+  let f = await d.saveConfig({
+      configPath: e,
+      expectedRevision: r,
+      hostId: i,
+      raw: u,
+    }),
+    p = f.configPath,
+    m = z(a, i, [e, p], c);
+  return f.type === `conflict`
+    ? { type: `conflict` }
+    : (await m,
+      {
+        configPath: p,
+        type: (await o?.(p)) === !1 ? `selection-failed` : `success`,
+      });
+}
+async function ct({
+  codexWorktree: e,
+  configPath: t,
+  gitRoot: n,
+  selectForWorkspace: r,
+  selectForWorktree: i,
+}) {
+  return e ? n != null && i(n, t) : (r(t), !0);
+}
+function lt() {
+  return (lt = e(() => {
+    (A(), Ae(), J());
+  }))();
+}
+var ut;
+function dt() {
+  return (dt = e(() => {
+    (v(),
+      (ut = r({
+        all: {
+          id: `settings.localEnvironments.actions.item.platforms.all`,
+          defaultMessage: `All platforms`,
+          description: `Label for an action available on every platform`,
+        },
+        default: {
+          id: `settings.localEnvironments.environment.script.default`,
+          defaultMessage: `Default`,
+          description: `Label for default local environment lifecycle script`,
+        },
+        darwin: {
+          id: `settings.localEnvironments.actions.item.platforms.macos`,
+          defaultMessage: `macOS`,
+          description: `Label for macOS platform toggle`,
+        },
+        linux: {
+          id: `settings.localEnvironments.actions.item.platforms.linux`,
+          defaultMessage: `Linux`,
+          description: `Label for Linux platform toggle`,
+        },
+        win32: {
+          id: `settings.localEnvironments.actions.item.platforms.windows`,
+          defaultMessage: `Windows`,
+          description: `Label for Windows platform toggle`,
+        },
+      })));
+  }))();
+}
+function ft(e) {
+  let t = (0, pt.c)(10),
+    { leadingOption: n, selectedId: r, onSelect: i, ariaLabel: a } = e,
+    o = ee(),
+    s;
+  t[0] === n ? (s = t[1]) : ((s = [n, ...de]), (t[0] = n), (t[1] = s));
+  let c = s,
+    l;
+  t[2] !== o || t[3] !== c
+    ? ((l = c.map((e) => {
+        let t = o.formatMessage(ut[e]);
+        return { id: e, label: t, ariaLabel: t };
+      })),
+      (t[2] = o),
+      (t[3] = c),
+      (t[4] = l))
+    : (l = t[4]);
+  let u;
+  return (
+    t[5] !== a || t[6] !== i || t[7] !== r || t[8] !== l
+      ? ((u = (0, mt.jsx)(G, {
+          selectedId: r,
+          onSelect: i,
+          ariaLabel: a,
+          options: l,
+        })),
+        (t[5] = a),
+        (t[6] = i),
+        (t[7] = r),
+        (t[8] = l),
+        (t[9] = u))
+      : (u = t[9]),
+    u
+  );
+}
+var pt, mt;
+function ht() {
+  return (ht = e(() => {
+    ((pt = N()), F(), v(), R(), dt(), (mt = j()));
+  }))();
+}
+function gt(e) {
+  let t = (0, _t.c)(33),
+    {
+      actions: n,
+      dropdownDisabled: r,
+      incompleteActionIds: i,
+      onChange: a,
+    } = e,
+    o = ee(),
+    s,
+    c,
+    l,
+    u,
+    d,
+    f;
+  if (t[0] !== n || t[1] !== r || t[2] !== i || t[3] !== o || t[4] !== a) {
+    let e;
+    t[11] === o
+      ? (e = t[12])
+      : ((e = (e) => ({
+          label: o.formatMessage(e.message),
+          value: e.value,
+          icon: (0, X.jsx)(Ve, { icon: e.value }),
+        })),
+        (t[11] = o),
+        (t[12] = e));
+    let p = Ke.map(e),
+      m;
+    t[13] !== n || t[14] !== a
+      ? ((m = (e, t) => {
+          a(n.map((n) => (n.id === e ? { ...n, ...t } : n)));
+        }),
+        (t[13] = n),
+        (t[14] = a),
+        (t[15] = m))
+      : (m = t[15]);
+    let _ = m;
+    c = B;
+    let v;
+    t[16] === Symbol.for(`react.memo_cache_sentinel`)
+      ? ((v = (0, X.jsx)(g, { ...Y.actionsTitle })), (t[16] = v))
+      : (v = t[16]);
+    let y;
+    t[17] !== n || t[18] !== a
+      ? ((y = () => {
+          a([...n, Ye()]);
+        }),
+        (t[17] = n),
+        (t[18] = a),
+        (t[19] = y))
+      : (y = t[19]);
+    let b;
+    (t[20] === Symbol.for(`react.memo_cache_sentinel`)
+      ? ((b = (0, X.jsx)(g, { ...Y.addAction })), (t[20] = b))
+      : (b = t[20]),
+      t[21] === y
+        ? (f = t[22])
+        : ((f = (0, X.jsx)(B.Header, {
+            title: v,
+            actions: (0, X.jsx)(h, {
+              color: `secondary`,
+              size: `toolbar`,
+              type: `button`,
+              onClick: y,
+              children: b,
+            }),
+          })),
+          (t[21] = y),
+          (t[22] = f)),
+      (s = B.Content),
+      (l = `gap-1`),
+      t[23] === Symbol.for(`react.memo_cache_sentinel`)
+        ? ((u = (0, X.jsx)(`div`, {
+            className: `text-sm text-secondary`,
+            children: (0, X.jsx)(g, { ...Y.actionsDescription }),
+          })),
+          (t[23] = u))
+        : (u = t[23]),
+      (d =
+        n.length === 0
+          ? (0, X.jsx)(te, {
+              children: (0, X.jsx)(Ce, {
+                layout: `settings-row`,
+                children: (0, X.jsx)(g, { ...Y.actionsEmpty }),
+              }),
+            })
+          : (0, X.jsx)(`div`, {
+              className: `flex flex-col gap-3`,
+              children: n.map((e) => {
+                let t = p.find((t) => t.value === (e.icon ?? `tool`)) ?? p[0],
+                  s = i.includes(e.id),
+                  c = s && e.name.trim().length === 0,
+                  l = s && e.command.trim().length === 0,
+                  u = `local-env-action-name-error-${e.id}`,
+                  d = `local-env-action-command-error-${e.id}`;
+                return (0, X.jsxs)(
+                  `div`,
+                  {
+                    className: `flex flex-col gap-3 rounded-lg border border-default bg-primary-soft p-3`,
+                    children: [
+                      (0, X.jsxs)(`div`, {
+                        className: `flex flex-col gap-2`,
+                        children: [
+                          (0, X.jsx)(`label`, {
+                            className: `text-xs font-medium tracking-wide text-secondary uppercase`,
+                            htmlFor: `local-env-action-name-${e.id}`,
+                            children: (0, X.jsx)(g, { ...Y.actionName }),
+                          }),
+                          (0, X.jsxs)(`div`, {
+                            className: `flex items-center gap-2`,
+                            children: [
+                              (0, X.jsx)(he, {
+                                align: `start`,
+                                contentWidth: `icon`,
+                                disabled: r,
+                                triggerButton: (0, X.jsx)(h, {
+                                  id: `local-env-action-icon-${e.id}`,
+                                  color: `secondary`,
+                                  uniform: !0,
+                                  size: `toolbar`,
+                                  type: `button`,
+                                  "aria-label": t.label,
+                                  children: t.icon,
+                                }),
+                                children: (0, X.jsx)(O.RadioGroup, {
+                                  value: t.value,
+                                  children: p.map((t) =>
+                                    (0, X.jsx)(
+                                      O.RadioItem,
+                                      {
+                                        value: t.value,
+                                        onSelect: () => {
+                                          _(e.id, { icon: t.value });
+                                        },
+                                        children: (0, X.jsxs)(`span`, {
+                                          className: `flex items-center gap-2`,
+                                          children: [
+                                            t.icon,
+                                            (0, X.jsx)(`span`, {
+                                              children: t.label,
+                                            }),
+                                          ],
+                                        }),
+                                      },
+                                      t.value,
+                                    ),
+                                  ),
+                                }),
+                              }),
+                              (0, X.jsx)(`div`, {
+                                className: `flex-1`,
+                                children: (0, X.jsx)(Oe, {
+                                  id: `local-env-action-name-${e.id}`,
+                                  value: e.name,
+                                  "aria-describedby": c ? u : void 0,
+                                  "aria-invalid": c,
+                                  onChange: (t) => {
+                                    _(e.id, { name: t.target.value });
+                                  },
+                                }),
+                              }),
+                            ],
+                          }),
+                          c
+                            ? (0, X.jsx)(`div`, {
+                                id: u,
+                                className: `text-xs text-danger`,
+                                children: (0, X.jsx)(g, {
+                                  id: `settings.localEnvironments.actions.item.nameRequired`,
+                                  defaultMessage: `Enter an action name`,
+                                  description: `Inline validation for a missing local environment action name`,
+                                }),
+                              })
+                            : null,
+                        ],
+                      }),
+                      (0, X.jsxs)(`div`, {
+                        className: `flex flex-col gap-2`,
+                        children: [
+                          (0, X.jsx)(`label`, {
+                            className: `text-xs font-medium tracking-wide text-secondary uppercase`,
+                            htmlFor: `local-env-action-command-${e.id}`,
+                            children: (0, X.jsx)(g, { ...Y.actionScript }),
+                          }),
+                          (0, X.jsx)(L, {
+                            variant: `code`,
+                            id: `local-env-action-command-${e.id}`,
+                            value: e.command,
+                            placeholder: Qe(`action`),
+                            rows: 4,
+                            "aria-describedby": l ? d : void 0,
+                            "aria-invalid": l,
+                            onChange: (t) => {
+                              _(e.id, { command: t.target.value });
+                            },
+                          }),
+                          l
+                            ? (0, X.jsx)(`div`, {
+                                id: d,
+                                className: `text-xs text-danger`,
+                                children: (0, X.jsx)(g, {
+                                  id: `settings.localEnvironments.actions.item.commandRequired`,
+                                  defaultMessage: `Enter an action command`,
+                                  description: `Inline validation for a missing local environment action command`,
+                                }),
+                              })
+                            : null,
+                        ],
+                      }),
+                      (0, X.jsxs)(`div`, {
+                        className: `flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`,
+                        children: [
+                          (0, X.jsxs)(`div`, {
+                            className: `flex min-w-0 flex-col gap-2`,
+                            children: [
+                              (0, X.jsx)(`div`, {
+                                className: `text-xs font-medium tracking-wide text-secondary uppercase`,
+                                children: (0, X.jsx)(g, {
+                                  ...Y.actionPlatforms,
+                                }),
+                              }),
+                              (0, X.jsx)(ft, {
+                                leadingOption: `all`,
+                                selectedId: e.platform ?? `all`,
+                                onSelect: (t) => {
+                                  _(e.id, { platform: t === `all` ? null : t });
+                                },
+                                ariaLabel: o.formatMessage({
+                                  id: `settings.localEnvironments.actions.item.platforms.selector`,
+                                  defaultMessage: `Action platform`,
+                                  description: `Aria label for the local environment action platform selector`,
+                                }),
+                              }),
+                            ],
+                          }),
+                          (0, X.jsx)(`div`, {
+                            className: `flex justify-end sm:justify-center`,
+                            children: (0, X.jsx)(re, {
+                              tooltipContent: (0, X.jsx)(g, {
+                                id: `settings.localEnvironments.actions.item.tooltip.delete`,
+                                defaultMessage: `Delete`,
+                                description: `Tooltip for removing a local environment action`,
+                              }),
+                              children: (0, X.jsx)(h, {
+                                color: `ghost`,
+                                uniform: !0,
+                                size: `toolbar`,
+                                type: `button`,
+                                "aria-label": o.formatMessage({
+                                  id: `settings.localEnvironments.actions.item.button.delete`,
+                                  defaultMessage: `Delete`,
+                                  description: `Label for removing a local environment action`,
+                                }),
+                                onClick: () => {
+                                  a(n.filter((t) => t.id !== e.id));
+                                },
+                                children: (0, X.jsx)(Me, {
+                                  className: `icon-sm`,
+                                }),
+                              }),
+                            }),
+                          }),
+                        ],
+                      }),
+                    ],
+                  },
+                  e.id,
+                );
+              }),
+            })),
+      (t[0] = n),
+      (t[1] = r),
+      (t[2] = i),
+      (t[3] = o),
+      (t[4] = a),
+      (t[5] = s),
+      (t[6] = c),
+      (t[7] = l),
+      (t[8] = u),
+      (t[9] = d),
+      (t[10] = f));
+  } else
+    ((s = t[5]), (c = t[6]), (l = t[7]), (u = t[8]), (d = t[9]), (f = t[10]));
+  let p;
+  t[24] !== s || t[25] !== l || t[26] !== u || t[27] !== d
+    ? ((p = (0, X.jsxs)(s, { className: l, children: [u, d] })),
+      (t[24] = s),
+      (t[25] = l),
+      (t[26] = u),
+      (t[27] = d),
+      (t[28] = p))
+    : (p = t[28]);
+  let m;
+  return (
+    t[29] !== c || t[30] !== f || t[31] !== p
+      ? ((m = (0, X.jsxs)(c, { children: [f, p] })),
+        (t[29] = c),
+        (t[30] = f),
+        (t[31] = p),
+        (t[32] = m))
+      : (m = t[32]),
+    m
+  );
+}
+var _t, X;
+function vt() {
+  return (vt = e(() => {
+    ((_t = N()),
+      v(),
+      y(),
+      _e(),
+      U(),
+      V(),
+      C(),
+      je(),
+      Ge(),
+      qe(),
+      J(),
+      ot(),
+      ht(),
+      H(),
+      a(),
+      (X = j()));
+  }))();
+}
+function yt(e) {
+  let t = (0, bt.c)(37),
+    {
+      actions: n,
+      draft: r,
+      scriptType: i,
+      simpleSetup: a,
+      onScriptChange: o,
+    } = e,
+    s = a !== void 0 && a,
+    c = ee(),
+    [l, u] = (0, xt.useState)(`default`),
+    d = i === `setup`,
+    f;
+  f =
+    l === "default"
+      ? d
+        ? r.setupScript
+        : r.cleanupScript
+      : d
+        ? (r.setupPlatformScripts[l] ?? ``)
+        : (r.cleanupPlatformScripts[l] ?? ``);
+  let p = null;
+  if (!s && d) {
+    let e;
+    (t[0] === Symbol.for(`react.memo_cache_sentinel`)
+      ? ((e = (0, Z.jsx)(g, {
+          id: `settings.localEnvironments.editor.setup.description`,
+          defaultMessage: `Runs at the project root on worktree creation`,
+          description: `Description for environment setup script summary`,
+        })),
+        (t[0] = e))
+      : (e = t[0]),
+      (p = e));
+  } else if (!d) {
+    let e;
+    (t[1] === Symbol.for(`react.memo_cache_sentinel`)
+      ? ((e = (0, Z.jsx)(g, { ...Y.cleanupDescription })), (t[1] = e))
+      : (e = t[1]),
+      (p = e));
+  }
+  let m;
+  t[2] === d
+    ? (m = t[3])
+    : ((m = d
+        ? (0, Z.jsx)(g, { ...Y.setupScript })
+        : (0, Z.jsx)(g, { ...Y.cleanupScript })),
+      (t[2] = d),
+      (t[3] = m));
+  let h;
+  t[4] !== n || t[5] !== p || t[6] !== m
+    ? ((h = (0, Z.jsx)(B.Header, { title: m, subtitle: p, actions: n })),
+      (t[4] = n),
+      (t[5] = p),
+      (t[6] = m),
+      (t[7] = h))
+    : (h = t[7]);
+  let _;
+  t[8] !== c || t[9] !== l || t[10] !== d || t[11] !== s
+    ? ((_ = s
+        ? null
+        : (0, Z.jsx)(ft, {
+            leadingOption: `default`,
+            selectedId: l,
+            onSelect: u,
+            ariaLabel: d
+              ? c.formatMessage(Y.setupPlatformSelector)
+              : c.formatMessage(Y.cleanupPlatformSelector),
+          })),
+      (t[8] = c),
+      (t[9] = l),
+      (t[10] = d),
+      (t[11] = s),
+      (t[12] = _))
+    : (_ = t[12]);
+  let v = `local-environment-${i}-script-${l}`,
+    y;
+  t[13] !== c || t[14] !== d
+    ? ((y = d
+        ? c.formatMessage(Y.setupScript)
+        : c.formatMessage({
+            id: `settings.localEnvironments.environment.cleanup.input`,
+            defaultMessage: `Cleanup script`,
+            description: `Accessible label for the local environment cleanup script input`,
+          })),
+      (t[13] = c),
+      (t[14] = d),
+      (t[15] = y))
+    : (y = t[15]);
+  let b;
+  t[16] !== c || t[17] !== i || t[18] !== l || t[19] !== s
+    ? ((b = s
+        ? c.formatMessage({
+            id: `settings.localEnvironments.editor.simpleSetup.placeholder`,
+            defaultMessage: `For example: npm install`,
+            description: `Example setup script placeholder for the compact local environment creation dialog`,
+          })
+        : Qe(i, l)),
+      (t[16] = c),
+      (t[17] = i),
+      (t[18] = l),
+      (t[19] = s),
+      (t[20] = b))
+    : (b = t[20]);
+  let x;
+  t[21] !== o || t[22] !== i || t[23] !== l
+    ? ((x = (e) => {
+        o(i, l, e.target.value);
+      }),
+      (t[21] = o),
+      (t[22] = i),
+      (t[23] = l),
+      (t[24] = x))
+    : (x = t[24]);
+  let S;
+  t[25] !== f || t[26] !== v || t[27] !== y || t[28] !== b || t[29] !== x
+    ? ((S = (0, Z.jsx)(L, {
+        variant: `code`,
+        id: v,
+        value: f,
+        "aria-label": y,
+        placeholder: b,
+        rows: 6,
+        onChange: x,
+      })),
+      (t[25] = f),
+      (t[26] = v),
+      (t[27] = y),
+      (t[28] = b),
+      (t[29] = x),
+      (t[30] = S))
+    : (S = t[30]);
+  let C;
+  t[31] !== _ || t[32] !== S
+    ? ((C = (0, Z.jsxs)(B.Content, { className: `gap-2`, children: [_, S] })),
+      (t[31] = _),
+      (t[32] = S),
+      (t[33] = C))
+    : (C = t[33]);
+  let w;
+  return (
+    t[34] !== C || t[35] !== h
+      ? ((w = (0, Z.jsxs)(B, { children: [h, C] })),
+        (t[34] = C),
+        (t[35] = h),
+        (t[36] = w))
+      : (w = t[36]),
+    w
+  );
+}
+var bt, xt, Z;
+function St() {
+  return (St = e(() => {
+    ((bt = N()), (xt = k()), v(), V(), J(), ot(), ht(), H(), (Z = j()));
+  }))();
+}
+function Ct() {
+  let e = (0, Tt.c)(4),
+    t;
+  e[0] === Symbol.for(`react.memo_cache_sentinel`)
+    ? ((t = (0, Q.jsx)(D, {
+        asChild: !0,
+        children: (0, Q.jsx)(h, {
+          color: `secondary`,
+          size: `toolbar`,
+          className: `w-auto`,
+          children: (0, Q.jsx)(g, {
+            id: `settings.localEnvironments.environment.setup.envVars.button`,
+            defaultMessage: `Variables`,
+            description: `Button label that opens the setup env vars popover`,
+          }),
+        }),
+      })),
+      (e[0] = t))
+    : (t = e[0]);
+  let n;
+  e[1] === Symbol.for(`react.memo_cache_sentinel`)
+    ? ((n = (0, Q.jsx)(M, {
+        className: `px-2 py-1 text-sm font-medium text-default`,
+        children: (0, Q.jsx)(g, {
+          id: `settings.localEnvironments.environment.setup.envVars.title`,
+          defaultMessage: `Setup script environment variables`,
+          description: `Title for the setup env vars popover`,
+        }),
+      })),
+      (e[1] = n))
+    : (n = e[1]);
+  let r;
+  e[2] === Symbol.for(`react.memo_cache_sentinel`)
+    ? ((r = (0, Q.jsx)(wt, {
+        description: (0, Q.jsx)(g, {
+          id: `settings.localEnvironments.environment.setup.envVars.sourcePath.description`,
+          defaultMessage: `Source workspace path`,
+          description: `Description for the source workspace setup env var`,
+        }),
+        variableName: se,
+      })),
+      (e[2] = r))
+    : (r = e[2]);
+  let i;
+  return (
+    e[3] === Symbol.for(`react.memo_cache_sentinel`)
+      ? ((i = (0, Q.jsxs)(P, {
+          children: [
+            t,
+            (0, Q.jsxs)(ye, {
+              align: `end`,
+              className: `w-80 max-w-[min(20rem,var(--radix-popover-content-available-width))] gap-1`,
+              children: [
+                n,
+                (0, Q.jsxs)(`div`, {
+                  className: `flex flex-col gap-1`,
+                  children: [
+                    r,
+                    (0, Q.jsx)(wt, {
+                      variableName: be,
+                      description: (0, Q.jsx)(g, {
+                        id: `settings.localEnvironments.environment.setup.envVars.worktreePath.description`,
+                        defaultMessage: `New worktree path`,
+                        description: `Description for the worktree setup env var`,
+                      }),
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        })),
+        (e[3] = i))
+      : (i = e[3]),
+    i
+  );
+}
+function wt(e) {
+  let t = (0, Tt.c)(7),
+    { variableName: n, description: r } = e,
+    i;
+  t[0] === r
+    ? (i = t[1])
+    : ((i = (0, Q.jsx)(`div`, {
+        className: `text-sm text-secondary`,
+        children: r,
+      })),
+      (t[0] = r),
+      (t[1] = i));
+  let a;
+  t[2] === n
+    ? (a = t[3])
+    : ((a = (0, Q.jsx)(`div`, {
+        className: `overflow-x-auto rounded-md border border-background-primary-soft bg-secondary-soft-alpha px-2 py-1.5`,
+        children: (0, Q.jsx)(`code`, {
+          className: `block text-xs font-medium whitespace-nowrap text-default`,
+          children: n,
+        }),
+      })),
+      (t[2] = n),
+      (t[3] = a));
+  let o;
+  return (
+    t[4] !== i || t[5] !== a
+      ? ((o = (0, Q.jsxs)(`div`, {
+          className: `flex flex-col gap-0.5 rounded-lg px-2 py-1`,
+          children: [i, a],
+        })),
+        (t[4] = i),
+        (t[5] = a),
+        (t[6] = o))
+      : (o = t[6]),
+    o
+  );
+}
+var Tt, Q;
+function Et() {
+  return (Et = e(() => {
+    ((Tt = N()), F(), v(), y(), ge(), (Q = j()));
+  }))();
+}
+function Dt(e) {
+  let t = (0, Mt.c)(70),
+    {
+      hostId: n,
+      workspaceRoot: r,
+      resolvedProject: i,
+      configPath: a,
+      expectedRevision: o,
+      initialEnvironment: s,
+      hasParseError: l,
+      hasReadError: u,
+      onDirtyChange: d,
+      onDiscardConflict: f,
+      onRetryRead: m,
+      onSavingChange: v,
+      onSaved: y,
+      simpleSetup: x,
+    } = e,
+    C = x !== void 0 && x,
+    w = me(c),
+    T = ee(),
+    ne;
+  t[0] !== a ||
+  t[1] !== o ||
+  t[2] !== l ||
+  t[3] !== s ||
+  t[4] !== T ||
+  t[5] !== r
+    ? ((ne = () => ({
+        configPath: a,
+        draft: Je(
+          s == null
+            ? {
+                defaultName: De(r) ?? T.formatMessage(Y.defaultEnvironmentName),
+              }
+            : { environment: s },
+        ),
+        hasParseError: l,
+        revision: o,
+        version: s?.version ?? 1,
+      })),
+      (t[0] = a),
+      (t[1] = o),
+      (t[2] = l),
+      (t[3] = s),
+      (t[4] = T),
+      (t[5] = r),
+      (t[6] = ne))
+    : (ne = t[6]);
+  let [E] = (0, Pt.useState)(ne),
+    { data: ae, error: oe, refetch: se } = le(n),
+    D = ae?.codexHome,
+    O;
+  t[7] !== D ||
+  t[8] !== ae?.worktreesSegment ||
+  t[9] !== i?.isCodexWorktree ||
+  t[10] !== r
+    ? ((O =
+        i?.isCodexWorktree === !0 ||
+        (D != null && ce(r, D, ae?.worktreesSegment))),
+      (t[7] = D),
+      (t[8] = ae?.worktreesSegment),
+      (t[9] = i?.isCodexWorktree),
+      (t[10] = r),
+      (t[11] = O))
+    : (O = t[11]);
+  let k = O,
+    A = ve(n),
+    j = xe(Se),
+    ue;
+  t[12] !== A || t[13] !== r
+    ? ((ue = { cwd: r, hostConfig: A }), (t[12] = A), (t[13] = r), (t[14] = ue))
+    : (ue = t[14]);
+  let de;
+  t[15] === j
+    ? (de = t[16])
+    : ((de = { retainRepoWatch: j }), (t[15] = j), (t[16] = de));
+  let {
+      data: M,
+      error: fe,
+      refetch: he,
+    } = p(ue, `local_environment_editor`, de),
+    ge;
+  t[17] !== n || t[18] !== r
+    ? ((ge = { hostId: n, workspaceRoot: r }),
+      (t[17] = n),
+      (t[18] = r),
+      (t[19] = ge))
+    : (ge = t[19]);
+  let { updateSelection: _e } = ke(ge),
+    ye;
+  t[20] !== M || t[21] !== A || t[22] !== w
+    ? ((ye = {
+        onSuccess: (e, t) => {
+          e.success && M && Ee(w, M, A, t.value, `local_environment_editor`);
+        },
+      }),
+      (t[20] = M),
+      (t[21] = A),
+      (t[22] = w),
+      (t[23] = ye))
+    : (ye = t[23]);
+  let N = b(`set-config-value`, A, ye),
+    [P, be] = (0, Pt.useState)(E.revision == null),
+    [F, Ce] = (0, Pt.useState)(!1),
+    I = P && ((i == null && oe != null) || (k && fe != null)),
+    we = !P || ((i != null || D != null) && (!k || M?.root != null)),
+    L;
+  t[24] !== k ||
+  t[25] !== E.configPath ||
+  t[26] !== E.revision ||
+  t[27] !== E.version ||
+  t[28] !== M?.root ||
+  t[29] !== n ||
+  t[30] !== P ||
+  t[31] !== w ||
+  t[32] !== N ||
+  t[33] !== _e ||
+  t[34] !== r
+    ? ((L = (e) =>
+        st({
+          configPath: E.configPath,
+          draft: e,
+          expectedRevision: E.revision,
+          hostId: n,
+          queryClient: w.queryClient,
+          selectEnvironment: P
+            ? (e) =>
+                ct({
+                  codexWorktree: k,
+                  configPath: e,
+                  gitRoot: M?.root ?? null,
+                  selectForWorkspace: _e,
+                  selectForWorktree: async (e, t) =>
+                    (
+                      await N.mutateAsync({
+                        root: e,
+                        key: pe,
+                        operationSource: `local_environment_editor`,
+                        value: t,
+                        scope: `worktree`,
+                      }).catch(kt)
+                    )?.success === !0,
+                })
+            : void 0,
+          version: E.version,
+          workspaceRoot: r,
+        })),
+      (t[24] = k),
+      (t[25] = E.configPath),
+      (t[26] = E.revision),
+      (t[27] = E.version),
+      (t[28] = M?.root),
+      (t[29] = n),
+      (t[30] = P),
+      (t[31] = w),
+      (t[32] = N),
+      (t[33] = _e),
+      (t[34] = r),
+      (t[35] = L))
+    : (L = t[35]);
+  let R, z;
+  t[36] === v
+    ? ((R = t[37]), (z = t[38]))
+    : ((z = () => {
+        v?.(!0);
+      }),
+      (R = () => {
+        v?.(!1);
+      }),
+      (t[36] = v),
+      (t[37] = R),
+      (t[38] = z));
+  let V;
+  t[39] !== R || t[40] !== L || t[41] !== z
+    ? ((V = {
+        mutationFn: L,
+        networkMode: `always`,
+        onMutate: z,
+        onSettled: R,
+      }),
+      (t[39] = R),
+      (t[40] = L),
+      (t[41] = z),
+      (t[42] = V))
+    : (V = t[42]);
+  let H = S(V),
+    U = ze({
+      defaultValues: E.draft,
+      onSubmit: (e) => {
+        let { value: t } = e;
+        if (H.data?.type === `conflict`) {
+          f();
+          return;
+        }
+        (!C || t.setupScript.trim()) &&
+          At({
+            isDirty: U.state.isDirty || E.revision == null || E.hasParseError,
+            isSelectionReady: we,
+            readError: u,
+            selectionError: I,
+            isSaving: H.isPending,
+            validation: Ze(t.name, t.actions),
+          }) == null &&
+          H.mutate(t, {
+            onSuccess: (e) => {
+              if (e.type !== `invalid`) {
+                if (e.type === `conflict`) {
+                  w.get(ie).danger(
+                    T.formatMessage({
+                      id: `settings.localEnvironments.save.conflict`,
+                      defaultMessage: `This environment changed on disk. Discard your edits before saving again`,
+                      description: `Error toast shown when an environment changed after the editor loaded it`,
+                    }),
+                    {
+                      errorAnalytics: {
+                        toastId: `settings.localEnvironments.save.conflict`,
+                      },
+                    },
+                  );
+                  return;
+                }
+                (P && be(!1),
+                  e.type === `selection-failed`
+                    ? w.get(ie).danger(
+                        T.formatMessage({
+                          id: `settings.localEnvironments.save.selectionError`,
+                          defaultMessage: `Saved the environment file, but could not select it`,
+                          description: `Error toast shown when a new local environment cannot be selected after saving`,
+                        }),
+                        {
+                          errorAnalytics: {
+                            toastId: `settings.localEnvironments.save.selectionError`,
+                          },
+                        },
+                      )
+                    : w.get(ie).success(
+                        T.formatMessage({
+                          id: `settings.localEnvironments.save.success`,
+                          defaultMessage: `Saved local environment`,
+                          description: `Toast shown when local environment is saved`,
+                        }),
+                      ),
+                  y(e.configPath, e.type === `selection-failed` ? void 0 : t));
+              }
+            },
+          });
+      },
+    }),
+    W;
+  t[43] === U
+    ? (W = t[44])
+    : ((W = (e) => {
+        (e.preventDefault(), U.handleSubmit());
+      }),
+      (t[43] = U),
+      (t[44] = W));
+  let G;
+  t[45] !== F ||
+  t[46] !== E.draft ||
+  t[47] !== E.hasParseError ||
+  t[48] !== E.revision ||
+  t[49] !== E.version ||
+  t[50] !== U ||
+  t[51] !== u ||
+  t[52] !== we ||
+  t[53] !== d ||
+  t[54] !== f ||
+  t[55] !== m ||
+  t[56] !== se ||
+  t[57] !== he ||
+  t[58] !== H.data?.type ||
+  t[59] !== H.error ||
+  t[60] !== H.isPending ||
+  t[61] !== I ||
+  t[62] !== C
+    ? ((G = (e) => {
+        let { values: t, isDirty: n } = e,
+          r = (e) => {
+            d?.(!(0, Nt.default)(e, E.draft));
+          },
+          i = Ze(t.name, t.actions),
+          a = At({
+            isDirty: n || E.revision == null || E.hasParseError,
+            isSelectionReady: we,
+            readError: u,
+            selectionError: I,
+            isSaving: H.isPending,
+            validation: i,
+          }),
+          o = H.data?.type === `conflict`,
+          s = o ? null : jt(a),
+          c = (e, n, i) => {
+            if (n === "default") {
+              let n = e === `setup` ? `setupScript` : `cleanupScript`,
+                a = { ...t, [n]: i };
+              (U.setFieldValue(n, i), r(a));
+              return;
+            }
+            let a =
+                e === `setup`
+                  ? `setupPlatformScripts`
+                  : `cleanupPlatformScripts`,
+              o = { ...t[a], [n]: i },
+              s = { ...t, [a]: o };
+            (U.setFieldValue(a, o), r(s));
+          },
+          l = (0, $.jsxs)($.Fragment, {
+            children: [
+              (0, $.jsx)(te, {
+                children: (0, $.jsx)(_, {
+                  variant: `stacked`,
+                  label: (0, $.jsx)(`label`, {
+                    htmlFor: `local-environment-name`,
+                    children: (0, $.jsx)(g, { ...Y.environmentName }),
+                  }),
+                  control: (0, $.jsxs)(`div`, {
+                    className: `flex flex-col gap-1`,
+                    children: [
+                      (0, $.jsx)(Oe, {
+                        id: `local-environment-name`,
+                        value: t.name,
+                        "aria-describedby": i.missingName ? Ft : void 0,
+                        "aria-invalid": i.missingName,
+                        onChange: (e) => {
+                          let n = e.target.value;
+                          (U.setFieldValue(`name`, n), r({ ...t, name: n }));
+                        },
+                      }),
+                      i.missingName
+                        ? (0, $.jsx)(`div`, {
+                            id: Ft,
+                            className: `text-xs text-danger`,
+                            children: (0, $.jsx)(g, {
+                              id: `settings.localEnvironments.editor.nameRequired`,
+                              defaultMessage: `Enter an environment name`,
+                              description: `Inline validation for a missing local environment name`,
+                            }),
+                          })
+                        : null,
+                    ],
+                  }),
+                }),
+              }),
+              (0, $.jsx)(yt, {
+                actions: (0, $.jsx)(Ct, {}),
+                draft: t,
+                scriptType: `setup`,
+                onScriptChange: c,
+              }),
+              (0, $.jsx)(yt, {
+                draft: t,
+                scriptType: `cleanup`,
+                onScriptChange: c,
+              }),
+              (0, $.jsx)(gt, {
+                actions: t.actions,
+                dropdownDisabled: H.isPending,
+                incompleteActionIds: i.incompleteActionIds,
+                onChange: (e) => {
+                  (U.setFieldValue(`actions`, e), r({ ...t, actions: e }));
+                },
+              }),
+              null,
+            ],
+          });
+        return (0, $.jsxs)(`fieldset`, {
+          className: `contents`,
+          "aria-busy": H.isPending || void 0,
+          disabled: H.isPending,
+          children: [
+            (0, $.jsx)(B, {
+              children: (0, $.jsxs)(B.Content, {
+                className: `gap-[var(--padding-panel)]`,
+                children: [
+                  E.hasParseError
+                    ? (0, $.jsx)(`div`, {
+                        className: `text-sm text-danger`,
+                        role: `alert`,
+                        children: (0, $.jsx)(g, { ...Ne.parseError }),
+                      })
+                    : null,
+                  u
+                    ? (0, $.jsxs)(`div`, {
+                        className: `flex items-center justify-between gap-3 text-sm text-danger`,
+                        role: `alert`,
+                        children: [
+                          (0, $.jsx)(`span`, {
+                            children: (0, $.jsx)(g, { ...Ne.readError }),
+                          }),
+                          (0, $.jsx)(h, {
+                            color: `secondary`,
+                            size: `toolbar`,
+                            type: `button`,
+                            onClick: m,
+                            children: (0, $.jsx)(g, { ...Ne.retry }),
+                          }),
+                        ],
+                      })
+                    : null,
+                  I
+                    ? (0, $.jsx)(te, {
+                        children: (0, $.jsx)(_, {
+                          label: (0, $.jsx)(`div`, {
+                            className: `text-sm text-danger`,
+                            children: (0, $.jsx)(g, {
+                              id: `settings.localEnvironments.projectInfo.error`,
+                              defaultMessage: `Could not load project information`,
+                              description: `Error shown when project information required to save an environment cannot be loaded`,
+                            }),
+                          }),
+                          control: (0, $.jsx)(h, {
+                            color: `secondary`,
+                            size: `toolbar`,
+                            type: `button`,
+                            onClick: () => {
+                              Promise.all([se(), he()]);
+                            },
+                            children: (0, $.jsx)(g, {
+                              id: `settings.localEnvironments.projectInfo.retry`,
+                              defaultMessage: `Retry`,
+                              description: `Button label to retry loading project information`,
+                            }),
+                          }),
+                        }),
+                      })
+                    : null,
+                ],
+              }),
+            }),
+            C && !F
+              ? (0, $.jsx)(yt, {
+                  draft: t,
+                  scriptType: `setup`,
+                  simpleSetup: !0,
+                  onScriptChange: c,
+                })
+              : null,
+            C
+              ? (0, $.jsx)(Te, {
+                  collapsible: !0,
+                  defaultOpen: !1,
+                  title: (0, $.jsx)(g, {
+                    id: `settings.localEnvironments.editor.advancedSetup`,
+                    defaultMessage: `Advanced options`,
+                    description: `Collapsible section containing the complete manual local environment editor`,
+                  }),
+                  onOpenChange: Ce,
+                  children: F ? l : null,
+                })
+              : l,
+            o &&
+              (0, $.jsx)(`div`, {
+                className: `text-sm text-danger`,
+                role: `alert`,
+                children: (0, $.jsx)(g, {
+                  id: `settings.localEnvironments.preview.saveConflict`,
+                  defaultMessage: `This environment changed on disk. Continuing will discard your unsaved edits`,
+                  description: `Warning shown when resolving an environment save conflict will discard the current draft`,
+                }),
+              }),
+            !o &&
+              H.error != null &&
+              (0, $.jsx)(`div`, {
+                className: `text-sm text-danger`,
+                role: `alert`,
+                children: (0, $.jsx)(g, {
+                  id: `settings.localEnvironments.preview.saveFailure`,
+                  defaultMessage: `Could not save the environment. Try again`,
+                  description: `Error message when saving a local environment file fails with guidance to retry`,
+                }),
+              }),
+            (0, $.jsx)(`div`, {
+              className: `flex justify-end gap-2`,
+              children: (0, $.jsx)(re, {
+                disabled: s == null,
+                tooltipContent: s,
+                children: (0, $.jsx)(`span`, {
+                  className: `inline-flex`,
+                  children: (0, $.jsxs)(h, {
+                    "aria-busy": H.isPending || void 0,
+                    color: `primary`,
+                    size: `toolbar`,
+                    type: o ? `button` : `submit`,
+                    disabled: !o && (a != null || (C && !t.setupScript.trim())),
+                    loading: H.isPending,
+                    onClick: o
+                      ? () => {
+                          f();
+                        }
+                      : void 0,
+                    children: [
+                      o &&
+                        (0, $.jsx)(g, {
+                          id: `settings.localEnvironments.preview.discardAndReload`,
+                          defaultMessage: `Discard edits`,
+                          description: `Button label to discard unsaved environment edits after a save conflict`,
+                        }),
+                      !o &&
+                        H.error != null &&
+                        (0, $.jsx)(g, {
+                          id: `settings.localEnvironments.preview.retrySave`,
+                          defaultMessage: `Retry save`,
+                          description: `Button label to retry saving a local environment file`,
+                        }),
+                      !o && H.error == null && C
+                        ? (0, $.jsx)(g, {
+                            id: `settings.localEnvironments.editor.saveSimpleSetup`,
+                            defaultMessage: `Set up project`,
+                            description: `Button that saves and activates a reusable local environment from the compact setup-script dialog`,
+                          })
+                        : null,
+                      !o && H.error == null && !C
+                        ? (0, $.jsx)(g, {
+                            id: `settings.localEnvironments.preview.save`,
+                            defaultMessage: `Save`,
+                            description: `Save button label for local environment file`,
+                          })
+                        : null,
+                    ],
+                  }),
+                }),
+              }),
+            }),
+          ],
+        });
+      }),
+      (t[45] = F),
+      (t[46] = E.draft),
+      (t[47] = E.hasParseError),
+      (t[48] = E.revision),
+      (t[49] = E.version),
+      (t[50] = U),
+      (t[51] = u),
+      (t[52] = we),
+      (t[53] = d),
+      (t[54] = f),
+      (t[55] = m),
+      (t[56] = se),
+      (t[57] = he),
+      (t[58] = H.data?.type),
+      (t[59] = H.error),
+      (t[60] = H.isPending),
+      (t[61] = I),
+      (t[62] = C),
+      (t[63] = G))
+    : (G = t[63]);
+  let K;
+  t[64] !== U.Subscribe || t[65] !== G
+    ? ((K = (0, $.jsx)(U.Subscribe, { selector: Ot, children: G })),
+      (t[64] = U.Subscribe),
+      (t[65] = G),
+      (t[66] = K))
+    : (K = t[66]);
+  let Ae;
+  return (
+    t[67] !== W || t[68] !== K
+      ? ((Ae = (0, $.jsx)(`form`, {
+          className: `flex flex-col gap-[var(--padding-panel)]`,
+          onSubmit: W,
+          children: K,
+        })),
+        (t[67] = W),
+        (t[68] = K),
+        (t[69] = Ae))
+      : (Ae = t[69]),
+    Ae
+  );
+}
+function Ot(e) {
+  return { values: e.values, isDirty: e.isDirty };
+}
+function kt() {
+  return null;
+}
+function At({
+  isDirty: e,
+  isSelectionReady: t,
+  readError: n,
+  selectionError: r,
+  isSaving: i,
+  validation: a,
+}) {
+  return i
+    ? `saving`
+    : t
+      ? n
+        ? `read-error`
+        : a.missingName
+          ? `missing-name`
+          : a.incompleteActionIds.length > 0
+            ? `incomplete-action`
+            : e
+              ? null
+              : `no-changes`
+      : r
+        ? `project-error`
+        : `loading-project`;
+}
+function jt(e) {
+  if (e == null) return null;
+  switch (e) {
+    case `incomplete-action`:
+      return (0, $.jsx)(g, {
+        id: `settings.localEnvironments.save.disabled.incompleteAction`,
+        defaultMessage: `Add both a name and command for each action`,
+        description: `Tooltip shown when save is disabled because an action is incomplete`,
+      });
+    case `loading-project`:
+      return (0, $.jsx)(g, {
+        id: `settings.localEnvironments.save.disabled.loadingProject`,
+        defaultMessage: `Loading project information`,
+        description: `Tooltip shown when save is disabled while project information loads`,
+      });
+    case `missing-name`:
+      return (0, $.jsx)(g, {
+        id: `settings.localEnvironments.save.disabled.name`,
+        defaultMessage: `Add an environment name to save`,
+        description: `Tooltip shown when save is disabled because the name is missing`,
+      });
+    case `no-changes`:
+      return (0, $.jsx)(g, {
+        id: `settings.localEnvironments.save.disabled.noChanges`,
+        defaultMessage: `No changes to save`,
+        description: `Tooltip shown when save is disabled because there are no changes`,
+      });
+    case `project-error`:
+      return (0, $.jsx)(g, {
+        id: `settings.localEnvironments.save.disabled.projectError`,
+        defaultMessage: `Retry loading project information to save`,
+        description: `Tooltip shown when save is disabled because project information failed to load`,
+      });
+    case `read-error`:
+      return (0, $.jsx)(g, {
+        id: `settings.localEnvironments.save.disabled.readError`,
+        defaultMessage: `Retry loading the environment before saving`,
+        description: `Tooltip shown when save is disabled because the environment could not be read`,
+      });
+    case `saving`:
+      return (0, $.jsx)(g, {
+        id: `settings.localEnvironments.save.disabled.saving`,
+        defaultMessage: `Saving…`,
+        description: `Tooltip shown when save is disabled because a save is already in progress`,
+      });
+  }
+}
+var Mt, Nt, Pt, $, Ft;
+function It() {
+  return (It = e(() => {
+    ((Mt = N()),
+      Be(),
+      oe(),
+      (Nt = t(m(), 1)),
+      ue(),
+      F(),
+      (Pt = k()),
+      v(),
+      y(),
+      o(),
+      we(),
+      V(),
+      T(),
+      C(),
+      fe(),
+      u(),
+      x(),
+      W(),
+      vt(),
+      J(),
+      ot(),
+      lt(),
+      Pe(),
+      w(),
+      d(),
+      H(),
+      s(),
+      a(),
+      f(),
+      St(),
+      Et(),
+      ($ = j()),
+      (Ft = `local-environment-name-error`));
+  }))();
+}
+export {
+  Ge as _,
+  ft as a,
+  st as c,
+  Ye as d,
+  Je as f,
+  Ve as g,
+  qe as h,
+  Et as i,
+  ot as l,
+  Ke as m,
+  It as n,
+  ht as o,
+  J as p,
+  Ct as r,
+  lt as s,
+  Dt as t,
+  Y as u,
+};
+//# sourceMappingURL=local-environment-editor-916e99452bd3.js.map

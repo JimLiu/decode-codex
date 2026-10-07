@@ -1,0 +1,7 @@
+@layer components {
+  @container (width>=28rem) {
+    [class*="wideVisualization"] ._visualization_1429q_2 {
+      height: 332px;
+    }
+  }
+}

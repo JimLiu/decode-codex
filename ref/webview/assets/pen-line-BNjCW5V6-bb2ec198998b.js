@@ -1,0 +1,20 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+import { n as t, t as n } from "./createLucideIcon-BrIFp4GW-f87c94babba2.js";
+var r;
+function i() {
+  return (i = e(() => {
+    (t(),
+      (r = n(`PenLine`, [
+        [`path`, { d: `M12 20h9`, key: `t2du7b` }],
+        [
+          `path`,
+          {
+            d: `M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z`,
+            key: `1ykcvy`,
+          },
+        ],
+      ])));
+  }))();
+}
+export { r as n, i as t };
+//# sourceMappingURL=pen-line-BNjCW5V6-bb2ec198998b.js.map

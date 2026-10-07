@@ -1,0 +1,26 @@
+@layer components {
+  ._visualization_15fym_1 {
+    container-type: inline-size;
+  }
+  ._widePlot_15fym_5 {
+    display: none;
+  }
+  ._solidMarks_15fym_9 {
+    grid-template-columns: repeat(7, 8px);
+    display: grid;
+  }
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._visualization_15fym_1) {
+      width: 100%;
+    }
+    ._narrowPlot_15fym_19 {
+      display: none;
+    }
+    ._widePlot_15fym_5 {
+      display: block;
+    }
+    ._solidMarks_15fym_9 {
+      grid-template-columns: repeat(14, 8px);
+    }
+  }
+}

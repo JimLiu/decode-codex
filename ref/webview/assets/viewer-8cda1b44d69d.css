@@ -1,0 +1,42 @@
+@layer components {
+  ._wide_iza75_3 {
+    width: 100cqw;
+    margin-inline: calc(50% - 50cqw);
+  }
+  ._cards_iza75_8 {
+    max-width: calc(2 * var(--thread-body-max-width, 48rem));
+  }
+  ._card_iza75_8 {
+    min-width: min(450px, 80cqw, 80vw);
+  }
+  ._single_iza75_18 {
+    grid-template-columns: minmax(12rem, 1fr) minmax(
+        0,
+        var(--thread-body-max-width, 48rem)
+      ) minmax(12rem, 1fr);
+    display: grid;
+  }
+  ._generatingRail_iza75_26 {
+    min-height: 100lvh;
+  }
+  ._mobile_iza75_30 {
+    container: paragen/size;
+  }
+  ._mobileFooter_iza75_34 {
+    gap: calc(var(--spacing) * 3.5);
+    padding-top: calc(var(--spacing) * 3);
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    flex-direction: column;
+  }
+  @container paragen (height>=700px) {
+    ._mobileFooter_iza75_34 {
+      padding-top: calc(var(--spacing) * 5);
+    }
+  }
+  @container paragen (height<700px) {
+    ._mobileFooter_iza75_34 {
+      gap: calc(var(--spacing) * 3);
+      flex-direction: row;
+    }
+  }
+}

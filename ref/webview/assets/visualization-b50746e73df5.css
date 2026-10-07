@@ -1,0 +1,135 @@
+@layer components {
+  ._root_65irc_1 {
+    box-sizing: border-box;
+    grid-template-columns: minmax(300px, 380px) minmax(290px, 350px);
+    justify-content: center;
+    align-items: center;
+    column-gap: 24px;
+    width: 100%;
+    min-width: 0;
+    height: 242px;
+    padding: 0 24px 12px;
+    display: grid;
+  }
+  ._triangle_65irc_14 {
+    width: 100%;
+    max-width: 380px;
+    height: 220px;
+    margin-inline: auto;
+    position: relative;
+  }
+  ._formulaLeft_65irc_22,
+  ._formulaRight_65irc_23,
+  ._formulaBottom_65irc_24 {
+    z-index: 1;
+    white-space: nowrap;
+    position: absolute;
+  }
+  ._formulaLeft_65irc_22 {
+    top: 82px;
+    left: 4px;
+    transform: rotate(-42deg);
+  }
+  ._formulaRight_65irc_23 {
+    top: 82px;
+    right: 6px;
+    transform: rotate(42deg);
+  }
+  ._formulaBottom_65irc_24 {
+    background: var(--learning-block-visualization-surface, var(--bg-primary));
+    padding-inline: 4px;
+    bottom: 30px;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  ._preference_65irc_50 {
+    z-index: 1;
+    max-width: 64%;
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  ._table_65irc_59 {
+    width: 100%;
+    min-width: 0;
+    max-width: 350px;
+    margin-inline: auto;
+  }
+  ._tableHeader_65irc_66,
+  ._tableRow_65irc_67 {
+    grid-template-columns: 42px 54px 30px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 4px;
+    width: 100%;
+    min-width: 0;
+    padding-inline: 6px;
+    display: grid;
+  }
+  ._tableRow_65irc_67 {
+    border-radius: 9px;
+    min-height: 30px;
+    margin-top: 2px;
+    padding-block: 2px;
+  }
+  ._activeRow_65irc_84 {
+    background: var(--learning-block-accent-surface);
+    box-shadow: inset 0 0 0 1px var(--learning-block-accent);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  ._thumbnail_65irc_91 {
+    grid-template-rows: 72px;
+    grid-template-columns: minmax(0, 1fr);
+    width: 80px;
+    height: 80px;
+    padding: 4px;
+  }
+  ._thumbnail_65irc_91 ._triangle_65irc_14 {
+    width: 72px;
+    height: 72px;
+  }
+  @container (width<662px) {
+    ._root_65irc_1 {
+      grid-template-rows: 188px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 8px 0;
+      height: 332px;
+      padding: 0 24px 12px;
+    }
+    ._triangle_65irc_14 {
+      max-width: 330px;
+      height: 188px;
+    }
+    ._formulaLeft_65irc_22 {
+      top: 68px;
+      left: -4px;
+    }
+    ._formulaRight_65irc_23 {
+      top: 68px;
+      right: -2px;
+    }
+    ._formulaBottom_65irc_24 {
+      bottom: 26px;
+    }
+    ._preference_65irc_50 {
+      max-width: 66%;
+      top: 68px;
+    }
+    ._tableHeader_65irc_66,
+    ._tableRow_65irc_67 {
+      grid-template-columns: 40px 52px 28px minmax(0, 1fr);
+      column-gap: 3px;
+      padding-inline: 5px;
+    }
+    ._tableRow_65irc_67 {
+      min-height: 28px;
+    }
+    ._thumbnail_65irc_91 {
+      grid-template-rows: 72px;
+      height: 80px;
+      padding: 4px;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+@layer components {
+  ._diagram_fjefx_1 {
+    height: 184px;
+  }
+  @container (width>=28rem) {
+    ._diagram_fjefx_1 {
+      height: 200px;
+    }
+  }
+}

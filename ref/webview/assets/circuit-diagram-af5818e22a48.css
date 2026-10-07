@@ -1,0 +1,23 @@
+@keyframes learning-block-circuit-conventional-current-forward {
+  to {
+    stroke-dashoffset: -24px;
+  }
+}
+@keyframes learning-block-circuit-conventional-current-reverse {
+  to {
+    stroke-dashoffset: 24px;
+  }
+}
+.learning-block-circuit-conventional-current[data-animated="true"][data-direction="forward"] {
+  animation: learning-block-circuit-conventional-current-forward
+    var(--circuit-current-duration) linear infinite;
+}
+.learning-block-circuit-conventional-current[data-animated="true"][data-direction="reverse"] {
+  animation: learning-block-circuit-conventional-current-reverse
+    var(--circuit-current-duration) linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-block-circuit-conventional-current {
+    animation: none !important;
+  }
+}

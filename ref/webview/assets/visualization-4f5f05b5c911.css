@@ -1,0 +1,8 @@
+@layer components {
+  ._spectrumSurface_4tzct_1 {
+    width: 100%;
+  }
+  [class*="wideVisualization"]:has(._spectrumSurface_4tzct_1) {
+    width: 100%;
+  }
+}

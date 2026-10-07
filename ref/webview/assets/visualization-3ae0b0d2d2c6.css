@@ -1,0 +1,8 @@
+@layer components {
+  ._eqCurvePlot_q3ke3_1 {
+    --text-tertiary: var(--text-secondary);
+  }
+  [class*="wideVisualization"]:has(._eqCurvePlot_q3ke3_1) {
+    width: 100%;
+  }
+}

@@ -1,0 +1,262 @@
+@layer components {
+  ._root_bkhp7_1 {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    max-height: 320px;
+    color: var(--text-primary);
+    padding: 16px 24px;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  ._content_bkhp7_13 {
+    align-items: center;
+    gap: 20px;
+    width: min(100%, 760px);
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+  }
+  ._scorePanel_bkhp7_22 {
+    flex: auto;
+    min-width: 0;
+  }
+  ._thresholdTitle_bkhp7_27 {
+    color: var(--text-primary);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  ._predictionRegions_bkhp7_34 {
+    height: 34px;
+    color: var(--text-secondary);
+    margin: 7px 15px 0 119px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  ._predictionLabels_bkhp7_42 {
+    text-align: center;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    line-height: 1.05;
+    display: grid;
+  }
+  ._predictionLabels_bkhp7_42 span {
+    min-width: 0;
+  }
+  ._predictionScale_bkhp7_54 {
+    background: var(--bg-secondary);
+    border-radius: 999px;
+    height: 8px;
+    margin-top: 5px;
+    position: relative;
+    overflow: hidden;
+  }
+  ._predictionRegion_bkhp7_34 {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+  ._predictionRegion_bkhp7_34[data-predicted="negative"] {
+    background: var(--bg-secondary);
+  }
+  ._predictionRegion_bkhp7_34[data-predicted="positive"] {
+    background: color-mix(in srgb, var(--text-secondary) 22%, transparent);
+  }
+  ._predictionBoundary_bkhp7_77 {
+    z-index: 2;
+    background: var(--learning-block-color-primary);
+    width: 2px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    transform: translate(-1px);
+  }
+  ._laneRow_bkhp7_87 {
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    display: grid;
+  }
+  ._laneLabel_bkhp7_95 {
+    color: var(--text-secondary);
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  ._lane_bkhp7_87 {
+    border-bottom: 1px solid var(--border-default);
+    height: 38px;
+    margin: 0 15px;
+    position: relative;
+  }
+  ._thresholdLine_bkhp7_109 {
+    z-index: 3;
+    background: var(--learning-block-color-primary);
+    border-radius: 999px;
+    width: 4px;
+    position: absolute;
+    top: -3px;
+    bottom: -4px;
+    transform: translate(-2px);
+  }
+  ._caseMarker_bkhp7_120 {
+    z-index: 2;
+    border: 2px solid #0000;
+    border-radius: 999px;
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    top: 7px;
+    transform: translate(-50%);
+  }
+  ._caseMarker_bkhp7_120[data-actual="positive"] {
+    border-color: var(--learning-block-color-secondary);
+    background: var(--learning-block-color-secondary);
+  }
+  ._caseMarker_bkhp7_120[data-actual="negative"] {
+    border-color: var(--learning-block-color-third);
+    background: var(--learning-block-color-third);
+  }
+  ._caseMarker_bkhp7_120[data-predicted="negative"] {
+    background: var(--bg-primary);
+  }
+  ._scoreAxis_bkhp7_145 {
+    color: var(--text-secondary);
+    justify-content: space-between;
+    margin: 7px 15px 0 119px;
+    font-size: 12px;
+    display: flex;
+  }
+  ._summaryTable_bkhp7_153 {
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    flex: none;
+    width: 164px;
+    font-size: 12px;
+  }
+  ._summaryTable_bkhp7_153 th,
+  ._summaryTable_bkhp7_153 td {
+    border: 1px solid var(--border-default);
+    background: var(--bg-primary);
+    padding: 6px 8px;
+  }
+  ._summaryTable_bkhp7_153 th {
+    text-align: left;
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+    font-weight: 600;
+  }
+  ._summaryTable_bkhp7_153 th span {
+    display: block;
+  }
+  ._summaryTable_bkhp7_153 th span:last-child {
+    color: var(--text-secondary);
+    margin-top: 1px;
+    font-weight: 400;
+  }
+  ._summaryTable_bkhp7_153 td {
+    text-align: center;
+    border-radius: 0 8px 8px 0;
+    width: 38px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  ._thumbnailRoot_bkhp7_193 {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  ._thumbnailRoot_bkhp7_193:before,
+  ._thumbnailRoot_bkhp7_193:after {
+    background: var(--border-default);
+    content: "";
+    height: 1px;
+    position: absolute;
+    left: 8px;
+    right: 8px;
+  }
+  ._thumbnailRoot_bkhp7_193:before {
+    top: 35%;
+  }
+  ._thumbnailRoot_bkhp7_193:after {
+    top: 79%;
+  }
+  ._thumbnailThreshold_bkhp7_220 {
+    z-index: 3;
+    background: var(--learning-block-color-primary);
+    border-radius: 999px;
+    width: 3px;
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    transform: translate(-1.5px);
+  }
+  ._thumbnailCase_bkhp7_231 {
+    z-index: 2;
+    border: 1px solid #0000;
+    border-radius: 50%;
+    width: 7px;
+    height: 7px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+  ._thumbnailCase_bkhp7_231[data-actual="positive"] {
+    border-color: var(--learning-block-color-secondary);
+    background: var(--learning-block-color-secondary);
+  }
+  ._thumbnailCase_bkhp7_231[data-actual="negative"] {
+    border-color: var(--learning-block-color-third);
+    background: var(--learning-block-color-third);
+  }
+  @container (width<=520px) {
+    ._root_bkhp7_1 {
+      padding: 8px 16px;
+    }
+    ._content_bkhp7_13 {
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    ._scorePanel_bkhp7_22 {
+      flex: none;
+      width: 100%;
+    }
+    ._predictionRegions_bkhp7_34 {
+      height: 28px;
+      margin-left: 104px;
+      margin-right: 10px;
+    }
+    ._laneRow_bkhp7_87 {
+      margin-top: 6px;
+    }
+    ._lane_bkhp7_87 {
+      height: 32px;
+    }
+    ._caseMarker_bkhp7_120 {
+      top: 4px;
+    }
+    ._scoreAxis_bkhp7_145 {
+      margin-top: 4px;
+    }
+    ._summaryTable_bkhp7_153 {
+      border-spacing: 0 3px;
+      width: min(100%, 300px);
+    }
+    ._summaryTable_bkhp7_153 th,
+    ._summaryTable_bkhp7_153 td {
+      padding: 2px 8px;
+    }
+    ._summaryTable_bkhp7_153 th span {
+      display: inline;
+    }
+    ._summaryTable_bkhp7_153 th span:last-child {
+      margin-left: 6px;
+    }
+  }
+}

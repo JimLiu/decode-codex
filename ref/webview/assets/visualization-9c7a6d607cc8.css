@@ -1,0 +1,29 @@
+@layer components {
+  ._visualization_bb32o_1 {
+    max-width: 38rem;
+  }
+  ._wideDiagram_bb32o_5 {
+    width: 100%;
+    display: block;
+  }
+  ._compactDiagram_bb32o_10 {
+    width: 100%;
+    display: none;
+  }
+  @container (width<=27.999rem) {
+    ._wideDiagram_bb32o_5 {
+      display: none;
+    }
+    ._compactDiagram_bb32o_10 {
+      display: block;
+    }
+    ._compactScene_bb32o_24 ._cellMark_bb32o_24 {
+      transform-box: fill-box;
+      transform-origin: 50%;
+      scale: 1.4 1.08;
+    }
+    ._compactScene_bb32o_24 ._compactHidden_bb32o_30 {
+      display: none;
+    }
+  }
+}

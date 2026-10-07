@@ -1,0 +1,63 @@
+@layer components {
+  ._bubble_11evq_1 {
+    --user-chat-width: 70%;
+    --radius-2xl: calc(var(--spacing) * 5.5);
+    --thread-content-margin: calc(var(--spacing) * 4);
+  }
+  ._leadingBubble_11evq_7 {
+    --user-chat-width: 100%;
+  }
+  ._compactMessageReaction_11evq_11 {
+    --color-background-user-message: var(
+      --color-background-user-message-compact
+    );
+  }
+  ._compactMessageBubble_11evq_15 {
+    --color-background-user-message: var(
+      --compact-user-message-bubble-background,
+      var(--color-background-user-message-compact)
+    );
+    --color-text-user-message: var(
+      --compact-user-message-bubble-foreground,
+      var(--color-text)
+    );
+    --user-chat-width: min(456px, 100%);
+    --radius-2xl: calc(var(--spacing) * 4);
+    --thread-content-margin: calc(var(--spacing) * 3);
+    corner-shape: superellipse(1);
+    width: fit-content;
+  }
+  ._compactMessageContainer_11evq_31 {
+    max-width: 456px;
+  }
+  ._compactMessageReaction_11evq_11 {
+    background-color: var(--color-background-user-message);
+  }
+  ._otherUserMessage_11evq_39 {
+    --color-background-user-message: var(--color-background-other-user-message);
+    --color-text-user-message: var(--color-text);
+  }
+  ._accentedBubble_11evq_44 {
+    --color-background-user-message: color-mix(
+      in srgb,
+      var(--user-message-accent-color) 10%,
+      transparent
+    );
+    --color-text-user-message: var(--color-text);
+  }
+  ._compactMessageBubble_11evq_15 [data-markdown-text-tone="user-message"] {
+    --markdown-line-height: calc(var(--markdown-font-size) + 4px);
+    letter-spacing: -0.01em;
+  }
+  ._temporaryBubble_11evq_58 {
+    border-radius: var(--radius-2xl);
+    corner-shape: round;
+  }
+  ._temporaryOutline_11evq_64 {
+    container-type: size;
+  }
+  ._temporaryOutline_11evq_64 rect {
+    rx: calc(min(var(--radius-2xl), 50cqmin) - 0.5px);
+    ry: calc(min(var(--radius-2xl), 50cqmin) - 0.5px);
+  }
+}

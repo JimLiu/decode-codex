@@ -1,0 +1,7 @@
+@layer components {
+  @container (width>=28rem) {
+    ._diagram_1awqz_2 {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+  }
+}

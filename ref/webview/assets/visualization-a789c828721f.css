@@ -1,0 +1,7 @@
+@layer components {
+  @container (width<=27.999rem) {
+    ._wideOnlyTickLabel_qndg0_2 {
+      display: none;
+    }
+  }
+}

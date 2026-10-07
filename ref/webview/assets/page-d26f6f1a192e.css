@@ -1,0 +1,25 @@
+@layer components {
+  ._input_fxnyv_2 {
+    font-feature-settings: "lnum" 1;
+    letter-spacing: calc(12px - 1ch);
+    word-spacing: -8px;
+  }
+  ._dot0_fxnyv_7 {
+    background-color: #fb6a22;
+  }
+  ._dot1_fxnyv_10 {
+    background-color: #04b84c;
+  }
+  ._dot2_fxnyv_13 {
+    background-color: #ceb0fb;
+  }
+  ._dot3_fxnyv_16 {
+    background-color: #ffd240;
+  }
+  ._dot4_fxnyv_19 {
+    background-color: #ffbada;
+  }
+  ._dot5_fxnyv_22 {
+    background-color: #0285ff;
+  }
+}

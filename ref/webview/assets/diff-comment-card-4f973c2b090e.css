@@ -1,0 +1,6 @@
+@layer components {
+  ._footer_szv62_1:has([data-composer-surface-variant="inline"]) {
+    border-block-start: 1px solid var(--color-border);
+    margin-block-start: calc(var(--spacing) * 2);
+  }
+}

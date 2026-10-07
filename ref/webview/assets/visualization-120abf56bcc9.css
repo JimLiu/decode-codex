@@ -1,0 +1,47 @@
+@layer components {
+  ._visualizationHeader_26suq_1 {
+    padding-inline: 1.5rem 3.25rem;
+  }
+  ._sun_26suq_5 {
+    pointer-events: none;
+    width: 44px;
+    height: 44px;
+    position: absolute;
+    top: 2px;
+    right: 4px;
+  }
+  ._source_26suq_14 {
+    pointer-events: none;
+    width: 42px;
+    height: 52px;
+    position: absolute;
+    top: 62.75%;
+    left: calc(12.3438% - 21px);
+  }
+  ._surfaceLabel_26suq_23 {
+    background: color-mix(
+      in srgb,
+      var(--learning-block-visualization-surface, var(--bg-primary)) 92%,
+      transparent
+    );
+    color: var(--text-primary);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+  @container (width>=28rem) {
+    ._visualizationHeader_26suq_1 {
+      padding-inline: 2rem 4rem;
+    }
+  }
+  @media (width<=480px) {
+    ._sun_26suq_5 {
+      width: 38px;
+      height: 38px;
+    }
+    ._source_26suq_14 {
+      width: 34px;
+      height: 42px;
+      left: calc(12.3438% - 17px);
+    }
+  }
+}

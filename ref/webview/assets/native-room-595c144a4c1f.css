@@ -1,0 +1,73 @@
+@layer components {
+  ._receipt_1cpol_1 {
+    opacity: 0;
+    visibility: hidden;
+    grid-template-rows: 0fr;
+  }
+  ._receipt_1cpol_1 ._content_1cpol_6 {
+    scale: 0;
+  }
+  ._receipt_1cpol_1[aria-hidden="false"] {
+    opacity: 1;
+    visibility: visible;
+    grid-template-rows: 1fr;
+  }
+  ._receipt_1cpol_1[aria-hidden="false"] ._content_1cpol_6 {
+    scale: 1;
+  }
+  .message-row[data-message-send-animating] ._receipt_1cpol_1 {
+    opacity: 0;
+    visibility: hidden;
+    grid-template-rows: 0fr;
+  }
+  .message-row:has(~ .message-row:not(.self))
+    ._receipt_1cpol_1[data-read="false"] {
+    opacity: 0;
+    visibility: hidden;
+    grid-template-rows: 0fr;
+  }
+  .message-row:has(~ .message-row:not(.self))
+    ._receipt_1cpol_1[data-read="false"]
+    ._content_1cpol_6 {
+    scale: 0;
+  }
+  .message-row:has(
+      ~ .message-row:not([data-message-send-animating])
+        ._receipt_1cpol_1[aria-hidden="false"]
+    )
+    ._receipt_1cpol_1[data-read="false"] {
+    opacity: 0;
+    visibility: hidden;
+    grid-template-rows: 0fr;
+  }
+  .message-row:has(
+      ~ .message-row:not([data-message-send-animating])
+        ._receipt_1cpol_1[aria-hidden="false"]
+    )
+    ._receipt_1cpol_1[data-read="false"]
+    ._content_1cpol_6 {
+    scale: 0;
+  }
+  .message-row:has(
+      ~ .message-row:not([data-message-send-animating])
+        ._receipt_1cpol_1[aria-hidden="false"][data-read="true"]
+    )
+    ._receipt_1cpol_1 {
+    opacity: 0;
+    visibility: hidden;
+    grid-template-rows: 0fr;
+  }
+  .message-row:has(
+      ~ .message-row:not([data-message-send-animating])
+        ._receipt_1cpol_1[aria-hidden="false"][data-read="true"]
+    )
+    ._receipt_1cpol_1
+    ._content_1cpol_6 {
+    scale: 0;
+  }
+  .message-row[data-message-send-animating]
+    ._receipt_1cpol_1
+    ._content_1cpol_6 {
+    scale: 0;
+  }
+}

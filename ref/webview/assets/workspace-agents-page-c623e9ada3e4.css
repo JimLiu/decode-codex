@@ -1,0 +1,19 @@
+@layer components {
+  @media not all and (width>=48rem) {
+    [data-app-shell-inline-page-header]:not([data-new-slate-layout])
+      ._legacyMobileTitle_ioade_2:where(
+        [data-codex-window-type="browser"]
+          :is(
+            [data-app-shell-inline-page-header]:not([data-new-slate-layout])
+              ._legacyMobileTitle_ioade_2
+          )
+      ) {
+      margin-inline-start: max(
+        0px,
+        var(--app-shell-titlebar-left-inset, 0px) + var(--spacing) * 2 -
+          var(--padding-panel)
+      );
+      display: inline-block;
+    }
+  }
+}

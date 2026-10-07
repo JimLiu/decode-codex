@@ -1,0 +1,117 @@
+@layer components {
+  ._caret_1lti0_2 {
+    border-radius: 0.25rem;
+  }
+  [role="tooltip"][data-side="top"][data-align="start"] ._caret_1lti0_2 {
+    transform-origin: 0 100%;
+    border-end-start-radius: 0;
+  }
+  [role="tooltip"][data-side="top"][data-align="start"]
+    ._caret_1lti0_2:is(
+      :lang(ae),
+      :lang(ar),
+      :lang(arc),
+      :lang(bcc),
+      :lang(bqi),
+      :lang(ckb),
+      :lang(dv),
+      :lang(fa),
+      :lang(glk),
+      :lang(he),
+      :lang(ku),
+      :lang(mzn),
+      :lang(nqo),
+      :lang(pnb),
+      :lang(ps),
+      :lang(sd),
+      :lang(ug),
+      :lang(ur),
+      :lang(yi)
+    ) {
+    transform-origin: 100% 100%;
+  }
+  [role="tooltip"][data-side="top"][data-align="end"] ._caret_1lti0_2 {
+    transform-origin: 100% 100%;
+    border-end-end-radius: 0;
+  }
+  [role="tooltip"][data-side="top"][data-align="end"]
+    ._caret_1lti0_2:is(
+      :lang(ae),
+      :lang(ar),
+      :lang(arc),
+      :lang(bcc),
+      :lang(bqi),
+      :lang(ckb),
+      :lang(dv),
+      :lang(fa),
+      :lang(glk),
+      :lang(he),
+      :lang(ku),
+      :lang(mzn),
+      :lang(nqo),
+      :lang(pnb),
+      :lang(ps),
+      :lang(sd),
+      :lang(ug),
+      :lang(ur),
+      :lang(yi)
+    ) {
+    transform-origin: 0 100%;
+  }
+  [role="tooltip"][data-side="bottom"][data-align="start"] ._caret_1lti0_2 {
+    transform-origin: 0 0;
+    border-start-start-radius: 0;
+  }
+  [role="tooltip"][data-side="bottom"][data-align="start"]
+    ._caret_1lti0_2:is(
+      :lang(ae),
+      :lang(ar),
+      :lang(arc),
+      :lang(bcc),
+      :lang(bqi),
+      :lang(ckb),
+      :lang(dv),
+      :lang(fa),
+      :lang(glk),
+      :lang(he),
+      :lang(ku),
+      :lang(mzn),
+      :lang(nqo),
+      :lang(pnb),
+      :lang(ps),
+      :lang(sd),
+      :lang(ug),
+      :lang(ur),
+      :lang(yi)
+    ) {
+    transform-origin: 100% 0;
+  }
+  [role="tooltip"][data-side="bottom"][data-align="end"] ._caret_1lti0_2 {
+    transform-origin: 100% 0;
+    border-start-end-radius: 0;
+  }
+  [role="tooltip"][data-side="bottom"][data-align="end"]
+    ._caret_1lti0_2:is(
+      :lang(ae),
+      :lang(ar),
+      :lang(arc),
+      :lang(bcc),
+      :lang(bqi),
+      :lang(ckb),
+      :lang(dv),
+      :lang(fa),
+      :lang(glk),
+      :lang(he),
+      :lang(ku),
+      :lang(mzn),
+      :lang(nqo),
+      :lang(pnb),
+      :lang(ps),
+      :lang(sd),
+      :lang(ug),
+      :lang(ur),
+      :lang(yi)
+    ) {
+    transform-origin: 0 0;
+  }
+}

@@ -1,0 +1,10 @@
+@layer components {
+  ._arrayCell_17834_1 {
+    min-width: 0;
+  }
+  @container (width>=28rem) {
+    ._arrayCell_17834_1 {
+      height: 4.5rem;
+    }
+  }
+}

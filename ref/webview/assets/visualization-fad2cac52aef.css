@@ -1,0 +1,343 @@
+@layer components {
+  ._visualization_l86lt_1 {
+    color: var(--text-primary);
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-height: 252px;
+    padding: 0 24px 24px;
+    display: flex;
+  }
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._visualization_l86lt_1)
+      [data-learning-block-time-loop-content] {
+      width: min(100%, 42rem);
+      margin-inline: auto;
+    }
+  }
+  ._modeHeading_l86lt_19 {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 20px;
+    display: flex;
+  }
+  ._transformation_l86lt_27 {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+  }
+  ._nucleusColumn_l86lt_37 {
+    text-align: center;
+    flex-direction: column;
+    flex: 0 152px;
+    align-items: center;
+    gap: 5px;
+    min-width: 90px;
+    display: flex;
+  }
+  ._nucleus_l86lt_37 {
+    width: 136px;
+    height: 136px;
+    position: relative;
+  }
+  ._nucleon_l86lt_53 {
+    border: 1.5px solid
+      var(--learning-block-visualization-surface, var(--bg-primary));
+    border-radius: 999px;
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+  ._proton_l86lt_63,
+  ._protonKey_l86lt_64 {
+    background: var(--learning-block-color-primary);
+  }
+  ._neutron_l86lt_68,
+  ._neutronKey_l86lt_69 {
+    background: var(--learning-block-color-secondary);
+  }
+  ._highlighted_l86lt_73 {
+    box-shadow: 0 0 0 2px var(--learning-block-accent);
+  }
+  ._excitedRing_l86lt_77 {
+    border: 2px dashed var(--learning-block-accent);
+    border-radius: 999px;
+    position: absolute;
+    inset: 1px;
+  }
+  ._arrowColumn_l86lt_84 {
+    flex: 168px;
+    justify-content: center;
+    align-items: center;
+    min-width: 48px;
+    display: flex;
+  }
+  ._arrow_l86lt_84 {
+    width: 100%;
+    max-width: 180px;
+    height: 24px;
+    overflow: visible;
+  }
+  ._emissionColumn_l86lt_99 {
+    text-align: center;
+    flex-direction: column;
+    flex: 0 150px;
+    align-items: center;
+    gap: 3px;
+    min-width: 88px;
+    display: flex;
+  }
+  ._emissionVisual_l86lt_109 {
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    height: 68px;
+    display: flex;
+  }
+  ._particleArrow_l86lt_118 {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 24px;
+    overflow: visible;
+  }
+  ._alphaCluster_l86lt_125 {
+    grid-template-rows: repeat(2, 20px);
+    grid-template-columns: repeat(2, 20px);
+    gap: 1px;
+    display: grid;
+  }
+  ._alphaNucleon_l86lt_132 {
+    border: 1.5px solid
+      var(--learning-block-visualization-surface, var(--bg-primary));
+    border-radius: 999px;
+    display: block;
+  }
+  ._betaParticle_l86lt_139 {
+    background: var(--learning-block-accent);
+    color: var(--text-inverted-static);
+    border-radius: 999px;
+    flex: 0 0 28px;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+  }
+  ._neutrino_l86lt_151 {
+    color: var(--learning-block-accent);
+    display: inline-flex;
+  }
+  ._wave_l86lt_156 {
+    flex: 0 92px;
+    width: 92px;
+    height: 24px;
+    overflow: visible;
+  }
+  ._legend_l86lt_163 {
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    min-height: 20px;
+    padding-inline-end: 36px;
+    display: flex;
+  }
+  ._legendItem_l86lt_172 {
+    color: var(--text-secondary);
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    display: inline-flex;
+  }
+  ._protonKey_l86lt_64,
+  ._neutronKey_l86lt_69 {
+    border-radius: 999px;
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+  }
+  ._thumbnail_l86lt_188 {
+    gap: 0;
+    min-height: 0;
+    padding: 2px;
+  }
+  ._thumbnail_l86lt_188 ._transformation_l86lt_27 {
+    grid-template-rows: 30px 20px;
+    grid-template-columns: 28px 14px 28px;
+    justify-content: center;
+    gap: 0;
+    display: grid;
+  }
+  ._thumbnail_l86lt_188 ._nucleusColumn_l86lt_37 {
+    flex: none;
+    gap: 0;
+    min-width: 28px;
+  }
+  ._thumbnail_l86lt_188 ._parentNucleus_l86lt_208 {
+    grid-area: 1/1;
+  }
+  ._thumbnail_l86lt_188 ._daughterNucleus_l86lt_213 {
+    grid-area: 1/3;
+  }
+  ._thumbnail_l86lt_188 ._nucleusColumn_l86lt_37 > :not(._nucleus_l86lt_37) {
+    display: none;
+  }
+  ._thumbnail_l86lt_188 ._nucleus_l86lt_37 {
+    width: 30px;
+    height: 30px;
+  }
+  ._thumbnail_l86lt_188 ._nucleon_l86lt_53 {
+    border-width: 0.5px;
+    width: 6px;
+    height: 6px;
+  }
+  ._thumbnail_l86lt_188 ._highlighted_l86lt_73 {
+    box-shadow: 0 0 0 1px var(--learning-block-accent);
+  }
+  ._thumbnail_l86lt_188 ._emissionColumn_l86lt_99 {
+    flex: none;
+    grid-row: 2;
+    gap: 0;
+    min-width: 28px;
+  }
+  ._thumbnail_l86lt_188 ._emissionColumn_l86lt_99:first-child {
+    grid-column: 1;
+  }
+  ._thumbnail_l86lt_188 ._emissionColumn_l86lt_99:last-child {
+    grid-column: 3;
+  }
+  ._thumbnail_l86lt_188
+    ._emissionColumn_l86lt_99
+    > :not(._emissionVisual_l86lt_109) {
+    display: none;
+  }
+  ._thumbnail_l86lt_188 ._emissionVisual_l86lt_109 {
+    gap: 0;
+    height: 24px;
+  }
+  ._thumbnail_l86lt_188 ._particleArrow_l86lt_118 {
+    display: none;
+  }
+  ._thumbnail_l86lt_188 ._alphaCluster_l86lt_125 {
+    grid-template-rows: repeat(2, 8px);
+    grid-template-columns: repeat(2, 8px);
+  }
+  ._thumbnail_l86lt_188 ._betaParticle_l86lt_139 {
+    flex-basis: 13px;
+    width: 13px;
+    height: 13px;
+  }
+  ._thumbnail_l86lt_188 ._wave_l86lt_156 {
+    width: 18px;
+  }
+  ._thumbnail_l86lt_188 ._arrowColumn_l86lt_84 {
+    flex: none;
+    grid-area: 1/2;
+    min-width: 14px;
+  }
+  ._thumbnail_l86lt_188 ._arrow_l86lt_84 {
+    height: 12px;
+  }
+  @media (width<=520px) {
+    ._visualization_l86lt_1 {
+      gap: 6px;
+      min-height: 234px;
+      padding: 0 24px 24px;
+    }
+    ._transformation_l86lt_27 {
+      flex: auto;
+      grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+      gap: 4px 6px;
+      display: grid;
+    }
+    ._modeHeading_l86lt_19 {
+      min-height: 40px;
+    }
+    ._nucleusColumn_l86lt_37 {
+      flex: none;
+      gap: 3px;
+      min-width: 0;
+    }
+    ._nucleus_l86lt_37 {
+      width: 92px;
+      height: 92px;
+    }
+    ._nucleon_l86lt_53 {
+      width: 18px;
+      height: 18px;
+    }
+    ._arrowColumn_l86lt_84 {
+      flex: none;
+      grid-area: 1/2;
+      min-width: 0;
+    }
+    ._emissionColumn_l86lt_99 {
+      flex: none;
+      grid-area: 2/1 / auto/-1;
+      grid-template-rows: auto auto;
+      grid-template-columns: auto auto;
+      justify-content: center;
+      gap: 0 8px;
+      min-width: 0;
+      display: grid;
+    }
+    ._emissionVisual_l86lt_109 {
+      grid-row: 1/-1;
+      gap: 1px;
+      width: auto;
+      height: 44px;
+    }
+    ._particleArrow_l86lt_118 {
+      flex-basis: 19px;
+      width: 19px;
+    }
+    ._alphaCluster_l86lt_125 {
+      grid-template-rows: repeat(2, 17px);
+      grid-template-columns: repeat(2, 17px);
+    }
+    ._wave_l86lt_156 {
+      width: 64px;
+    }
+    ._legend_l86lt_163 {
+      gap: 18px;
+    }
+    ._parentNucleus_l86lt_208 {
+      grid-area: 1/1;
+    }
+    ._daughterNucleus_l86lt_213 {
+      grid-area: 1/3;
+    }
+    ._withIncoming_l86lt_381 ._emissionColumn_l86lt_99:first-child {
+      grid-column: 1/2;
+    }
+    ._withIncoming_l86lt_381 ._emissionColumn_l86lt_99:last-child {
+      grid-column: 3/4;
+    }
+    ._thumbnail_l86lt_188 {
+      min-height: 0;
+      padding: 2px;
+    }
+    ._thumbnail_l86lt_188 ._transformation_l86lt_27 {
+      gap: 0;
+      display: grid;
+    }
+    ._thumbnail_l86lt_188 ._nucleus_l86lt_37 {
+      width: 30px;
+      height: 30px;
+    }
+    ._thumbnail_l86lt_188 ._nucleon_l86lt_53 {
+      width: 6px;
+      height: 6px;
+    }
+    ._thumbnail_l86lt_188 ._alphaCluster_l86lt_125 {
+      grid-template-rows: repeat(2, 8px);
+      grid-template-columns: repeat(2, 8px);
+    }
+  }
+}

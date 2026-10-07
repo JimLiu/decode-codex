@@ -1,0 +1,31 @@
+@layer components {
+  ._Grid_1bzfs_3 {
+    max-width: 976px;
+  }
+  ._Card_1bzfs_7 {
+    aspect-ratio: 235/138;
+  }
+  ._EditorContents_1bzfs_11 {
+    max-width: 766px;
+  }
+  ._EditorFields_1bzfs_15 {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    height: calc(2 * min(218px, 24dvh) + 1rem);
+  }
+  ._EditorCard_1bzfs_21 {
+    max-width: 371px;
+  }
+  @media (width>=640px) {
+    ._EditorFields_1bzfs_15 {
+      height: 460px;
+    }
+  }
+  @container flashcard-editor (width>=766px) {
+    ._EditorFields_1bzfs_15 {
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      height: 218px;
+    }
+  }
+}

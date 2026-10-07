@@ -1,0 +1,12 @@
+@layer components {
+  @container (width>=28rem) {
+    ._standardVisualization_hvpyk_2 {
+      height: 220px;
+    }
+    ._standardLayout_hvpyk_6 {
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.55fr) minmax(210px, 1fr);
+      gap: 1.5rem;
+    }
+  }
+}

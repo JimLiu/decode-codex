@@ -1,0 +1,21 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+import { n as t, t as n } from "./createLucideIcon-BrIFp4GW-f87c94babba2.js";
+var r;
+function i() {
+  return (i = e(() => {
+    (t(),
+      (r = n(`BookDown`, [
+        [`path`, { d: `M12 13V7`, key: `h0r20n` }],
+        [
+          `path`,
+          {
+            d: `M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20`,
+            key: `k3hazp`,
+          },
+        ],
+        [`path`, { d: `m9 10 3 3 3-3`, key: `zt5b4y` }],
+      ])));
+  }))();
+}
+export { r as n, i as t };
+//# sourceMappingURL=book-down-B-pV9uH4-c2f228749bb9.js.map

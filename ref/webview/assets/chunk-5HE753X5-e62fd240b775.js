@@ -1,0 +1,61 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+import {
+  C as t,
+  S as n,
+  T as r,
+  m as i,
+  n as a,
+  o,
+  t as s,
+  u as c,
+  w as l,
+  x as u,
+} from "./chunk-KEIR6QF5-95b0e7b7ebae.js";
+function d(e = o) {
+  let a = r(t(e), c),
+    s = r(n({ shared: a }), i, m);
+  return (a.ServiceRegistry.register(s), { shared: a, RailroadAbnf: s });
+}
+var f, p, m;
+function h() {
+  return (h = e(() => {
+    (l(),
+      (f = class extends s {
+        static {
+          u(this, `RailroadAbnfTokenBuilder`);
+        }
+        constructor() {
+          super([`railroad-abnf-beta`]);
+        }
+      }),
+      (p = class extends a {
+        static {
+          u(this, `RailroadAbnfValueConverter`);
+        }
+        runConverter(e, t, n) {
+          let r = super.runConverter(e, t, n);
+          if (e.name === `TITLE` && typeof r == `string`) {
+            let e = r.trim();
+            if (
+              (e.startsWith(`"`) && e.endsWith(`"`)) ||
+              (e.startsWith(`'`) && e.endsWith(`'`))
+            )
+              return e.slice(1, -1);
+          }
+          return r;
+        }
+        runCustomConverter(e, t, n) {
+          if (e.name === `ABNF_STRING`) return t.slice(1, -1);
+        }
+      }),
+      (m = {
+        parser: {
+          TokenBuilder: u(() => new f(), `TokenBuilder`),
+          ValueConverter: u(() => new p(), `ValueConverter`),
+        },
+      }),
+      u(d, `createRailroadAbnfServices`));
+  }))();
+}
+export { d as n, h as r, m as t };
+//# sourceMappingURL=chunk-5HE753X5-e62fd240b775.js.map

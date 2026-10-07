@@ -1,0 +1,14 @@
+@layer components {
+  ._diagram_fa9u5_1 {
+    aspect-ratio: 5/3;
+  }
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._scene_fa9u5_6)
+      [data-learning-block-time-loop-content] {
+      width: 100%;
+    }
+    ._diagram_fa9u5_1 {
+      aspect-ratio: 5/3;
+    }
+  }
+}

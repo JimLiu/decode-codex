@@ -1,0 +1,63 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+.chatgpt-mapbox .mapboxgl-ctrl-logo {
+  display: none !important;
+}
+.chatgpt-mapbox .mapboxgl-ctrl-group {
+  outline: 1px solid var(--color-border);
+  overflow: hidden;
+  border-radius: var(--radius-full) !important;
+  background-clip: padding-box !important;
+  background-color: var(--color-surface) !important;
+  box-shadow: none !important;
+  color: var(--color-text) !important;
+  border: 0 !important;
+}
+.chatgpt-mapbox .mapboxgl-ctrl-group button {
+  width: calc(var(--spacing) * 9) !important;
+  height: calc(var(--spacing) * 9) !important;
+  color: var(--color-text) !important;
+  background: 0 0 !important;
+}
+.chatgpt-mapbox .mapboxgl-ctrl-group button:first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+.chatgpt-mapbox .mapboxgl-ctrl-group button:last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+.chatgpt-mapbox .mapboxgl-ctrl-group button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-ring) !important;
+}
+.chatgpt-mapbox
+  .mapboxgl-ctrl-group
+  button:not(:disabled):not([aria-disabled="true"]):hover {
+  background-color: var(--color-background-primary-ghost-hover) !important;
+}
+.chatgpt-mapbox .mapboxgl-ctrl-group button + button {
+  border-top-color: var(--color-border) !important;
+}
+.chatgpt-mapbox button.mapboxgl-ctrl-zoom-in .mapboxgl-ctrl-icon,
+.chatgpt-mapbox button.mapboxgl-ctrl-zoom-out .mapboxgl-ctrl-icon {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  color: var(--color-text) !important;
+  filter: none !important;
+  background-image: none !important;
+}
+.chatgpt-mapbox
+  button.mapboxgl-ctrl-compass
+  .mapboxgl-ctrl-icon:where([data-theme="dark"]) {
+  filter: invert() !important;
+}
+@container style(--theme-variant:dark) {
+  .chatgpt-mapbox
+    button.mapboxgl-ctrl-compass
+    .mapboxgl-ctrl-icon:where(:not([data-theme])) {
+    filter: invert() !important;
+  }
+}
+.chatgpt-mapbox-inline .mapboxgl-canvas {
+  cursor: zoom-in;
+}

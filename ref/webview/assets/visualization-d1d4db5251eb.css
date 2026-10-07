@@ -1,0 +1,60 @@
+@layer components {
+  ._visualGrid_1p9s2_1 {
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    display: grid;
+  }
+  ._wellGrid_1p9s2_8 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 8px;
+    width: 100%;
+    display: grid;
+  }
+  ._reactionWell_1p9s2_16 {
+    max-width: 88px;
+  }
+  ._cellPoint_1p9s2_20 {
+    width: 8px;
+    height: 8px;
+  }
+  ._reactionMark_1p9s2_25 {
+    width: 11px;
+    height: 11px;
+  }
+  ._tableHeader_1p9s2_30,
+  ._tableRow_1p9s2_34 {
+    height: 18px;
+  }
+  @media (width>=640px) {
+    ._visualGrid_1p9s2_1 {
+      grid-template-columns: minmax(0, 1.3fr) minmax(240px, 1fr);
+      gap: 28px;
+    }
+    ._wellGrid_1p9s2_8 {
+      gap: 12px;
+    }
+    ._chart_1p9s2_48 {
+      justify-self: start;
+      width: calc(100% - 16px);
+    }
+    ._reactionWell_1p9s2_16 {
+      max-width: 124px;
+    }
+    ._cellPoint_1p9s2_20 {
+      width: 10px;
+      height: 10px;
+    }
+    ._reactionMark_1p9s2_25 {
+      width: 12px;
+      height: 12px;
+    }
+    ._tableHeader_1p9s2_30 {
+      height: 24px;
+    }
+    ._tableRow_1p9s2_34 {
+      height: 20px;
+    }
+  }
+}

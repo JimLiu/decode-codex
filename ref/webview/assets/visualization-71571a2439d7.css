@@ -1,0 +1,10 @@
+@layer components {
+  ._visualization_6t1b4_1 {
+    height: 218px;
+  }
+  @container (width>=28rem) {
+    ._visualization_6t1b4_1 {
+      height: 300px;
+    }
+  }
+}

@@ -1,0 +1,7 @@
+@container (width>=28rem) {
+  [data-testid="math-block-layout-content"]
+    [data-landslide-risk-visualization]
+    [data-landslide-risk-scene] {
+    height: 13.5rem;
+  }
+}

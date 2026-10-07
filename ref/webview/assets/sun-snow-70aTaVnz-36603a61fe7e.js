@@ -1,0 +1,23 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+import { n as t, t as n } from "./createLucideIcon-BrIFp4GW-f87c94babba2.js";
+var r;
+function i() {
+  return (i = e(() => {
+    (t(),
+      (r = n(`SunSnow`, [
+        [`path`, { d: `M10 9a3 3 0 1 0 0 6`, key: `6zmtdl` }],
+        [`path`, { d: `M2 12h1`, key: `1uaihz` }],
+        [`path`, { d: `M14 21V3`, key: `1llu3z` }],
+        [`path`, { d: `M10 4V3`, key: `pkzwkn` }],
+        [`path`, { d: `M10 21v-1`, key: `1u8rkd` }],
+        [`path`, { d: `m3.64 18.36.7-.7`, key: `105rm9` }],
+        [`path`, { d: `m4.34 6.34-.7-.7`, key: `d3unjp` }],
+        [`path`, { d: `M14 12h8`, key: `4f43i9` }],
+        [`path`, { d: `m17 4-3 3`, key: `15jcng` }],
+        [`path`, { d: `m14 17 3 3`, key: `6tlq38` }],
+        [`path`, { d: `m21 15-3-3 3-3`, key: `1nlnje` }],
+      ])));
+  }))();
+}
+export { i as n, r as t };
+//# sourceMappingURL=sun-snow-70aTaVnz-36603a61fe7e.js.map

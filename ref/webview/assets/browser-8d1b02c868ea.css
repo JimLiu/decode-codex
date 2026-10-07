@@ -1,0 +1,34 @@
+@layer components {
+  ._emoji_jqcth_2 {
+    font-size: 24px;
+  }
+  ._compactButton_jqcth_6 {
+    corner-shape: round;
+  }
+  ._compactButton_jqcth_6[aria-disabled="true"] > span:first-child {
+    opacity: 0;
+  }
+  ._compactEmoji_jqcth_14 {
+    font-family:
+      Apple Color Emoji,
+      Segoe UI Emoji,
+      Noto Color Emoji,
+      sans-serif;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ._compactEmoji_jqcth_14 {
+      will-change: transform;
+      transition: transform var(--transition-duration-basic) var(--ease-basic);
+    }
+    ._compactButton_jqcth_6:not([aria-disabled="true"]):focus-visible
+      ._compactEmoji_jqcth_14 {
+      transform: scale(1.15);
+    }
+    @media (hover: hover) {
+      ._compactButton_jqcth_6:not([aria-disabled="true"]):hover
+        ._compactEmoji_jqcth_14 {
+        transform: scale(1.15);
+      }
+    }
+  }
+}

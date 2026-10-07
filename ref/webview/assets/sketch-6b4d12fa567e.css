@@ -1,0 +1,155 @@
+@layer components {
+  ._Surface_1gipt_1 {
+    isolation: isolate;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  ._CommentMode_1gipt_9 {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 20 20'%3E%3Cpath fill='black' stroke='white' stroke-width='1.5' stroke-linejoin='round' d='M10 2.25171C14.473 2.25171 18.1649 5.68532 18.165 9.99976C18.165 14.3143 14.4731 17.7488 10 17.7488C8.47948 17.7488 7.19622 17.2958 5.94043 16.7087L3.73633 17.281C3.13492 17.4369 2.58124 16.9022 2.71582 16.2957L3.17871 14.2068C2.53737 12.9533 1.83496 11.7287 1.83496 9.99976C1.83515 5.68532 5.52703 2.25171 10 2.25171Z'/%3E%3C/svg%3E")
+        4 20,
+      crosshair;
+  }
+  ._CommittedCanvas_1gipt_17 {
+    outline: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  ._CommittedCanvas_1gipt_17:focus-visible {
+    box-shadow: 0 0 0 2px
+      var(
+        --color-ring,
+        var(--lightningcss-light, var(--blue-500))
+          var(--lightningcss-dark, var(--blue-400))
+      );
+  }
+  ._LiveStrokeCanvas_1gipt_30 {
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  ._TextLayer_1gipt_38 {
+    z-index: 10;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+  }
+  ._TextBox_1gipt_45 {
+    pointer-events: none;
+    position: absolute;
+    overflow: hidden;
+  }
+  ._ReadOnlyTextArea_1gipt_51 {
+    pointer-events: none;
+    resize: none;
+    background-color: #0000;
+    outline: none;
+    margin: 0;
+    position: absolute;
+    overflow: hidden;
+  }
+  ._OverlayCanvas_1gipt_61 {
+    z-index: 20;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  ._BrushCursor_1gipt_70 {
+    z-index: 40;
+    box-sizing: border-box;
+    pointer-events: none;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 1px #000000bf;
+  }
+  ._CommentTarget_1gipt_84 {
+    z-index: 30;
+    appearance: none;
+    cursor: inherit;
+    -webkit-user-select: none;
+    user-select: none;
+    background: 0 0;
+    border: 0;
+    border-radius: 50%;
+    outline: none;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    font-family: inherit;
+    display: flex;
+    position: absolute;
+  }
+  ._CommentDot_1gipt_101 {
+    box-sizing: border-box;
+    color: var(--lightningcss-light, #fff) var(--lightningcss-dark, #000);
+    pointer-events: none;
+    background-color: var(--lightningcss-light, #000)
+      var(--lightningcss-dark, #fff);
+    border: 0.166667em solid var(--lightningcss-light, #fff)
+      var(--lightningcss-dark, #000);
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    font-weight: 600;
+    line-height: 1;
+    display: flex;
+    box-shadow:
+      0 4px 6px -1px #0000001a,
+      0 2px 4px -2px #0000001a;
+  }
+  ._CommentTarget_1gipt_84:focus-visible ._CommentDot_1gipt_101 {
+    border-color: var(
+      --color-ring,
+      var(--lightningcss-light, var(--blue-500))
+        var(--lightningcss-dark, var(--blue-400))
+    );
+  }
+  ._PendingComment_1gipt_124 {
+    pointer-events: none;
+  }
+  ._TextEditorBox_1gipt_128 {
+    z-index: 10;
+    pointer-events: none;
+    position: absolute;
+    overflow: hidden;
+  }
+  ._TextEditor_1gipt_128 {
+    resize: none;
+    background-color: #0000;
+    outline: none;
+    margin: 0;
+    position: absolute;
+    overflow: hidden;
+  }
+  ._TextEditorInteractive_1gipt_144 {
+    pointer-events: auto;
+  }
+  ._TextEditorPassive_1gipt_148 {
+    pointer-events: none;
+  }
+  ._ScreenReaderOnly_1gipt_152 {
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    position: absolute;
+    overflow: hidden;
+  }
+}

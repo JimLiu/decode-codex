@@ -1,0 +1,20 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+import { n as t, t as n } from "./lucide-createLucideIcon-b3799d47e8258f19.js";
+var r;
+function i() {
+  return (i = e(() => {
+    (t(),
+      (r = n(`FoldHorizontal`, [
+        [`path`, { d: `M2 12h6`, key: `1wqiqv` }],
+        [`path`, { d: `M22 12h-6`, key: `1eg9hc` }],
+        [`path`, { d: `M12 2v2`, key: `tus03m` }],
+        [`path`, { d: `M12 8v2`, key: `1woqiv` }],
+        [`path`, { d: `M12 14v2`, key: `8jcxud` }],
+        [`path`, { d: `M12 20v2`, key: `1lh1kg` }],
+        [`path`, { d: `m19 9-3 3 3 3`, key: `12ol22` }],
+        [`path`, { d: `m5 15 3-3-3-3`, key: `1kdhjc` }],
+      ])));
+  }))();
+}
+export { i as n, r as t };
+//# sourceMappingURL=lucide-fold-horizontal-bfe27d05bf321a74.js.map

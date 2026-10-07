@@ -1,0 +1,13 @@
+@layer components {
+  ._diagram_1au84_1 {
+    height: 152px;
+  }
+  @container (width>=28rem) {
+    ._diagram_1au84_1 {
+      height: 200px;
+    }
+    ._standardVisualization_1au84_10 {
+      padding-block: 12px;
+    }
+  }
+}

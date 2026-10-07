@@ -1,0 +1,89 @@
+@layer components {
+  ._checkbox_kkegw_2 {
+    appearance: none;
+    border: 1px solid var(--checkout-border-heavy);
+    background: var(--checkout-bg-primary) center / contain no-repeat;
+    cursor: pointer;
+    border-radius: 2px;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    transition-duration: 0.2s;
+  }
+  ._checkbox_kkegw_2:checked {
+    border-color: var(--blue-500);
+    background-color: var(--blue-500);
+  }
+  [data-checkout-theme="dark"] ._checkbox_kkegw_2:checked {
+    border-color: var(--blue-400);
+    background-color: var(--blue-400);
+  }
+  ._checkbox_kkegw_2:focus-visible {
+    outline: 2px solid var(--blue-500);
+    outline-offset: 2px;
+  }
+  ._checkboxMark_kkegw_30 {
+    pointer-events: none;
+    color: var(--white);
+    display: none;
+    position: absolute;
+    inset: 0;
+  }
+  ._checkbox_kkegw_2:checked + ._checkboxMark_kkegw_30 {
+    display: block;
+  }
+  @media (forced-colors: active) {
+    ._checkbox_kkegw_2 {
+      appearance: auto;
+    }
+    ._checkbox_kkegw_2:checked + ._checkboxMark_kkegw_30 {
+      display: none;
+    }
+  }
+  ._inviteControls_kkegw_52 {
+    --business-control-border: var(--checkout-border-heavy);
+  }
+  [data-checkout-theme="dark"] ._inviteControls_kkegw_52 {
+    --business-control-border: var(--checkout-border-default);
+  }
+  ._secondaryButton_kkegw_60 {
+    border: 1px solid var(--business-control-border);
+    background: var(--checkout-bg-primary);
+    min-height: 36px;
+    color: var(--checkout-text-primary);
+    border-radius: 9999px;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding-inline: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    display: inline-flex;
+  }
+  ._secondaryButton_kkegw_60 > svg {
+    flex-shrink: 0;
+    margin-inline-start: -2px;
+  }
+  ._secondaryButton_kkegw_60:hover:not(:disabled) {
+    background: var(--checkout-bg-secondary);
+  }
+  ._secondaryButton_kkegw_60:active:not(:disabled) {
+    opacity: 0.8;
+  }
+  ._secondaryButton_kkegw_60:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  ._secondaryButton_kkegw_60:focus-visible {
+    outline: 1.5px solid var(--checkout-text-primary);
+    outline-offset: 2.5px;
+  }
+  @media (pointer: coarse) {
+    ._secondaryButton_kkegw_60 {
+      min-height: 40px;
+    }
+  }
+}

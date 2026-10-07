@@ -1,0 +1,11 @@
+@layer components {
+  ._root_5f9qm_1 {
+    width: 100%;
+    min-width: 0;
+  }
+  @container (width>=28rem) {
+    [class*="wideVisualization"]:has(._root_5f9qm_1) {
+      width: min(100%, 620px);
+    }
+  }
+}

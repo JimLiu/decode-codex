@@ -1,0 +1,7 @@
+@layer components {
+  @container (width>=640px) {
+    [class*="wideVisualization"]:has(._visualization_1wu4d_2) {
+      width: min(100%, 680px);
+    }
+  }
+}

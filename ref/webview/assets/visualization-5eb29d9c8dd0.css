@@ -1,0 +1,17 @@
+@layer components {
+  ._targetEgg_19yu7_1 {
+    transform: translate(-1rem);
+  }
+  ._targetPolar_19yu7_5 {
+    transform: translate(3rem);
+  }
+  @container (width>=28rem) {
+    ._targetRail_19yu7_10 {
+      transform: translate(4rem);
+    }
+    ._targetEgg_19yu7_1,
+    ._targetPolar_19yu7_5 {
+      transform: none;
+    }
+  }
+}

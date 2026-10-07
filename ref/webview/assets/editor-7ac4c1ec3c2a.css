@@ -1,0 +1,13 @@
+@layer components {
+  ._surface_xys76_1 {
+    --radius-token-composer-single-line: calc(
+      var(--spacing-token-button-composer) / 2 +
+        var(--padding-composer-single-line-footer-block)
+    );
+  }
+  ._primaryAction_xys76_9 {
+    margin-inline-end: calc(
+      var(--padding-composer-single-line-footer-block) - var(--spacing) * 2
+    );
+  }
+}

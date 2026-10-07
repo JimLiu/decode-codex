@@ -1,0 +1,94 @@
+@layer components {
+  ._list_dm3bp_1 {
+    border: 0.75px solid #0000001a;
+  }
+  ._image_dm3bp_5 {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+  ._skeleton_177a7_1 {
+    opacity: 0.45;
+    background-image: linear-gradient(
+      90deg,
+      var(--lightningcss-light, #e8e8e8) var(--lightningcss-dark, #303030),
+      var(--lightningcss-light, #f9f9f9) var(--lightningcss-dark, #5d5d5d),
+      var(--lightningcss-light, #cdcdcd) var(--lightningcss-dark, #414141)
+    );
+    background-size: 300%;
+    border-radius: 8px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ._skeleton_177a7_1 {
+      animation: 2s ease-in-out infinite alternate-reverse _shimmer_177a7_26;
+    }
+  }
+  @keyframes _shimmer_177a7_26 {
+    0% {
+      background-position: 100%;
+    }
+    to {
+      background-position: 0%;
+    }
+  }
+  ._overlay_oc6m7_1 {
+    -webkit-backdrop-filter: blur(1px);
+    backdrop-filter: blur(1px);
+    background: var(--lightningcss-light, #e3e3e380)
+      var(--lightningcss-dark, #00000080);
+  }
+  ._dialog_oc6m7_6 {
+    width: min(480px, 100vw - 20px);
+    height: 552px;
+    max-height: calc(100dvh - 48px);
+    top: calc(50dvh + min(552px, 100dvh - 48px) / -2);
+    left: 50%;
+    transform: translate(-50%);
+    box-shadow:
+      0 8px 12px #00000014,
+      0 0 1px #0000009e;
+  }
+  [data-theme="dark"] ._dialog_oc6m7_6 {
+    box-shadow:
+      0 8px 16px #00000052,
+      inset 0 0 1px #fff3,
+      0 0 1px #0000009e;
+  }
+  @media (width>=768px) {
+    ._dialog_oc6m7_6 {
+      top: calc(44.4444dvh + min(552px, 100dvh - 48px) / -2.25);
+    }
+  }
+  ._continueButton_z2xl0_1 {
+    color: var(--lightningcss-light, #fff) var(--lightningcss-dark, #0d0d0d);
+    background: var(--lightningcss-light, #0d0d0d)
+      var(--lightningcss-dark, #f9f9f9) padding-box padding-box;
+    border: 1px solid #0000;
+    border-radius: 9999px;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    min-height: 28px;
+    padding-inline: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    position: relative;
+  }
+  ._continueButton_z2xl0_1:hover:not(:disabled) {
+    background: var(--lightningcss-light, #212121)
+      var(--lightningcss-dark, #e8e8e8);
+  }
+  ._continueButton_z2xl0_1:active:not(:disabled) {
+    opacity: 0.8;
+  }
+  ._continueButton_z2xl0_1:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  @media (pointer: coarse) {
+    ._continueButton_z2xl0_1 {
+      min-height: 40px;
+    }
+  }
+}

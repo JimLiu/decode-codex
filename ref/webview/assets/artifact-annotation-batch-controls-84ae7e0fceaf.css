@@ -1,0 +1,296 @@
+.popcorn-review-bar-overlay {
+  box-sizing: border-box;
+  z-index: 30;
+  pointer-events: none;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 1rem 1rem;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+.popcorn-review-bar-overlay-content {
+  pointer-events: auto;
+  max-width: 100%;
+}
+.popcorn-annotation-batch {
+  box-sizing: border-box;
+  pointer-events: auto;
+  color: var(
+    --popcorn-review-foreground,
+    var(--lightningcss-light, #0d0d0d) var(--lightningcss-dark, #f3f3f3)
+  );
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: var(
+    --popcorn-review-shadow,
+    0 4px 6px -1px #0000001a,
+    0 2px 4px -2px #0000001a
+  );
+  align-items: center;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  display: flex;
+}
+.popcorn-annotation-batch[data-variant="batch"],
+.popcorn-annotation-batch[data-variant="review"] {
+  min-height: calc(var(--popcorn-review-control-size, 28px) + 12px);
+  border-radius: var(--popcorn-review-radius, 12px);
+  background: color-mix(
+    in srgb,
+    var(--popcorn-review-media-background, #000) 80%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  max-width: 100%;
+  color: var(--popcorn-review-media-foreground, #fff);
+  box-shadow:
+    0 0 0 1px
+      color-mix(
+        in srgb,
+        var(--popcorn-review-media-foreground, #fff) 10%,
+        transparent
+      ),
+    var(
+      --popcorn-review-shadow,
+      0 4px 6px -1px #0000001a,
+      0 2px 4px -2px #0000001a
+    );
+  gap: 8px;
+  padding: 6px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.popcorn-annotation-batch[data-embedded="true"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  min-height: 0;
+  color: inherit;
+  box-shadow: none;
+  background: 0 0;
+  border-radius: 0;
+  padding: 0;
+}
+.popcorn-annotation-batch-button,
+.popcorn-annotation-batch-count,
+.popcorn-annotation-batch-latest-action,
+.popcorn-annotation-batch-latest-dismiss {
+  box-sizing: border-box;
+  color: inherit;
+  font: inherit;
+  cursor: var(--popcorn-review-cursor, pointer);
+  appearance: none;
+  -webkit-app-region: no-drag;
+  background: 0 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.popcorn-annotation-batch-button {
+  height: var(--popcorn-review-control-size, 28px);
+  border-radius: var(--popcorn-review-control-radius, 6px);
+  font-size: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+  border: 1px solid #0000;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  display: flex;
+}
+.popcorn-annotation-batch-button:focus {
+  outline-offset: 2px;
+  outline: 2px solid #0000;
+}
+.popcorn-annotation-batch-button:focus-visible {
+  box-shadow: 0 0 0 2px var(--popcorn-review-focus-ring, #0285ff);
+}
+.popcorn-annotation-batch-button[data-action="send"],
+.popcorn-annotation-batch-button[data-action="accept"] {
+  background: var(--popcorn-review-accent, #0285ff);
+  color: var(--popcorn-review-accent-foreground, #fff);
+}
+.popcorn-annotation-batch-button[data-action="send"]:hover {
+  background: color-mix(
+    in srgb,
+    var(--popcorn-review-accent, #0285ff) 90%,
+    transparent
+  );
+}
+.popcorn-annotation-batch-button[aria-disabled="true"] {
+  cursor: default;
+}
+.popcorn-annotation-batch-button[data-action="cancel"]:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.popcorn-annotation-batch-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.popcorn-annotation-batch-button[data-action="navigate"],
+.popcorn-annotation-batch-button[data-action="dismiss"] {
+  width: var(--popcorn-review-control-size, 28px);
+  height: var(--popcorn-review-control-size, 28px);
+  background: 0 0;
+  justify-content: center;
+  padding: 0;
+  font-size: 14px;
+  line-height: 18px;
+}
+.popcorn-annotation-batch-button[data-action="navigate"]:hover {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+}
+.popcorn-annotation-batch-navigation {
+  align-items: center;
+  gap: 4px;
+  display: flex;
+}
+.popcorn-annotation-batch-chevron,
+.popcorn-annotation-batch-chevron-previous {
+  width: 12px;
+  height: 12px;
+}
+.popcorn-annotation-batch-chevron-previous {
+  transform: rotate(180deg);
+}
+.popcorn-annotation-batch-cross {
+  width: 20px;
+  height: 20px;
+}
+.popcorn-annotation-batch-status {
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  display: flex;
+}
+.popcorn-annotation-batch-review-count {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  padding: 0 8px;
+  overflow: hidden;
+}
+.popcorn-annotation-batch-count {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  padding-inline: 8px 4px;
+  overflow: hidden;
+}
+.popcorn-annotation-batch-divider {
+  background: color-mix(in srgb, currentColor 20%, transparent);
+  flex-shrink: 0;
+  width: 1px;
+  height: 16px;
+}
+.popcorn-annotation-batch[data-variant="latest"] {
+  background: var(--popcorn-review-latest-background, #0285ff);
+  color: #fff;
+  border-radius: 9999px;
+  height: 28px;
+  overflow: hidden;
+}
+.popcorn-annotation-batch-latest-action,
+.popcorn-annotation-batch-latest-dismiss {
+  align-items: center;
+  height: 100%;
+  display: flex;
+}
+.popcorn-annotation-batch-latest-action {
+  gap: 6px;
+  padding: 0 8px;
+}
+.popcorn-annotation-batch-latest-dismiss {
+  justify-content: center;
+  width: 24px;
+}
+.popcorn-annotation-batch[data-variant="latest"]
+  .popcorn-annotation-batch-divider {
+  height: 100%;
+}
+.popcorn-annotation-batch[data-variant="preview"] {
+  z-index: 50;
+  width: 384px;
+  max-width: min(
+    var(--radix-popover-content-available-width),
+    calc(100vw - 16px)
+  );
+  max-height: min(
+    var(--radix-popover-content-available-height),
+    calc(100vh - 16px)
+  );
+  border-radius: var(--popcorn-review-radius, 12px);
+  background: color-mix(
+    in srgb,
+    var(
+        --popcorn-review-background,
+        var(--lightningcss-light, #fff) var(--lightningcss-dark, #303030)
+      )
+      90%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  outline-offset: 2px;
+  transform-origin: var(--radix-popover-content-transform-origin);
+  -webkit-user-select: text;
+  user-select: text;
+  box-shadow:
+    0 0 0 0.5px
+      var(
+        --popcorn-review-border,
+        var(--lightningcss-light, #0d0d0d1a) var(--lightningcss-dark, #fff3)
+      ),
+    var(
+      --popcorn-review-preview-shadow,
+      0 10px 15px -3px #0000001a,
+      0 4px 6px -4px #0000001a
+    );
+  outline: 2px solid #0000;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-y: auto;
+}
+@layer components {
+  ._working_1p6lt_1 {
+    --loading-shimmer-foreground: var(--popcorn-review-media-foreground);
+    --loading-shimmer-highlight: var(--popcorn-review-media-foreground);
+  }
+}
+.popcorn-annotation-batch {
+  --popcorn-review-background: var(--color-surface-elevated-secondary);
+  --popcorn-review-foreground: var(--color-text);
+  --popcorn-review-border: var(--color-border);
+  --popcorn-review-muted-foreground: var(--color-text-tertiary);
+  --popcorn-review-hover-background: var(
+    --color-background-primary-ghost-hover
+  );
+  --popcorn-review-accent: var(--color-background-info-solid);
+  --popcorn-review-accent-foreground: var(--color-media-foreground);
+  --popcorn-review-latest-background: var(--color-blue);
+  --popcorn-review-media-background: var(--color-media-background);
+  --popcorn-review-media-foreground: var(--color-media-foreground);
+  --popcorn-review-focus-ring: var(--color-ring);
+  --popcorn-review-control-size: calc(var(--spacing) * 7);
+  --popcorn-review-cursor: var(--cursor-interaction);
+  --popcorn-review-shadow: var(--shadow-md);
+  --popcorn-review-preview-shadow: var(--shadow-lg);
+  --popcorn-review-control-radius: var(--radius-sm);
+  --popcorn-review-radius: var(--radius-xl);
+}
+:where([data-codex-window-type="browser"]) .popcorn-annotation-batch {
+  --popcorn-review-control-size: calc(var(--spacing) * 8);
+  --popcorn-review-control-radius: var(--radius-md);
+}

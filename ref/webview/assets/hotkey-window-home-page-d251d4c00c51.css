@@ -1,0 +1,64 @@
+@layer components {
+  ._Home_1jnd9_1 {
+    --composer-top-tray-inline-padding: 12px;
+    --composer-top-tray-top-padding: 14px;
+    --hotkey-window-home-shell-radius: var(--radius-4xl);
+    --composer-top-tray-background: color-mix(
+      in oklab,
+      var(--color-surface-secondary) 94%,
+      transparent
+    );
+    --composer-top-tray-border: color-mix(
+      in srgb,
+      var(--color-border) 72%,
+      transparent
+    );
+    --hotkey-window-home-shell-shadow: inset 0 1px 0 #ffffff1a;
+    width: 100%;
+    height: 100%;
+    padding-bottom: var(--spacing);
+    background: 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  ._HomeShell_1jnd9_26,
+  ._ShellUnderlay_1jnd9_27,
+  ._ComposerSurface_1jnd9_28,
+  ._ComposerSurface_1jnd9_28[data-composer-layout][data-composer-radius-variant][data-composer-utility-bar-variant] {
+    background: var(--composer-top-tray-background);
+  }
+  ._HomeShell_1jnd9_26,
+  ._ShellUnderlay_1jnd9_27 {
+    border-radius: var(--hotkey-window-home-shell-radius);
+  }
+  ._HomeShell_1jnd9_26 {
+    inset-inline: var(--spacing);
+    bottom: var(--spacing);
+    border: 1px solid var(--composer-top-tray-border);
+    box-shadow: var(--hotkey-window-home-shell-shadow);
+    padding: 17px 15px 13px;
+    position: absolute;
+  }
+  ._HomeShell_1jnd9_26[data-drag-reactivation] {
+    -webkit-app-region: no-drag;
+  }
+  ._ComposerSurface_1jnd9_28,
+  ._ComposerSurface_1jnd9_28[data-composer-layout][data-composer-radius-variant][data-composer-utility-bar-variant] {
+    --composer-border-radius: 0px;
+    z-index: 1;
+    -webkit-app-region: no-drag;
+    border-radius: var(--composer-border-radius);
+    box-shadow: none;
+    border: none;
+    position: relative;
+  }
+  ._ShellUnderlay_1jnd9_27 {
+    position: absolute;
+    inset: 0;
+  }
+  body[data-hotkey-window-home-composer-menu-open] ._HomeShell_1jnd9_26,
+  body[data-hotkey-window-home-composer-menu-open] ._ShellUnderlay_1jnd9_27 {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}

@@ -1,0 +1,8 @@
+@container (width>=28rem) {
+  [data-periodic-trends-visualization] [data-periodic-trends-grid] {
+    gap: 3px;
+  }
+  [data-periodic-trends-visualization] [data-periodic-trends-cell] {
+    height: 28px;
+  }
+}

@@ -1,0 +1,17 @@
+@layer components {
+  ._standardPlot_1aljs_1 {
+    display: block;
+  }
+  ._widePlot_1aljs_5 {
+    display: none;
+  }
+  @container (width>=28rem) {
+    ._standardPlot_1aljs_1 {
+      display: none;
+    }
+    ._widePlot_1aljs_5 {
+      width: 100%;
+      display: block;
+    }
+  }
+}

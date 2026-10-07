@@ -1,0 +1,48 @@
+import { p as e } from "./chunk-ICXQ74PX-d4af8e94a853.js";
+import { n as t } from "./chunk-Y2CYZVJY-ec17b93e265e.js";
+import { f as n, x as r } from "./chunk-WYO6CB5R-99d91bb87f54.js";
+var i = t(({ flowchart: e }) => {
+  let t = e?.subGraphTitleMargin?.top ?? 0,
+    n = e?.subGraphTitleMargin?.bottom ?? 0;
+  return {
+    subGraphTitleTopMargin: t,
+    subGraphTitleBottomMargin: n,
+    subGraphTitleTotalMargin: t + n,
+  };
+}, `getSubGraphTitleMargins`);
+async function a(i, a) {
+  let o = i.getElementsByTagName(`img`);
+  if (!o || o.length === 0) return;
+  let s = a.replace(/<img[^>]*>/g, ``).trim() === ``;
+  await Promise.all(
+    [...o].map(
+      (i) =>
+        new Promise((a) => {
+          function o() {
+            if (
+              ((i.style.display = `flex`),
+              (i.style.flexDirection = `column`),
+              s)
+            ) {
+              let t = r().fontSize
+                  ? r().fontSize
+                  : window.getComputedStyle(document.body).fontSize,
+                [a = n.fontSize] = e(t),
+                o = a * 5 + `px`;
+              ((i.style.minWidth = o), (i.style.maxWidth = o));
+            } else i.style.width = `100%`;
+            a(i);
+          }
+          (t(o, `setupImage`),
+            setTimeout(() => {
+              i.complete && o();
+            }),
+            i.addEventListener(`error`, o),
+            i.addEventListener(`load`, o));
+        }),
+    ),
+  );
+}
+t(a, `configureLabelImages`);
+export { i as n, a as t };
+//# sourceMappingURL=chunk-OGEWGWER-8ea38882d08e.js.map

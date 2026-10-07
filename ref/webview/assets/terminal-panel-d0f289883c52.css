@@ -1,0 +1,41 @@
+[data-codex-xterm][data-theme] {
+  --color-codex-terminal-background: var(--app-color-background-surface);
+  --color-codex-terminal-foreground: var(--app-color-text-foreground);
+  --color-codex-terminal-selection: var(--app-color-simple-scrim);
+  --color-codex-terminal-selection-inactive: var(--app-color-simple-scrim);
+}
+[data-codex-xterm] .xterm {
+  background-color: #0000 !important;
+  height: 100% !important;
+}
+[data-codex-xterm] .xterm .xterm-cursor {
+  transform: translateX(var(--terminal-input-preview-offset, 0px));
+}
+[data-codex-xterm] .xterm-viewport {
+  scrollbar-color: var(--color-border) var(--color-codex-terminal-background);
+  background-color: #0000 !important;
+}
+[data-codex-xterm] .xterm-viewport:hover,
+[data-codex-xterm] .xterm-viewport:active {
+  scrollbar-color: var(--color-border-strong)
+    var(--color-codex-terminal-background);
+}
+[data-codex-xterm] .xterm-viewport::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+[data-codex-xterm] .xterm-viewport::-webkit-scrollbar-corner {
+  background-color: var(--color-codex-terminal-background);
+}
+[data-codex-xterm] .xterm-viewport::-webkit-scrollbar-track {
+  background-color: var(--color-codex-terminal-background);
+}
+[data-codex-xterm] .xterm-viewport::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+}
+[data-codex-xterm] .xterm-viewport::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-border-strong);
+}
+[data-codex-xterm] .xterm-viewport::-webkit-scrollbar-thumb:active {
+  background-color: var(--color-border-strong);
+}

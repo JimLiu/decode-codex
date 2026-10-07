@@ -1,0 +1,171 @@
+@layer components {
+  ._visualization_1ebn2_1 {
+    grid-template-columns: minmax(0, 1fr) 36px minmax(84px, 0.72fr) 36px minmax(
+        0,
+        1fr
+      );
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 680px;
+    height: 236px;
+    margin-inline: auto;
+    padding: 0 24px 24px;
+    display: grid;
+  }
+  ._stage_1ebn2_16,
+  ._sampleStage_1ebn2_17 {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    display: flex;
+  }
+  ._stageLabel_1ebn2_25 {
+    color: var(--text-secondary);
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    min-height: 32px;
+    display: flex;
+  }
+  ._population_1ebn2_34,
+  ._samplePopulation_1ebn2_35 {
+    background: color-mix(
+      in srgb,
+      var(--learning-block-color-secondary) 7%,
+      transparent
+    );
+    border: 1px solid
+      color-mix(in srgb, var(--learning-block-color-secondary) 32%, transparent);
+    border-radius: 42%/24%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 128px;
+    padding: 8px 18px;
+    display: grid;
+  }
+  ._samplePopulation_1ebn2_35 {
+    border-style: dashed;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    min-height: 92px;
+    padding: 8px 14px;
+  }
+  ._token_1ebn2_62,
+  ._frequencyMark_1ebn2_63 {
+    background: var(--token-color);
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+  ._token_1ebn2_62[data-variant="0"],
+  ._frequencyMark_1ebn2_63[data-variant="0"] {
+    border-radius: 999px;
+  }
+  ._token_1ebn2_62[data-variant="1"],
+  ._frequencyMark_1ebn2_63[data-variant="1"] {
+    border-radius: 25%;
+  }
+  ._token_1ebn2_62[data-variant="2"],
+  ._frequencyMark_1ebn2_63[data-variant="2"] {
+    border-radius: 1px;
+    transform: rotate(45deg) scale(0.82);
+  }
+  ._token_1ebn2_62[data-variant="3"],
+  ._frequencyMark_1ebn2_63[data-variant="3"] {
+    clip-path: polygon(50% 4%, 96% 94%, 4% 94%);
+  }
+  ._frequency_1ebn2_63 {
+    border-radius: 999px;
+    gap: 1px;
+    width: min(100%, 172px);
+    height: 10px;
+    display: flex;
+    overflow: hidden;
+  }
+  ._frequencyPart_1ebn2_100 {
+    background: var(--part-color);
+    justify-content: center;
+    align-items: center;
+    min-width: 2px;
+    display: flex;
+    overflow: hidden;
+  }
+  ._frequencyMark_1ebn2_63 {
+    --token-color: var(
+      --learning-block-visualization-surface,
+      var(--bg-primary)
+    );
+    flex: none;
+    width: 4px;
+    height: 4px;
+  }
+  ._route_1ebn2_116 {
+    width: 100%;
+    height: 80px;
+    display: block;
+    overflow: visible;
+  }
+  @media (width<=430px) {
+    ._visualization_1ebn2_1 {
+      grid-template-columns: minmax(0, 1fr) 24px minmax(
+          58px,
+          0.78fr
+        ) 24px minmax(0, 1fr);
+      gap: 4px;
+      height: 228px;
+    }
+    ._population_1ebn2_34 {
+      gap: 5px 2px;
+      min-height: 112px;
+      padding: 11px 9px;
+    }
+    ._samplePopulation_1ebn2_35 {
+      gap: 5px 2px;
+      min-height: 84px;
+      padding: 9px 7px;
+    }
+    ._token_1ebn2_62 {
+      width: 9px;
+      height: 9px;
+    }
+    ._route_1ebn2_116 {
+      height: 72px;
+    }
+  }
+  ._visualization_1ebn2_1[data-thumbnail] {
+    grid-template-columns: minmax(0, 1fr) 7px minmax(0, 0.82fr) 7px minmax(
+        0,
+        1fr
+      );
+    gap: 1px;
+    height: 78px;
+    padding: 7px 2px;
+  }
+  ._visualization_1ebn2_1[data-thumbnail] ._stageLabel_1ebn2_25 {
+    display: none;
+  }
+  ._visualization_1ebn2_1[data-thumbnail] ._population_1ebn2_34 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px 2px;
+    min-height: 42px;
+    padding: 6px 4px;
+  }
+  ._visualization_1ebn2_1[data-thumbnail] ._samplePopulation_1ebn2_35 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 1px;
+    min-height: 34px;
+    padding: 5px 3px;
+  }
+  ._visualization_1ebn2_1[data-thumbnail] ._token_1ebn2_62 {
+    width: 7px;
+    height: 7px;
+  }
+  ._visualization_1ebn2_1[data-thumbnail] ._route_1ebn2_116 {
+    height: 30px;
+  }
+}

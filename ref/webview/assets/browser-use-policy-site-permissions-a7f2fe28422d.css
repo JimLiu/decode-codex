@@ -1,0 +1,153 @@
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer components {
+  @layer properties {
+    @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or
+      ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+      *,
+      :before,
+      :after,
+      ::backdrop {
+        --tw-border-style: solid;
+      }
+    }
+  }
+  ._table_1ijnk_2 {
+    width: 100%;
+    font-size: var(--text-sm, 12px);
+    line-height: var(
+      --tw-leading,
+      var(--text-sm--line-height, calc(1.25 / 0.875))
+    );
+    display: block;
+  }
+  ._table_1ijnk_2 thead {
+    grid-template-columns: inherit;
+    scroll-padding-inline: inherit;
+    display: block;
+  }
+  ._table_1ijnk_2 tr {
+    grid-column: 1/-1;
+    grid-template-columns: subgrid;
+    display: grid;
+  }
+  ._table_1ijnk_2 thead > tr,
+  ._table_1ijnk_2 tbody {
+    isolation: isolate;
+    overscroll-behavior-x: none;
+    grid-template-columns: inherit;
+    width: 100%;
+    scroll-padding-inline: inherit;
+    scrollbar-width: none;
+    display: grid;
+    overflow: auto hidden;
+  }
+  ._table_1ijnk_2 thead > tr:first-child {
+    border-top-left-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+    border-top-right-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+  }
+  ._table_1ijnk_2 tbody {
+    border-bottom-right-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+    border-bottom-left-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+  }
+  ._table_1ijnk_2:has(tbody:empty) thead > tr:last-child {
+    border-bottom-right-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+    border-bottom-left-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+  }
+  ._table_1ijnk_2[data-page-size="1"]
+    :is(th, td):not(:first-child, :last-child),
+  ._table_1ijnk_2[data-page-size="2"]
+    :is(th, td):nth-child(2n + 2):not(:last-child),
+  ._table_1ijnk_2[data-page-size="3"]
+    :is(th, td):nth-child(3n + 2):not(:last-child) {
+    scroll-snap-align: start;
+  }
+  ._table_1ijnk_2 th,
+  ._table_1ijnk_2 td {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+    border-color: var(--color-border);
+    align-content: center;
+    min-width: 0;
+  }
+  ._table_1ijnk_2 th {
+    border-top-style: var(--tw-border-style);
+    background-color: var(--color-surface-elevated-secondary);
+    border-top-width: 1px;
+  }
+  ._table_1ijnk_2 td {
+    background-color: var(
+      --color-background-panel,
+      var(--color-background-primary-soft-alpha)
+    );
+  }
+  ._table_1ijnk_2 :is(th, td):first-child {
+    z-index: 10;
+    border-inline-start-style: var(--tw-border-style);
+    border-inline-start-width: 1px;
+    position: sticky;
+    inset-inline-start: calc(var(--spacing, 0.25rem) * 0);
+  }
+  ._table_1ijnk_2 :is(th, td):last-child {
+    z-index: 10;
+    border-inline-end-style: var(--tw-border-style);
+    border-inline-end-width: 1px;
+    position: sticky;
+    inset-inline-end: calc(var(--spacing, 0.25rem) * 0);
+  }
+  ._table_1ijnk_2 th:first-child {
+    border-start-start-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+  }
+  ._table_1ijnk_2 th:last-child {
+    border-start-end-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+  }
+  :is(
+    ._table_1ijnk_2 tbody tr:last-child td:first-child,
+    ._table_1ijnk_2:has(tbody:empty) thead tr:last-child td:first-child
+  ) {
+    border-end-start-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+  }
+  :is(
+    ._table_1ijnk_2 tbody tr:last-child td:last-child,
+    ._table_1ijnk_2:has(tbody:empty) thead tr:last-child td:last-child
+  ) {
+    border-end-end-radius: var(
+      --radius-2xl,
+      calc(var(--radius-2xl-base) * var(--corner-radius-scale))
+    );
+  }
+  ._cellContent_1ijnk_2 {
+    overflow-clip-margin: var(--spacing);
+    overflow: clip;
+  }
+}

@@ -1,0 +1,15 @@
+@layer components {
+  ._ComposerUtilityBarStaticLabel_1p18i_1 {
+    align-items: center;
+    gap: var(--spacing);
+    min-width: 0;
+    display: flex;
+  }
+  [data-composer-placement="home"] ._ComposerUtilityBarStaticLabel_1p18i_1 {
+    max-width: calc(var(--spacing) * 56);
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 2);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,9 @@
+@layer components {
+  ._wideLattice_dsd9l_1 [data-learning-block-time-loop-content] {
+    width: 100% !important;
+  }
+  ._wideLattice_dsd9l_1 [data-learning-block-time-loop-control]:focus {
+    outline: 2px solid var(--learning-block-accent);
+    outline-offset: 2px;
+  }
+}

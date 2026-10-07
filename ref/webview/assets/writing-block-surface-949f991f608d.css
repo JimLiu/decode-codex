@@ -1,0 +1,128 @@
+@layer components {
+  ._header_ga7l3_2 {
+    top: calc(-1px - var(--thread-sticky-header-top, 0px));
+    background-color: var(--oai-wb-surface-primary);
+  }
+  ._editorControls_ga7l3_2
+    .ProseMirror[contenteditable]
+    .task-list-item-checkbox
+    input[type="checkbox"] {
+    all: revert;
+    width: calc(var(--spacing, 0.25rem) * 4);
+    height: calc(var(--spacing, 0.25rem) * 4);
+    cursor: var(--cursor-interaction);
+    cursor: var(--cursor-interaction, pointer);
+  }
+  ._editorControls_ga7l3_2
+    .ProseMirror[contenteditable]
+    .task-list-item-checkbox
+    input[type="checkbox"]:before {
+    content: none;
+  }
+  html[data-codex-window-type="browser"]
+    :is(._frame_ga7l3_2, ._editorRegion_ga7l3_2[data-writing-block-expanded]) {
+    --wb-editor-default-padding-top-units: 3;
+    --wb-editor-default-padding-right-units: 3;
+    --wb-editor-default-padding-bottom-units: 3;
+    --wb-editor-default-padding-left-units: 4;
+  }
+  @media (width>=40rem) {
+    html[data-codex-window-type="browser"]
+      :is(
+        ._frame_ga7l3_2,
+        ._editorRegion_ga7l3_2[data-writing-block-expanded]
+      ) {
+      --wb-editor-default-padding-top-units: 0;
+      --wb-editor-default-padding-right-units: 5;
+      --wb-editor-default-padding-bottom-units: 5;
+      --wb-editor-default-padding-left-units: 5;
+    }
+    html[data-codex-window-type="browser"]
+      :is(
+        ._frame_ga7l3_2,
+        ._editorRegion_ga7l3_2[data-writing-block-expanded]
+      )[data-writing-block-variant="email"] {
+      --wb-editor-default-padding-top-units: 4;
+      --wb-editor-default-padding-right-units: 2;
+      --wb-editor-default-padding-bottom-units: 4;
+    }
+  }
+  @media (width>=48rem) {
+    html[data-codex-window-type="browser"]
+      :is(
+        ._frame_ga7l3_2,
+        ._editorRegion_ga7l3_2[data-writing-block-expanded]
+      )[data-writing-block-variant="email"] {
+      --wb-editor-default-padding-right-units: 10;
+    }
+  }
+  html[data-codex-window-type="browser"]
+    :is(
+      ._frame_ga7l3_2,
+      ._editorRegion_ga7l3_2[data-writing-block-expanded]
+    )._frame_ga7l3_2:not([data-writing-block-variant="email"]) {
+    --wb-editor-default-padding-top-units: 0;
+  }
+  @media (width>=40rem) {
+    html[data-codex-window-type="browser"]
+      :is(
+        ._frame_ga7l3_2,
+        ._editorRegion_ga7l3_2[data-writing-block-expanded]
+      )._frame_ga7l3_2:not([data-writing-block-variant="email"]) {
+      --wb-editor-default-padding-bottom-units: 4;
+    }
+  }
+  @layer components {
+    ._editorRegion_ga7l3_2 {
+      --wb-editor-page-top-inset: calc(var(--spacing) * 16);
+    }
+    ._frame_ga7l3_2 ._editorRegion_ga7l3_2 {
+      --wb-editor-page-top-inset: calc(var(--spacing) * 8);
+    }
+    ._editorRegion_ga7l3_2[data-writing-block-expanded] ._editorRegion_ga7l3_2 {
+      --wb-editor-page-top-inset: 0px;
+    }
+    :is(._frame_ga7l3_2, ._editorRegion_ga7l3_2) .ProseMirror table {
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: start;
+      width: 100%;
+      font-size: max(
+        var(--codex-chat-code-font-size),
+        calc(var(--oai-wb-font-size) * 0.875)
+      );
+      line-height: 1.71429;
+    }
+    :is(
+      :is(._frame_ga7l3_2, ._editorRegion_ga7l3_2) .ProseMirror th,
+      :is(._frame_ga7l3_2, ._editorRegion_ga7l3_2) .ProseMirror td
+    ) {
+      vertical-align: top;
+      white-space: normal;
+    }
+    :is(._frame_ga7l3_2, ._editorRegion_ga7l3_2) .ProseMirror th {
+      padding-block: calc(var(--oai-wb-spacing) * 2);
+      border-block-end: 1px solid var(--color-border-strong);
+      text-align: start;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.14286;
+    }
+    :is(._frame_ga7l3_2, ._editorRegion_ga7l3_2) .ProseMirror td {
+      padding-block: calc(var(--oai-wb-spacing) * 2.5);
+    }
+    :is(._frame_ga7l3_2, ._editorRegion_ga7l3_2)
+      .ProseMirror
+      :is(th, td):not(:last-child) {
+      padding-inline-end: calc(var(--oai-wb-spacing) * 6);
+    }
+    :is(._frame_ga7l3_2, ._editorRegion_ga7l3_2)
+      .ProseMirror
+      tr:not(:last-child)
+      td {
+      border-block-end: 1px solid var(--color-border-subtle);
+    }
+    :is(._frame_ga7l3_2, ._editorRegion_ga7l3_2) .ProseMirror tr:last-child td {
+      padding-block-end: calc(var(--oai-wb-spacing) * 6);
+    }
+  }
+}

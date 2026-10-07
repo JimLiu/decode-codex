@@ -1,0 +1,11 @@
+@layer components {
+  @container (width>=28rem) {
+    ._molecule_z4ihg_2 {
+      max-width: 196px;
+      height: 184px;
+    }
+    ._reactionArrow_z4ihg_7 {
+      width: 72px;
+    }
+  }
+}

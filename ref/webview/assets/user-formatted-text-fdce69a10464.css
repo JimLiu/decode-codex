@@ -1,0 +1,53 @@
+.rich-text-user-turn.rich-text-user-turn > :is(h4, h5, h6):not(:first-child) {
+  margin-block-start: calc(var(--markdown-space, var(--spacing)) * 4);
+}
+.rich-text-user-turn.rich-text-user-turn > :is(h4, h5, h6):not(:last-child) {
+  margin-block-end: calc(var(--markdown-space, var(--spacing)) * 4);
+}
+@layer utilities {
+  .rich-text-user-turn blockquote {
+    margin-block: calc(var(--markdown-space, var(--spacing)) * 4) !important;
+  }
+  .rich-text-user-turn > blockquote:first-child,
+  .rich-text-user-turn blockquote > blockquote:first-child,
+  .rich-text-user-turn
+    [data-starts-with-blockquote]
+    > blockquote:first-of-type {
+    margin-block-start: 0 !important;
+  }
+  .rich-text-user-turn > blockquote:last-child,
+  .rich-text-user-turn blockquote > blockquote:last-child,
+  .rich-text-user-turn [data-ends-with-blockquote] > blockquote:last-of-type,
+  .rich-text-user-turn
+    [data-markdown-list-item-content]
+    > :last-child:not(blockquote, h1, h2, h3) {
+    margin-block-end: 0 !important;
+  }
+  .rich-text-user-turn > :is(p, ul, ol) + :is(ul, ol),
+  .rich-text-user-turn > :is(ul, ol) + p {
+    margin-block-start: calc(
+      var(--markdown-space, var(--spacing)) * 4
+    ) !important;
+  }
+  .rich-text-user-turn :is(ul, ol) > li,
+  .rich-text-user-turn
+    :is(li, blockquote, [data-markdown-list-item-content])
+    > p {
+    margin-block: 0 !important;
+  }
+  .rich-text-user-turn
+    :is(li, blockquote, [data-markdown-list-item-content])
+    > :is(p, ul, ol, blockquote)
+    + :is(p, ul, ol, blockquote) {
+    margin-block-start: calc(
+      var(--markdown-space, var(--spacing)) * 4
+    ) !important;
+  }
+  .rich-text-user-turn
+    li:has(> p, > [data-markdown-list-item-content] > p)
+    + li {
+    margin-block-start: calc(
+      var(--markdown-space, var(--spacing)) * 4
+    ) !important;
+  }
+}

@@ -1,0 +1,89 @@
+@property --orbit-connection-tint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@layer components {
+  @layer properties {
+    @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or
+      ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+      *,
+      :before,
+      :after,
+      ::backdrop {
+        --orbit-connection-tint: transparent;
+        --tw-leading: initial;
+      }
+    }
+  }
+  ._Bubble_nur7j_2 {
+    --orbit-connection-tint: var(
+      --orbit-connection-accent,
+      var(
+        --messaging-send-background,
+        var(--orbit-call-background, var(--color-text-info))
+      )
+    );
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    ._Bubble_nur7j_2 {
+      --orbit-connection-tint: color-mix(
+        in srgb,
+        var(
+            --orbit-connection-accent,
+            var(
+              --messaging-send-background,
+              var(--orbit-call-background, var(--color-text-info))
+            )
+          )
+          10%,
+        transparent
+      );
+    }
+  }
+  ._Bubble_nur7j_2:enabled:hover {
+    --orbit-connection-tint: var(
+      --orbit-connection-accent,
+      var(
+        --messaging-send-background,
+        var(--orbit-call-background, var(--color-text-info))
+      )
+    );
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    ._Bubble_nur7j_2:enabled:hover {
+      --orbit-connection-tint: color-mix(
+        in srgb,
+        var(
+            --orbit-connection-accent,
+            var(
+              --messaging-send-background,
+              var(--orbit-call-background, var(--color-text-info))
+            )
+          )
+          15%,
+        transparent
+      );
+    }
+  }
+  [data-orb-message] ._Bubble_nur7j_2 {
+    min-height: calc(var(--spacing, 0.25rem) * 10);
+    border-radius: var(
+      --radius-3xl,
+      calc(var(--radius-3xl-base) * var(--corner-radius-scale))
+    );
+    max-width: 100%;
+    padding: calc(var(--spacing, 0.25rem) * 3);
+    font-size: calc(var(--codex-chat-font-size) - 1px);
+    --tw-leading: calc(var(--spacing, 0.25rem) * 4);
+    line-height: calc(var(--spacing, 0.25rem) * 4);
+    -owl-native-material: glass;
+    --owl-native-glass-adaptive-appearance: off;
+    --owl-native-glass-variant: system;
+    --owl-native-tint-color: var(--orbit-connection-tint);
+  }
+}

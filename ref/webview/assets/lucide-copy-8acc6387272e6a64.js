@@ -1,0 +1,31 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+import { n as t, t as n } from "./lucide-createLucideIcon-b3799d47e8258f19.js";
+var r;
+function i() {
+  return (i = e(() => {
+    (t(),
+      (r = n(`Copy`, [
+        [
+          `rect`,
+          {
+            width: `14`,
+            height: `14`,
+            x: `8`,
+            y: `8`,
+            rx: `2`,
+            ry: `2`,
+            key: `17jyea`,
+          },
+        ],
+        [
+          `path`,
+          {
+            d: `M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2`,
+            key: `zix9uf`,
+          },
+        ],
+      ])));
+  }))();
+}
+export { i as n, r as t };
+//# sourceMappingURL=lucide-copy-8acc6387272e6a64.js.map

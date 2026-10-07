@@ -1,0 +1,17 @@
+@container (width>=28rem) {
+  [data-active-vs-passive-immunity-visualization] [data-immunity-matrix] {
+    grid-template-rows: 24px repeat(2, minmax(78px, 1fr));
+    grid-template-columns: minmax(154px, 0.7fr) repeat(2, minmax(0, 1fr));
+  }
+  [data-active-vs-passive-immunity-visualization] [data-immunity-corner] {
+    display: block;
+  }
+  [data-active-vs-passive-immunity-visualization] [data-immunity-row-heading] {
+    flex-direction: column;
+    grid-column: span 1;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 4px;
+    padding-right: 12px;
+  }
+}

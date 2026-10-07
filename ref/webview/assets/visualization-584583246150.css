@@ -1,0 +1,13 @@
+@layer components {
+  ._compactSystemLabel_1ei4x_1 {
+    display: none;
+  }
+  @container (width<=27.999rem) {
+    ._fullSystemLabel_1ei4x_6 {
+      display: none;
+    }
+    ._compactSystemLabel_1ei4x_1 {
+      display: inline;
+    }
+  }
+}

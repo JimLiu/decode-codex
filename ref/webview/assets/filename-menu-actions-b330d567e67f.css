@@ -1,0 +1,37 @@
+@layer components {
+  ._width_unpef_2 {
+    --page-explorer-width: min(calc(var(--spacing) * 78), 100%);
+    width: var(--page-explorer-width);
+  }
+  ._column_unpef_7 {
+    width: calc(var(--page-explorer-width) * var(--page-explorer-progress));
+  }
+  ._Header_2v07i_1 {
+    padding-inline-start: var(--window-titlebar-inset-left, 0px);
+    padding-inline-end: var(--window-titlebar-inset-right, 0px);
+  }
+  ._Header_2v07i_1:is(
+    :lang(ae),
+    :lang(ar),
+    :lang(arc),
+    :lang(bcc),
+    :lang(bqi),
+    :lang(ckb),
+    :lang(dv),
+    :lang(fa),
+    :lang(glk),
+    :lang(he),
+    :lang(ku),
+    :lang(mzn),
+    :lang(nqo),
+    :lang(pnb),
+    :lang(ps),
+    :lang(sd),
+    :lang(ug),
+    :lang(ur),
+    :lang(yi)
+  ) {
+    padding-inline-start: var(--window-titlebar-inset-right, 0px);
+    padding-inline-end: var(--window-titlebar-inset-left, 0px);
+  }
+}

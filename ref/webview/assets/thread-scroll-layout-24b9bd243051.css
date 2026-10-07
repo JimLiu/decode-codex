@@ -1,0 +1,117 @@
+@layer components {
+  ._Probe_18cce_1 {
+    width: 100%;
+    max-width: calc(
+      max(
+          var(--thread-content-max-width),
+          var(--markdown-wide-block-max-width) + 8rem
+        ) +
+        var(--padding-toolbar) * 2
+    );
+    visibility: hidden;
+    pointer-events: none;
+    flex-shrink: 0;
+    height: 0;
+    margin-inline: auto;
+  }
+  @media (width>=40rem) {
+    ._homeFooter_121j8_2 {
+      inset-block-start: min(
+        var(--home-composer-top),
+        max(0px, calc(100% - var(--thread-scroll-padding-bottom, 0px)))
+      );
+    }
+  }
+  ._compactHeaderScrollFade_121j8_2 {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black 100%
+    );
+  }
+  ._compactScrollMask_121j8_2 {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black calc(100% - var(--thread-scroll-padding-bottom, 0px)),
+      transparent
+        calc(
+          100% - var(--thread-scroll-padding-bottom, 0px) + var(--spacing) * 5.5
+        ),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black calc(100% - var(--thread-scroll-padding-bottom, 0px)),
+      transparent
+        calc(
+          100% - var(--thread-scroll-padding-bottom, 0px) + var(--spacing) * 5.5
+        ),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black calc(100% - var(--thread-scroll-padding-bottom, 0px)),
+      transparent
+        calc(
+          100% - var(--thread-scroll-padding-bottom, 0px) + var(--spacing) * 5.5
+        ),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black calc(100% - var(--thread-scroll-padding-bottom, 0px)),
+      transparent
+        calc(
+          100% - var(--thread-scroll-padding-bottom, 0px) + var(--spacing) * 5.5
+        ),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--edge-fade-distance, 1rem),
+      black calc(100% - var(--thread-scroll-padding-bottom, 0px)),
+      transparent
+        calc(
+          100% - var(--thread-scroll-padding-bottom, 0px) + var(--spacing) * 5.5
+        ),
+      transparent 100%
+    );
+  }
+  ._transcriptContent_121j8_2 {
+    --thread-scroll-padding-bottom: 0px;
+  }
+}

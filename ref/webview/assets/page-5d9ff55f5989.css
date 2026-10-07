@@ -1,0 +1,24 @@
+@layer components {
+  ._faqIndicator_i55nu_4 {
+    color: #3a83f7;
+    background-color: var(--lightningcss-light, #e8f3fe)
+      var(--lightningcss-dark, #133463);
+  }
+  .group:hover ._faqIndicator_i55nu_4 {
+    color: #fff;
+    background-color: #3a83f7;
+  }
+  @supports (color: color(display-p3 0 0 0)) {
+    ._faqIndicator_i55nu_4 {
+      color: color(display-p3 0.227451 0.513726 0.968627);
+      background-color: var(
+          --lightningcss-light,
+          color(display-p3 0.909804 0.952941 0.996078)
+        )
+        var(--lightningcss-dark, color(display-p3 0.07451 0.203922 0.388235));
+    }
+    .group:hover ._faqIndicator_i55nu_4 {
+      background-color: color(display-p3 0.227451 0.513726 0.968627);
+    }
+  }
+}

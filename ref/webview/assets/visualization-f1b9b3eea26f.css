@@ -1,0 +1,14 @@
+@layer components {
+  ._root_1qi02_1 {
+    min-width: 0;
+  }
+  @container (width>=28rem) {
+    ._legend_1qi02_6 {
+      margin-left: 16px;
+    }
+    [class*="wideVisualization"]:has(._root_1qi02_1)
+      [data-learning-block-time-loop-content] {
+      width: 100%;
+    }
+  }
+}

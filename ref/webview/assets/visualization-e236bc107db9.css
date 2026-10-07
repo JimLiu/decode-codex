@@ -1,0 +1,47 @@
+@layer components {
+  @media (width>=40rem) {
+    [data-testid="math-block-layout-content"]:has(._shell_1ei16_2)
+      [class*="wideVisualization"] {
+      width: 100%;
+    }
+    ._shell_1ei16_2 {
+      height: 13rem;
+    }
+    ._map_1ei16_11 {
+      flex-direction: row;
+    }
+    ._mass_1ei16_15,
+    ._moles_1ei16_16,
+    ._entities_1ei16_17 {
+      flex-direction: column;
+      flex: none;
+      justify-content: center;
+      height: 9rem;
+      padding: 0.75rem 1rem;
+    }
+    ._mass_1ei16_15 {
+      width: 9rem;
+    }
+    ._moles_1ei16_16 {
+      width: 8.5rem;
+    }
+    ._entities_1ei16_17 {
+      width: 10.5rem;
+    }
+    ._connector_1ei16_37 {
+      flex-direction: column;
+      gap: 0;
+      width: 4.5rem;
+      height: auto;
+    }
+    ._connectorArrows_1ei16_44 {
+      width: 100%;
+      height: 2rem;
+      margin: 0.25rem 0;
+      rotate: none;
+    }
+    ._standardTopGap_1ei16_51 {
+      margin-top: 0.5rem;
+    }
+  }
+}

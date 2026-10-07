@@ -1,0 +1,15 @@
+@container (width>=28rem) {
+  [data-conservation-of-mass-visualization] [data-conservation-flask] {
+    width: 166px;
+    height: 132px;
+  }
+  [data-conservation-of-mass-visualization] [data-conservation-balance] {
+    width: 184px;
+  }
+  [data-conservation-of-mass-visualization] [data-conservation-reaction-arrow] {
+    margin-top: 68px;
+  }
+  [data-conservation-of-mass-visualization] {
+    padding-bottom: 16px;
+  }
+}

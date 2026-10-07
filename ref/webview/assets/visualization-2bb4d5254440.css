@@ -1,0 +1,5 @@
+@container (width>=28rem) {
+  [class*="wideVisualization"]:has([data-learning-block-type-i-type-ii-power]) {
+    width: 100%;
+  }
+}

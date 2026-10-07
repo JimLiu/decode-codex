@@ -1,0 +1,8 @@
+@layer components {
+  ._root_1645s_1 {
+    min-width: 0;
+  }
+  ._root_1645s_1 svg text[fill="var(--text-tertiary)"] {
+    fill: var(--text-secondary);
+  }
+}

@@ -1,0 +1,27 @@
+@container (width>=28rem) {
+  [data-cpu-fetch-decode-execute-visualization] {
+    height: 264px;
+  }
+  [data-cpu-fetch-decode-execute-visualization] [data-cpu-diagram] {
+    grid-template-columns: minmax(190px, 0.92fr) minmax(72px, 0.4fr) minmax(
+        300px,
+        1.58fr
+      );
+    gap: 12px;
+  }
+  [data-cpu-fetch-decode-execute-visualization] [data-cpu-memory],
+  [data-cpu-fetch-decode-execute-visualization] [data-cpu-core] {
+    justify-content: center;
+    height: 100%;
+    padding: 12px;
+  }
+  [data-cpu-fetch-decode-execute-visualization] [data-cpu-memory-rows] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-cpu-fetch-decode-execute-visualization] [data-cpu-buses="compact"] {
+    display: none;
+  }
+  [data-cpu-fetch-decode-execute-visualization] [data-cpu-buses="wide"] {
+    display: flex;
+  }
+}

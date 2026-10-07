@@ -1,0 +1,9 @@
+@layer components {
+  [data-math-block-thumbnail-preview] ._root_gyx3e_2 [data-thumbnail-label],
+  [data-math-block-thumbnail-preview]
+    ._root_gyx3e_2
+    [data-thumbnail-label]
+    text {
+    display: block !important;
+  }
+}

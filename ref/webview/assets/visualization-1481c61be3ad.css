@@ -1,0 +1,8 @@
+@layer components {
+  ._root_2t9mg_1 {
+    min-width: 0;
+  }
+  [class*="wideVisualization"]:has(._root_2t9mg_1) {
+    width: 100%;
+  }
+}

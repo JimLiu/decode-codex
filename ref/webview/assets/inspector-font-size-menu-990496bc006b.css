@@ -1,0 +1,236 @@
+@layer components {
+  ._surface_67gbb_4 {
+    z-index: 50;
+    min-width: 180px;
+    max-width: calc(100vw - 16px);
+    padding: var(--app-menu-gutter, 4px);
+    background: color-mix(
+      in srgb,
+      var(
+          --color-surface-elevated-secondary,
+          var(--bg-elevated-secondary, var(--bg-primary))
+        )
+        90%,
+      transparent
+    );
+    color: var(--color-text-default, var(--text-primary));
+    box-shadow:
+      0 0 0 0.5px var(--color-border, var(--border-default)),
+      0 8px 16px -4px #0000001f;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-user-select: none;
+    user-select: none;
+    border-radius: 16px;
+    outline: none;
+    flex-direction: column;
+    margin: 1px;
+    display: flex;
+  }
+  ._row_67gbb_31 {
+    min-height: var(--app-menu-item-height, 0px);
+    width: 100%;
+    padding: var(--app-menu-item-padding, 6px);
+    font-size: var(--text-sm, 14px);
+    text-align: left;
+    cursor: default;
+    border-radius: 12px;
+    outline: none;
+    align-items: center;
+    gap: 6px;
+    line-height: 20px;
+    display: flex;
+  }
+  ._row_67gbb_31:not(:disabled):not([data-disabled]):is(
+      :hover,
+      :focus,
+      [data-highlighted],
+      [data-state="open"]
+    ) {
+    background-color: var(
+      --color-background-primary-ghost-hover,
+      var(--interactive-bg-secondary-hover)
+    );
+    box-shadow: none;
+  }
+  ._row_67gbb_31:is(:disabled, [data-disabled]) {
+    opacity: 0.5;
+  }
+  ._separator_67gbb_63 {
+    margin: var(--app-menu-separator-gutter, 4px) 4px;
+    border-top: 1px solid
+      color-mix(
+        in srgb,
+        var(--color-border, var(--border-default)) 60%,
+        transparent
+      );
+  }
+  @layer properties {
+    @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or
+      ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+      *,
+      :before,
+      :after,
+      ::backdrop {
+        --tw-border-style: solid;
+        --tw-shadow: 0 0 #0000;
+        --tw-shadow-color: initial;
+        --tw-shadow-alpha: 100%;
+        --tw-inset-shadow: 0 0 #0000;
+        --tw-inset-shadow-color: initial;
+        --tw-inset-shadow-alpha: 100%;
+        --tw-ring-color: initial;
+        --tw-ring-shadow: 0 0 #0000;
+        --tw-inset-ring-color: initial;
+        --tw-inset-ring-shadow: 0 0 #0000;
+        --tw-ring-inset: initial;
+        --tw-ring-offset-width: 0px;
+        --tw-ring-offset-color: #fff;
+        --tw-ring-offset-shadow: 0 0 #0000;
+      }
+    }
+  }
+  ._picker_1ul8o_2.react-colorful {
+    width: 100% !important;
+    height: auto !important;
+  }
+  ._picker_1ul8o_2 .react-colorful__saturation {
+    background-clip: padding-box;
+    aspect-ratio: 1 !important;
+    border-radius: var(
+      --radius-md,
+      calc(var(--radius-md-base) * var(--corner-radius-scale))
+    ) !important;
+    border-style: var(--tw-border-style) !important;
+    box-shadow: none !important;
+    border-width: 1px !important;
+    border-color: #0000000d !important;
+    flex-shrink: 0 !important;
+  }
+  ._picker_1ul8o_2 .react-colorful__hue {
+    margin-top: calc(var(--spacing, 0.25rem) * 3) !important;
+    margin-right: calc(var(--spacing, 0.25rem) * 16) !important;
+    margin-bottom: calc(var(--spacing, 0.25rem) * 2) !important;
+    height: calc(var(--spacing, 0.25rem) * 4.25) !important;
+    border-radius: var(--radius-full, 9999px) !important;
+    flex-shrink: 0 !important;
+  }
+  ._picker_1ul8o_2 .react-colorful__pointer {
+    width: calc(var(--spacing, 0.25rem) * 5.5) !important;
+    height: calc(var(--spacing, 0.25rem) * 5.5) !important;
+    border-radius: var(--radius-full, 9999px) !important;
+    border-style: var(--tw-border-style) !important;
+    border-width: 2px !important;
+    border-color: var(--color-surface) !important;
+    --tw-shadow: 0px 1px 2px -1px var(--tw-shadow-color, #00000014) !important;
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow) !important;
+  }
+  ._pairedFields_tgupj_1 > :last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  ._column_tgupj_6
+    > :not(h3)
+    + :not(section):is(
+      [data-inspector-field-label],
+      :has([data-inspector-field-label])
+    ) {
+    margin-block-start: var(--spacing);
+  }
+  ._section_tgupj_14[data-collapsed="false"]
+    + ._section_tgupj_14[data-collapsed="true"] {
+    border-top: 1px solid var(--color-border);
+    margin-block-start: calc(var(--spacing) * 4);
+    padding-block-start: calc(var(--spacing) * 8);
+  }
+  ._sections_tgupj_19 > section {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  ._sections_tgupj_19 > section:first-child {
+    padding-top: 0;
+  }
+  ._sections_tgupj_19
+    > section[data-collapsed="true"]:has(+ section[data-collapsed="true"]) {
+    padding-bottom: var(--spacing);
+  }
+  ._sections_tgupj_19
+    > section[data-collapsed="true"]
+    + section[data-collapsed="true"] {
+    padding-top: var(--spacing);
+  }
+  ._surface_krmcx_2 {
+    --app-menu-item-font-size: var(--text-sm);
+    font-size: var(--text-sm);
+  }
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}

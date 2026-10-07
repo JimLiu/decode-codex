@@ -1,0 +1,159 @@
+@layer components {
+  ._Container_1mw3n_2 {
+    display: flex;
+    position: relative;
+  }
+  ._Container_1mw3n_2[data-has-label] {
+    align-items: flex-start;
+  }
+  ._Container_1mw3n_2[data-orientation="right"] {
+    flex-direction: row-reverse;
+  }
+  ._Container_1mw3n_2 > input {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px !important;
+    transform: none !important;
+  }
+  ._Checkbox_1mw3n_2 {
+    border: 1px solid var(--lightningcss-light, var(--gray-200))
+      var(--lightningcss-dark, var(--gray-500));
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    background-color: #0000;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 18px;
+    max-width: 18px;
+    height: 18px;
+    padding: 0;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+    display: inline-flex;
+    position: relative;
+  }
+  [data-has-label] ._Checkbox_1mw3n_2 {
+    top: 1px;
+  }
+  @media (hover: hover) {
+    ._Checkbox_1mw3n_2:where(
+        :not([data-disabled], [data-state="checked"])
+      ):hover {
+      border-color: var(--lightningcss-light, var(--gray-300))
+        var(--lightningcss-dark, var(--gray-600));
+    }
+  }
+  ._Checkbox_1mw3n_2[data-state="indeterminate"],
+  ._Checkbox_1mw3n_2[data-state="checked"] {
+    border-color: var(--gray-900);
+    background-color: var(--gray-900);
+  }
+  ._Checkbox_1mw3n_2:focus {
+    outline: none;
+  }
+  ._Checkbox_1mw3n_2:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  ._Checkbox_1mw3n_2[data-disabled] {
+    border-color: var(--lightningcss-light, var(--gray-150))
+      var(--lightningcss-dark, var(--gray-300));
+    background: var(--lightningcss-light, var(--gray-25))
+      var(--lightningcss-dark, var(--gray-200));
+    cursor: not-allowed;
+  }
+  ._Checkbox_1mw3n_2[data-disabled][data-state="checked"] {
+    border-color: var(--lightningcss-light, var(--gray-300))
+      var(--lightningcss-dark, var(--gray-200));
+    background-color: var(--lightningcss-light, var(--gray-300))
+      var(--lightningcss-dark, var(--gray-200));
+  }
+  ._CheckMark_1mw3n_2 {
+    transform-origin: 50%;
+    width: 64%;
+    height: 32%;
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotate(-45deg) translate(-10%, 100%);
+  }
+  @starting-style {
+    ._CheckMark_1mw3n_2 {
+      opacity: 0;
+    }
+  }
+  [data-state="indeterminate"] ._CheckMark_1mw3n_2 {
+    transform: translate(30%, 80%);
+  }
+  [data-state="indeterminate"] ._CheckMark_1mw3n_2:before {
+    opacity: 0;
+  }
+  ._CheckMark_1mw3n_2:before,
+  ._CheckMark_1mw3n_2:after {
+    background: var(--gray-0);
+    content: "";
+    will-change: transform;
+    display: block;
+    position: absolute;
+  }
+  @starting-style {
+    ._CheckMark_1mw3n_2:before,
+    ._CheckMark_1mw3n_2:after {
+      transform: scale(0);
+    }
+  }
+  ._CheckMark_1mw3n_2:where([data-theme="dark"])[data-disabled]:before,
+  ._CheckMark_1mw3n_2:where([data-theme="dark"])[data-disabled]:after {
+    background: var(--gray-100);
+  }
+  @container style(--theme-variant:dark) {
+    ._CheckMark_1mw3n_2:where(:not([data-theme]))[data-disabled]:before,
+    ._CheckMark_1mw3n_2:where(:not([data-theme]))[data-disabled]:after {
+      background: var(--gray-100);
+    }
+  }
+  ._CheckMark_1mw3n_2:before {
+    transform-origin: 0 0;
+    width: 2px;
+    transition:
+      transform 0.1s 80ms,
+      opacity 0.2s;
+    top: 0;
+    bottom: 0;
+    left: 0;
+  }
+  ._CheckMark_1mw3n_2 [data-state="indeterminate"]:before {
+    opacity: 0;
+  }
+  ._CheckMark_1mw3n_2:after {
+    transform-origin: 0 100%;
+    height: 2px;
+    transition: transform 0.1s 0.16s;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+  ._Label_1mw3n_2 {
+    cursor: pointer;
+    align-items: center;
+    min-height: 20px;
+    font-size: 14px;
+    line-height: 20px;
+    display: flex;
+  }
+  [data-disabled] ._Label_1mw3n_2 {
+    cursor: not-allowed;
+  }
+  [data-orientation="left"] ._Label_1mw3n_2 {
+    padding-left: 8px;
+  }
+  [data-orientation="right"] ._Label_1mw3n_2 {
+    padding-right: 8px;
+  }
+}

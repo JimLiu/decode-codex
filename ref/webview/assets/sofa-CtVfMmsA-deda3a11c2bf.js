@@ -1,0 +1,26 @@
+import { n as e } from "./rolldown-runtime-2d059c5e81f4.js";
+import { n as t, t as n } from "./createLucideIcon-BrIFp4GW-f87c94babba2.js";
+var r;
+function i() {
+  return (i = e(() => {
+    (t(),
+      (r = n(`Sofa`, [
+        [
+          `path`,
+          { d: `M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3`, key: `1dgpiv` },
+        ],
+        [
+          `path`,
+          {
+            d: `M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z`,
+            key: `xacw8m`,
+          },
+        ],
+        [`path`, { d: `M4 18v2`, key: `jwo5n2` }],
+        [`path`, { d: `M20 18v2`, key: `1ar1qi` }],
+        [`path`, { d: `M12 4v9`, key: `oqhhn3` }],
+      ])));
+  }))();
+}
+export { r as n, i as t };
+//# sourceMappingURL=sofa-CtVfMmsA-deda3a11c2bf.js.map

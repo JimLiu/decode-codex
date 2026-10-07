@@ -1,0 +1,200 @@
+@layer components {
+  ._Chart_ud49g_1 {
+    width: 100%;
+    min-width: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-text-sm-size);
+    line-height: var(--font-text-sm-line-height);
+  }
+  ._Chart_ud49g_1 .recharts-cartesian-axis-tick text {
+    fill: var(--color-text-secondary);
+  }
+  ._Chart_ud49g_1 .recharts-cartesian-grid line {
+    stroke: var(--color-border);
+  }
+  ._Chart_ud49g_1 .recharts-curve.recharts-tooltip-cursor {
+    stroke: var(--alpha-10);
+  }
+  ._Chart_ud49g_1 .recharts-polar-grid {
+    stroke: var(--color-border);
+  }
+  ._Chart_ud49g_1 .recharts-cartesian-axis-line,
+  ._Chart_ud49g_1 .recharts-cartesian-axis-tick-line {
+    stroke: var(--color-border);
+    stroke-width: 1px;
+  }
+  ._Chart_ud49g_1 .recharts-rectangle.recharts-tooltip-cursor,
+  ._Chart_ud49g_1 .recharts-radial-bar-background-sector {
+    fill: var(--alpha-05);
+  }
+  ._Chart_ud49g_1 .recharts-surface,
+  ._Chart_ud49g_1 .recharts-sector,
+  ._Chart_ud49g_1 .recharts-layer {
+    outline: none;
+  }
+  ._Chart_ud49g_1[data-d-y-axis="hidden"]
+    .recharts-cartesian-grid
+    line:last-of-type {
+    display: none;
+  }
+  ._ScrollViewport_ud49g_53 {
+    width: 100%;
+    height: 100%;
+  }
+  ._Scrollable_ud49g_58 {
+    overflow: auto hidden;
+  }
+  ._ScrollLocked_ud49g_62 {
+    overflow: hidden;
+  }
+  ._ScrollContent_ud49g_66 {
+    will-change: transform;
+    min-width: 100%;
+    height: 100%;
+  }
+  ._ChartScrollable_ud49g_72 {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    display: block;
+    overflow: hidden;
+  }
+  ._ChartScrollable_ud49g_72 svg {
+    transform: translateZ(0);
+  }
+  ._Axis_ud49g_84 {
+    color: var(--color-text-secondary);
+    font-size: var(--font-text-xs-size);
+    line-height: 0;
+    stroke: var(--alpha-10) !important;
+  }
+  ._ChartTooltip_ud49g_91 {
+    align-items: start;
+    gap: calc(var(--spacing) * 1.5);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-elevated);
+    box-shadow: var(--shadow), var(--shadow-hairline);
+    font-size: var(--font-text-xs-size);
+    line-height: var(--font-text-xs-line-height);
+    display: grid;
+  }
+  ._TooltipHeader_ud49g_103 {
+    color: var(--color-text);
+    font-size: var(--font-text-xs-size);
+    font-weight: 600;
+    line-height: var(--font-text-xs-line-height);
+  }
+  ._TooltipBody_ud49g_110 {
+    gap: calc(var(--spacing) * 1.5);
+    display: grid;
+  }
+  ._TooltipRow_ud49g_115 {
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    width: 100%;
+    min-width: 0;
+    display: flex;
+  }
+  ._TooltipMarker_ud49g_123 {
+    border-radius: var(--radius-full);
+    flex: none;
+    width: 10px;
+    height: 10px;
+  }
+  ._TooltipSeriesRow_ud49g_130 {
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    flex: 1;
+    min-width: 0;
+    display: flex;
+  }
+  ._TooltipSeriesLabel_ud49g_139,
+  ._TooltipMore_ud49g_140 {
+    color: var(--color-text-secondary);
+  }
+  ._TooltipValue_ud49g_144 {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  ._Legend_ud49g_150 {
+    justify-content: center;
+    align-items: center;
+    padding-block-start: calc(var(--spacing) * 3);
+    display: flex;
+  }
+  ._LegendNowrap_ud49g_157 {
+    gap: calc(var(--spacing) * 4);
+  }
+  ._LegendWrap_ud49g_161 {
+    gap: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4);
+    flex-wrap: wrap;
+  }
+  ._LegendClipped_ud49g_166 {
+    overflow: hidden;
+  }
+  ._LegendItem_ud49g_170 {
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    min-width: 0;
+    max-width: 100%;
+    padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+    border-radius: var(--radius-sm);
+    color: inherit;
+    transition:
+      background-color 0.15s,
+      opacity 0.15s;
+    display: flex;
+  }
+  ._LegendItem_ud49g_170:hover,
+  ._LegendToggle_ud49g_185:focus-visible,
+  ._LegendItem_ud49g_170[data-d-selected] {
+    background: var(--color-surface-tertiary);
+  }
+  ._LegendItem_ud49g_170[data-d-hidden] {
+    opacity: 0.4;
+  }
+  ._LegendToggle_ud49g_185 {
+    cursor: pointer;
+    background: 0 0;
+    border: 0;
+  }
+  ._LegendToggle_ud49g_185:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  ._LegendItemMarker_ud49g_208 {
+    border-radius: var(--radius-full);
+    flex: none;
+    width: 10px;
+    height: 10px;
+  }
+  ._LegendItemLabel_ud49g_215,
+  ._Axis_ud49g_84 div {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+  }
+  ._LegendSelectedIcon_ud49g_223 {
+    width: 12px;
+    height: 12px;
+    color: var(--color-text-secondary);
+    flex: none;
+  }
+  ._InteractiveSeries_ud49g_230 {
+    cursor: pointer;
+  }
+  ._ValueLabel_ud49g_234 {
+    fill: var(--color-text);
+    font-size: var(--font-text-sm-size);
+    font-weight: 600;
+    line-height: var(--font-text-sm-line-height);
+  }
+  ._Axis_ud49g_84 div {
+    text-align: center;
+    line-height: 1;
+  }
+}

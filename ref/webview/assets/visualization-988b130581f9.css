@@ -1,0 +1,132 @@
+@layer components {
+  ._scene_6ypko_1 {
+    box-sizing: border-box;
+    width: 100%;
+    height: 294px;
+    color: var(--text-primary);
+    padding: 24px;
+  }
+  ._canvas_6ypko_9 {
+    width: 100%;
+    height: 190px;
+    position: relative;
+  }
+  ._diagram_6ypko_15 {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  ._electronLabel_6ypko_21 {
+    text-align: center;
+    max-width: 84%;
+    color: var(--learning-block-accent);
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  ._meter_6ypko_31 {
+    text-align: center;
+    white-space: nowrap;
+    width: 96px;
+    color: var(--text-primary);
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  ._bridgeLabel_6ypko_42 {
+    position: absolute;
+    top: 84px;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  ._ionLabels_6ypko_49 {
+    width: 94px;
+    color: var(--learning-block-color-secondary);
+    justify-content: space-between;
+    display: flex;
+    position: absolute;
+    top: 106px;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  ._concentrations_6ypko_60 {
+    text-align: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16%;
+    display: grid;
+    position: absolute;
+    bottom: 11px;
+    left: 7%;
+    right: 7%;
+  }
+  ._concentration_6ypko_60 {
+    white-space: nowrap;
+    min-width: 0;
+    color: var(--text-secondary);
+  }
+  ._details_6ypko_77 {
+    gap: 2px;
+    display: grid;
+  }
+  ._sideLabels_6ypko_82,
+  ._reactions_6ypko_83 {
+    text-align: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    display: grid;
+  }
+  ._sideLabel_6ypko_82 {
+    overflow-wrap: anywhere;
+    min-width: 0;
+    color: var(--text-primary);
+    line-height: 1rem;
+  }
+  ._reaction_6ypko_83,
+  ._noReaction_6ypko_98 {
+    text-align: center;
+    min-width: 0;
+    color: var(--text-secondary);
+  }
+  ._thumbnail_6ypko_104 {
+    height: 100%;
+    min-height: 0;
+    padding: 4px;
+  }
+  ._thumbnail_6ypko_104 ._canvas_6ypko_9 {
+    height: 100%;
+  }
+  @media (width<=420px) {
+    ._scene_6ypko_1 {
+      height: 278px;
+    }
+    ._canvas_6ypko_9 {
+      height: 160px;
+    }
+    ._meter_6ypko_31 {
+      top: 22px;
+    }
+    ._bridgeLabel_6ypko_42 {
+      top: 70px;
+    }
+    ._ionLabels_6ypko_49 {
+      width: 78px;
+      top: 89px;
+    }
+    ._concentrations_6ypko_60 {
+      gap: 13%;
+      bottom: 8px;
+      left: 4%;
+      right: 4%;
+    }
+    ._sideLabels_6ypko_82,
+    ._reactions_6ypko_83 {
+      gap: 4px;
+    }
+    ._thumbnail_6ypko_104,
+    ._thumbnail_6ypko_104 ._canvas_6ypko_9 {
+      height: 100%;
+    }
+  }
+}

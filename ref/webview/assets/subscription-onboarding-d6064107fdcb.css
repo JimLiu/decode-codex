@@ -1,0 +1,27 @@
+@layer components {
+  ._button_1024h_2 {
+    line-height: 20px;
+  }
+  ._primary_1024h_5 {
+    background: var(--checkout-button-background);
+    color: var(--checkout-button-foreground);
+    border-color: #0000;
+  }
+  ._primary_1024h_5:hover {
+    background: var(--checkout-button-hover);
+  }
+  ._secondary_1024h_13 {
+    color: var(--checkout-text-primary);
+    border-color: var(--checkout-border-heavy);
+    background: 0 0;
+  }
+  ._secondary_1024h_13:hover,
+  ._ghost_1024h_19:hover {
+    background: var(--checkout-bg-secondary);
+  }
+  ._ghost_1024h_19 {
+    color: var(--checkout-text-primary);
+    background: 0 0;
+    border-color: #0000;
+  }
+}

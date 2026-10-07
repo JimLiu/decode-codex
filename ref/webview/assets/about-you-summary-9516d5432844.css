@@ -1,0 +1,82 @@
+@property --memory-summary-shimmer-offset {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@layer components {
+  ._shimmer_18iay_10 {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #fff7,
+      #fff7 calc(var(--memory-summary-shimmer-offset) - 10%),
+      white var(--memory-summary-shimmer-offset),
+      #fff7 calc(var(--memory-summary-shimmer-offset) + 10%),
+      #fff7 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #fff7,
+      #fff7 calc(var(--memory-summary-shimmer-offset) - 10%),
+      white var(--memory-summary-shimmer-offset),
+      #fff7 calc(var(--memory-summary-shimmer-offset) + 10%),
+      #fff7 100%
+    );
+    animation: 2s infinite _shimmer_18iay_10;
+    -webkit-mask-position: 50%;
+    mask-position: 50%;
+    -webkit-mask-size: 200% 200%;
+    mask-size: 200% 200%;
+  }
+  @keyframes _shimmer_18iay_10 {
+    0% {
+      --memory-summary-shimmer-offset: 0%;
+    }
+    to {
+      --memory-summary-shimmer-offset: 100%;
+    }
+  }
+  ._book_18iay_34 {
+    width: 54px;
+    height: 54px;
+    overflow: hidden;
+  }
+  ._book_18iay_34 > div {
+    transform: scale(1.4);
+  }
+  ._book_18iay_34 path[fill] {
+    fill: #0000;
+  }
+  ._label_18iay_48 {
+    line-height: 26px;
+  }
+  ._changed_1wjrg_2 {
+    color: inherit;
+    background-color: #0000;
+    animation: 3s linear _changed-text_1wjrg_2;
+  }
+  ._changed_1wjrg_2:where(:root[data-reduced-motion="true"] ._changed_1wjrg_2) {
+    animation-name: _changed-text-reduced_1wjrg_2;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ._changed_1wjrg_2:where(
+      :root:not([data-reduced-motion]) ._changed_1wjrg_2
+    ) {
+      animation-name: _changed-text-reduced_1wjrg_2;
+    }
+  }
+  @keyframes _changed-text_1wjrg_2 {
+    0%,
+    66.6667% {
+      background-color: var(--color-background-info-soft);
+    }
+    to {
+      background-color: #0000;
+    }
+  }
+  @keyframes _changed-text-reduced_1wjrg_2 {
+    0%,
+    to {
+      background-color: var(--color-background-info-soft);
+    }
+  }
+}

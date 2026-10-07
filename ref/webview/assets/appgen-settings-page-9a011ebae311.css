@@ -1,0 +1,39 @@
+@layer components {
+  ._interactive_10sh1_1 > :not(:last-child) {
+    border-bottom-color: var(--color-border);
+  }
+  ._interactive_10sh1_1
+    > :has(
+      > button:enabled,
+      > input[type="radio"]:enabled,
+      > label > input[type="radio"]:enabled
+    ):focus-within {
+    border-bottom-color: #0000;
+  }
+  ._interactive_10sh1_1
+    > :has(
+      + :focus-within > button:enabled,
+      + :focus-within > input[type="radio"]:enabled,
+      + :focus-within > label > input[type="radio"]:enabled
+    ) {
+    border-bottom-color: #0000;
+  }
+  @media (hover: hover) {
+    ._interactive_10sh1_1
+      > :has(
+        > button:enabled,
+        > input[type="radio"]:enabled,
+        > label > input[type="radio"]:enabled
+      ):hover {
+      border-bottom-color: #0000;
+    }
+    ._interactive_10sh1_1
+      > :has(
+        + :hover > button:enabled,
+        + :hover > input[type="radio"]:enabled,
+        + :hover > label > input[type="radio"]:enabled
+      ) {
+      border-bottom-color: #0000;
+    }
+  }
+}

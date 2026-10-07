@@ -1,0 +1,167 @@
+@layer components {
+  ._Marker_k7ebw_2 {
+    --marker-progress: var(--navigation-rail-audio-level, 0);
+    width: 26px;
+    height: calc(var(--spacing) * 0.5);
+    color: var(--color-codex-description);
+    opacity: var(--bookmarked-opacity, 0.4);
+    display: flex;
+    position: relative;
+  }
+  ._Marker_k7ebw_2:has(._BookmarkDot_k7ebw_2) {
+    --bookmarked-opacity: 1;
+  }
+  ._Marker_k7ebw_2[data-hierarchy-level] ._MarkerLine_k7ebw_2 {
+    transform: scaleX(calc((12 + 14 * var(--marker-progress)) / 26));
+  }
+  ._Marker_k7ebw_2[data-hierarchy-level="2"] ._MarkerLine_k7ebw_2 {
+    transform: scaleX(calc((8 + 18 * var(--marker-progress)) / 26));
+  }
+  ._Marker_k7ebw_2[data-hierarchy-level="3"] ._MarkerLine_k7ebw_2 {
+    transform: scaleX(calc((4 + 22 * var(--marker-progress)) / 26));
+  }
+  ._MarkerLine_k7ebw_2,
+  ._BookmarkDot_k7ebw_2 {
+    transition-duration: 0.16s;
+    transition-timing-function: linear(
+      0,
+      0.398 10%,
+      0.682 20%,
+      0.843 30%,
+      0.925 40%,
+      0.972 50%,
+      1.004 60%,
+      1.008 70%,
+      1.003 80%,
+      1
+    );
+    background-color: currentColor;
+  }
+  ._MarkerLine_k7ebw_2 {
+    width: 100%;
+    height: 100%;
+    transform: scaleX(calc(0.2308 + 0.7692 * var(--marker-progress)));
+    transform-origin: 0;
+    transition-property: transform;
+  }
+  ._BookmarkDot_k7ebw_2 {
+    left: calc(var(--spacing) * 0.5);
+    transform: translateX(
+      calc(26px * (0.2308 + 0.7692 * var(--marker-progress)))
+    );
+    transition-property: transform;
+    position: absolute;
+  }
+  button[aria-current="true"] ._Marker_k7ebw_2 {
+    color: var(--color-text);
+    opacity: var(--bookmarked-opacity, 0.6);
+  }
+  :is(
+      button:has(+ button[data-scrub-target]),
+      button[data-scrub-target] + button
+    )
+    ._Marker_k7ebw_2,
+  [data-floating-navigation-rail-list][data-scrubbing]
+    ._Marker_k7ebw_2[data-neighbor-distance="1"] {
+    --marker-progress: 0.7;
+  }
+  :is(
+      button:has(+ button + button[data-scrub-target]),
+      button[data-scrub-target] + button + button
+    )
+    ._Marker_k7ebw_2,
+  [data-floating-navigation-rail-list][data-scrubbing]
+    ._Marker_k7ebw_2[data-neighbor-distance="2"] {
+    --marker-progress: 0.4;
+  }
+  :is(
+      button:has(+ button + button + button[data-scrub-target]),
+      button[data-scrub-target] + button + button + button
+    )
+    ._Marker_k7ebw_2,
+  [data-floating-navigation-rail-list][data-scrubbing]
+    ._Marker_k7ebw_2[data-neighbor-distance="3"] {
+    --marker-progress: 0.2;
+  }
+  :is(button:focus-visible, button[data-scrub-target]) ._Marker_k7ebw_2 {
+    --marker-progress: 1;
+    color: var(--color-text);
+    opacity: 1;
+  }
+  [data-floating-navigation-rail-list][data-scrubbing]
+    :is(._MarkerLine_k7ebw_2, ._BookmarkDot_k7ebw_2) {
+    transition-duration: 0s;
+  }
+  [data-floating-navigation-rail-list]:has([data-scrub-target])
+    button[aria-current="true"]:not([data-scrub-target])
+    ._Marker_k7ebw_2 {
+    color: var(--color-codex-description);
+    opacity: var(--bookmarked-opacity, 0.4);
+  }
+  @media (hover: hover) {
+    [data-floating-navigation-rail-list]:not([data-scrubbing]):not(
+        :has([data-scrub-target])
+      ):hover
+      button[aria-current="true"]:not(:hover):not(:focus-visible)
+      ._Marker_k7ebw_2 {
+      color: var(--color-codex-description);
+      opacity: var(--bookmarked-opacity, 0.4);
+    }
+    [data-floating-navigation-rail-list]:not([data-scrubbing]):not(
+        :has([data-scrub-target])
+      ):hover
+      :is(button:has(+ button:hover), button:hover + button)
+      ._Marker_k7ebw_2 {
+      --marker-progress: 0.7;
+    }
+    [data-floating-navigation-rail-list]:not([data-scrubbing]):not(
+        :has([data-scrub-target])
+      ):hover
+      ._Marker_k7ebw_2[data-neighbor-distance="1"] {
+      --marker-progress: 0.7;
+    }
+    [data-floating-navigation-rail-list]:not([data-scrubbing]):not(
+        :has([data-scrub-target])
+      ):hover
+      :is(button:has(+ button + button:hover), button:hover + button + button)
+      ._Marker_k7ebw_2 {
+      --marker-progress: 0.4;
+    }
+    [data-floating-navigation-rail-list]:not([data-scrubbing]):not(
+        :has([data-scrub-target])
+      ):hover
+      ._Marker_k7ebw_2[data-neighbor-distance="2"] {
+      --marker-progress: 0.4;
+    }
+    [data-floating-navigation-rail-list]:not([data-scrubbing]):not(
+        :has([data-scrub-target])
+      ):hover
+      :is(
+        button:has(+ button + button + button:hover),
+        button:hover + button + button + button
+      )
+      ._Marker_k7ebw_2 {
+      --marker-progress: 0.2;
+    }
+    [data-floating-navigation-rail-list]:not([data-scrubbing]):not(
+        :has([data-scrub-target])
+      ):hover
+      ._Marker_k7ebw_2[data-neighbor-distance="3"] {
+      --marker-progress: 0.2;
+    }
+    [data-floating-navigation-rail-list]:not([data-scrubbing]):not(
+        :has([data-scrub-target])
+      ):hover
+      button:hover
+      ._Marker_k7ebw_2 {
+      --marker-progress: 1;
+      color: var(--color-text);
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(._MarkerLine_k7ebw_2, ._BookmarkDot_k7ebw_2) {
+      transition-duration: 0s;
+    }
+  }
+}
